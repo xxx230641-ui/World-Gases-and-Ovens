@@ -1,0 +1,6 @@
+{
+  "name": "World Gases & Ovens Built-in — عالم الغازات والأفران",
+  "description": "Luxury digital showroom for built-in kitchen ovens, cooktops, microwaves, and integrated culinary appliances in Amman, Jordan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme {
+  --font-arabic-display: "Alexandria", "IBM Plex Sans Arabic", sans-serif;
+  --font-arabic-body: "IBM Plex Sans Arabic", "Alexandria", sans-serif;
+  --font-latin-display: "Plus Jakarta Sans", "Manrope", sans-serif;
+  --font-latin-body: "Manrope", "Plus Jakarta Sans", sans-serif;
+
+  --color-obsidian: #111111;
+  --color-charcoal: #181818;
+  --color-ivory: #f7f5f0;
+  --color-stone: #e6e2da;
+  --color-silver: #a8a9ad;
+  --color-champagne: #bfa882;
+  --color-champagne-deep: #8c734b;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #f7f5f0;
+    color: #141414;
+  }
+
+  html[lang="ar"] body {
+    font-family: var(--font-arabic-body);
+  }
+
+  html[lang="en"] body {
+    font-family: var(--font-latin-body);
+  }
+
+  html[lang="ar"] h1,
+  html[lang="ar"] h2,
+  html[lang="ar"] h3,
+  html[lang="ar"] .font-display {
+    font-family: var(--font-arabic-display);
+  }
+
+  html[lang="en"] h1,
+  html[lang="en"] h2,
+  html[lang="en"] h3,
+  html[lang="en"] .font-display {
+    font-family: var(--font-latin-display);
+  }
+
+  h1,
+  h2 {
+    text-wrap: balance;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

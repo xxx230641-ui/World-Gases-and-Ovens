@@ -1,0 +1,154 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  buildCategoryWhatsAppUrl,
+  buildWhatsAppUrl,
+  filterProducts,
+  formatPrice,
+  getRelatedProducts,
+  getUniqueBrands,
+  localizedPath,
+  parsePriceJod,
+} from './catalogLogic';
+import type { Product } from '../types/catalog';
+
+const SAMPLE_PRODUCTS: Product[] = [
+  {
+    id: 'oven-1',
+    slug: 'oven-1',
+    categoryId: 'ovens',
+    nameAr: 'فرن بلت ان كهرباء إيلبا',
+    nameEn: 'ELBA Built-in Electric Oven',
+    brand: 'ELBA',
+    model: 'ELIO 910',
+    image: '/images/ovens/a.jpg',
+    priceJod: 735,
+    isFeatured: true,
+    isSpecialOffer: false,
+    sizeAr: '90 سم',
+    sizeEn: '90 cm',
+    descriptionAr: 'فرن كهربائي مع شاشة ديجيتال',
+    descriptionEn: 'Electric oven with digital screen',
+    specs: [],
+  },
+  {
+    id: 'oven-2',
+    slug: 'oven-2',
+    categoryId: 'ovens',
+    nameAr: 'فرن بلت ان كونتي',
+    nameEn: 'CONTI Built-in Oven',
+    brand: 'CONTI',
+    model: 'OGK 9101 IX',
+    image: '/images/ovens/b.jpg',
+    priceJod: 545,
+    isFeatured: false,
+    isSpecialOffer: false,
+    sizeAr: '90 سم',
+    sizeEn: '90 cm',
+    descriptionAr: 'فرن بلت ان غاز',
+    descriptionEn: 'Built-in gas oven',
+    specs: [],
+  },
+  {
+    id: 'hob-1',
+    slug: 'hob-1',
+    categoryId: 'cooktops',
+    nameAr: 'غاز بلت ان ايطالي',
+    nameEn: 'Italian Built-in Gas Hob',
+    brand: 'Italian Built-in',
+    model: 'COOKTOPS-6',
+    image: '/images/cooktops/c.jpg',
+    priceJod: 99,
+    isFeatured: false,
+    isSpecialOffer: true,
+    sizeAr: '90 سم',
+    sizeEn: '90 cm',
+    descriptionAr: 'عرض خاص',
+    descriptionEn: 'Special offer',
+    specs: [],
+  },
+  {
+    id: 'hob-2',
+    slug: 'hob-2',
+    categoryId: 'cooktops',
+    nameAr: 'موقد طهي بلت ان كونتي',
+    nameEn: 'Conti Built-in Hob',
+    brand: 'CONTI',
+    model: 'COOKTOPS-4',
+    image: '/images/cooktops/d.jpg',
+    priceJod: null,
+    isFeatured: false,
+    isSpecialOffer: false,
+    sizeAr: '90 سم',
+    sizeEn: '90 cm',
+    descriptionAr: '5 عيون مناصب سكب',
+    descriptionEn: '5 burners cast iron',
+    specs: [],
+  },
+];
+
+test('parsePriceJod parses Arabic and English strings and handles empty values', () => {
+  assert.equal(parsePriceJod('620 دينار'), 620);
+  assert.equal(parsePriceJod('735 JD'), 735);
+  assert.equal(parsePriceJod(''), null);
+  assert.equal(parsePriceJod(null), null);
+});
+
+test('filterProducts isolates categories and searches model/brand accurately', () => {
+  const ovens = filterProducts(SAMPLE_PRODUCTS, { categoryId: 'ovens' });
+  assert.equal(ovens.length, 2);
+  assert.ok(ovens.every((p) => p.categoryId === 'ovens'));
+
+  const searchModel = filterProducts(SAMPLE_PRODUCTS, { query: 'ELIO 910' });
+  assert.equal(searchModel.length, 1);
+  assert.equal(searchModel[0].id, 'oven-1');
+
+  const offers = filterProducts(SAMPLE_PRODUCTS, { onlySpecialOffers: true });
+  assert.equal(offers.length, 1);
+  assert.equal(offers[0].id, 'hob-1');
+});
+
+test('filterProducts price sorting places null prices at the end', () => {
+  const asc = filterProducts(SAMPLE_PRODUCTS, { sortBy: 'price-asc' });
+  assert.deepEqual(
+    asc.map((p) => p.id),
+    ['hob-1', 'oven-2', 'oven-1', 'hob-2']
+  );
+
+  const desc = filterProducts(SAMPLE_PRODUCTS, { sortBy: 'price-desc' });
+  assert.deepEqual(
+    desc.map((p) => p.id),
+    ['oven-1', 'oven-2', 'hob-1', 'hob-2']
+  );
+});
+
+test('getRelatedProducts returns only items from same category excluding current', () => {
+  const related = getRelatedProducts(SAMPLE_PRODUCTS, SAMPLE_PRODUCTS[0], 4);
+  assert.equal(related.length, 1);
+  assert.equal(related[0].id, 'oven-2');
+});
+
+test('getUniqueBrands returns sorted unique brands scoped by category', () => {
+  assert.deepEqual(getUniqueBrands(SAMPLE_PRODUCTS, 'ovens'), ['CONTI', 'ELBA']);
+});
+
+test('buildWhatsAppUrl and buildCategoryWhatsAppUrl encode inquiry messages accurately', () => {
+  const arUrl = buildWhatsAppUrl(SAMPLE_PRODUCTS[0], 'ar');
+  assert.ok(arUrl.startsWith('https://wa.me/962795155953?text='));
+  assert.ok(decodeURIComponent(arUrl).includes('ELIO 910'));
+  assert.ok(decodeURIComponent(arUrl).includes('فرن بلت ان كهرباء إيلبا'));
+
+  const enUrl = buildWhatsAppUrl(SAMPLE_PRODUCTS[0], 'en');
+  assert.ok(decodeURIComponent(enUrl).includes('ELBA Built-in Electric Oven'));
+
+  const catUrl = buildCategoryWhatsAppUrl('Kitchen & Island Hoods', 'en');
+  assert.ok(decodeURIComponent(catUrl).includes('Kitchen & Island Hoods'));
+});
+
+test('formatPrice and localizedPath format cleanly', () => {
+  assert.equal(formatPrice(620, 'ar'), '620 د.أ');
+  assert.equal(formatPrice(null, 'ar'), 'السعر عند الاستفسار');
+  assert.equal(formatPrice(null, 'en'), 'Price Upon Inquiry');
+  assert.equal(localizedPath('ar', 'categories/ovens'), '/ar/categories/ovens');
+  assert.equal(localizedPath('en'), '/en');
+});
