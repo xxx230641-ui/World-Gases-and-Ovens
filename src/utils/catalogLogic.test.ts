@@ -10,6 +10,8 @@ import {
   localizedPath,
   parsePriceJod,
 } from './catalogLogic';
+import { PRODUCTS } from '../data/catalog';
+import { CATEGORIES } from '../data/categories';
 import type { Product } from '../types/catalog';
 
 const SAMPLE_PRODUCTS: Product[] = [
@@ -151,4 +153,40 @@ test('formatPrice and localizedPath format cleanly', () => {
   assert.equal(formatPrice(null, 'en'), 'Price Upon Inquiry');
   assert.equal(localizedPath('ar', 'categories/ovens'), '/ar/categories/ovens');
   assert.equal(localizedPath('en'), '/en');
+});
+
+test('microwaves catalog contains exactly the 27 new verified microwave products', () => {
+  const microwaves = PRODUCTS.filter((p) => p.categoryId === 'microwaves');
+  assert.equal(microwaves.length, 27);
+  assert.ok(microwaves.every((p) => p.id.startsWith('mw-')));
+  assert.ok(microwaves.every((p) => p.image.startsWith('/assets/aistudio/') && p.image.endsWith('.jpg')));
+  assert.equal(
+    microwaves.some((p) => p.id.startsWith('microwaves-') || p.image.includes('/images/microwaves/')),
+    false
+  );
+
+  const lg = microwaves.find((p) => p.id === 'mw-04');
+  assert.ok(lg);
+  assert.equal(lg.brand, 'LG');
+  assert.equal(lg.priceJod, null);
+
+  const startingOffer = microwaves.find((p) => p.id === 'mw-05');
+  assert.ok(startingOffer);
+  assert.equal(startingOffer.priceJod, 99);
+  assert.equal(startingOffer.isSpecialOffer, true);
+
+  const conti44 = microwaves.find((p) => p.id === 'mw-08');
+  assert.ok(conti44);
+  assert.equal(conti44.brand, 'CONTI');
+  assert.equal(conti44.priceJod, 399);
+
+  const elba38 = microwaves.find((p) => p.id === 'mw-12');
+  assert.ok(elba38);
+  assert.equal(elba38.brand, 'ELBA');
+  assert.equal(elba38.priceJod, 375);
+
+  // Ensure non-microwave categories remain intact
+  assert.equal(CATEGORIES.length, 8);
+  assert.ok(PRODUCTS.filter((p) => p.categoryId === 'ovens').length > 0);
+  assert.ok(PRODUCTS.filter((p) => p.categoryId === 'cooktops').length > 0);
 });

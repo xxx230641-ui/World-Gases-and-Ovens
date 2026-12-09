@@ -2,6 +2,7 @@ import { ExternalLink, MapPin, Phone } from 'lucide-react';
 import { BUSINESS } from '../data/business';
 import { useLanguage } from '../context/LanguageContext';
 import { buildWhatsAppUrl } from '../utils/catalogLogic';
+import { SectionBackground } from '../components/SectionBackground';
 import { PageHead } from '../components/PageHead';
 import { FacebookIcon, InstagramIcon, WhatsAppIcon } from '../components/SocialIcons';
 
@@ -18,8 +19,9 @@ export function ContactPage() {
         descriptionEn="Contact World Gases and Ovens Built-in showroom on Abbad Ben Beshr Street 3, Amman via phone, WhatsApp, or Google Maps."
       />
 
-      <section className="bg-[#111111] text-[#F7F5F0] pt-32 pb-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-8">
+      <section className="relative overflow-hidden bg-[#111111] text-[#F7F5F0] pt-32 pb-16">
+        <SectionBackground variant="header-contours" interactive />
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-8">
           <p className="text-xs font-semibold tracking-wider text-[#BFA882]">
             {t.contact.kicker}
           </p>
@@ -30,8 +32,9 @@ export function ContactPage() {
         </div>
       </section>
 
-      <section className="bg-[#F7F5F0] py-16 sm:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-8 grid grid-cols-1 gap-10 lg:grid-cols-12">
+      <section className="relative overflow-hidden bg-[#F7F5F0] py-16 sm:py-24">
+        <SectionBackground variant="contact-contours" />
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-8 grid grid-cols-1 gap-10 lg:grid-cols-12">
           <div className="lg:col-span-6 space-y-5">
             <div className="bg-white border border-[#E6E2DA] p-7">
               <p className="text-xs font-semibold text-[#8C734B]">{t.contact.addressLabel}</p>

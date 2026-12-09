@@ -81,18 +81,18 @@ export const CATEGORIES: CategoryMeta[] = [
     nameEn: 'Built-in Microwaves',
     shortNameAr: 'مايكرويفات',
     shortNameEn: 'Microwaves',
-    taglineAr: 'أجهزة ميكرويف بلت إن مع شواية',
-    taglineEn: 'Built-in Microwaves with Grill',
+    taglineAr: 'أجهزة ميكرويف بلت إن بسعات متعددة',
+    taglineEn: 'Integrated Built-in Microwaves',
     descriptionAr:
-      'ميكرويفات مدمجة بسعات تتراوح بين 25 و38 لتراً، مزودة بشواية كهربائية، شاشة إلكترونية، برامج أوتوماتيكية، وقفل أمان للأطفال لتكامل مثالي مع الفرن.',
+      'ميكرويفات مدمجة (بلت إن) بسعات متنوعة من 25 إلى 48 لتراً، بتصاميم عصرية باللون الأسود والستيل والأبيض مع شاشات إلكترونية وتحكم باللمس أو قرص دوار لتكامل مثالي مع الفرن.',
     descriptionEn:
-      'Integrated 25L to 38L built-in microwaves featuring electric grill, digital electronic screens, automatic cooking programs, and child safety locks.',
+      'Integrated built-in microwaves from 25L to 48L in black, stainless steel, and white finishes with digital screens and sleek touch or rotary controls designed to pair seamlessly with your oven.',
     editorialHeadingAr: 'تكامل رأسي في تصميم المطبخ',
     editorialHeadingEn: 'Seamless Cabinet Integration',
     editorialBodyAr:
-      'تصطف أجهزة الميكرويف المدمجة بتناغم لوني ومعماري باللون الأسود أو الستانلس ستيل فوق الأفران المدمجة لتوفير مساحات التحضير والحفاظ على صفاء الخطوط التصميمية.',
+      'تصطف أجهزة الميكرويف المدمجة بتناغم لوني ومعماري باللون الأسود أو الستانلس ستيل أو الأبيض فوق الأفران المدمجة لتوفير مساحات التحضير والحفاظ على صفاء الخطوط التصميمية.',
     editorialBodyEn:
-      'Designed to stack cleanly beside or above your built-in oven in matte black or stainless steel, keeping countertops unobstructed while expanding culinary versatility.',
+      'Designed to align cleanly beside or above your built-in oven in black, stainless steel, or white, keeping countertops unobstructed while expanding culinary versatility.',
     heroImage: '/images/editorial/hero-quartz.webp',
     heroFallbackImage: '/images/editorial/hero-quartz.jpg',
     imageAttribution: 'Contemporary Integrated Kitchen · CC BY-SA 4.0',

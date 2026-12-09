@@ -8,6 +8,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { filterProducts, type SortOrder } from '../utils/catalogLogic';
 import { ProductCard } from '../components/ProductCard';
 import { CategoryVisualPlaceholder } from '../components/CategoryVisualPlaceholder';
+import { SectionBackground } from '../components/SectionBackground';
 import { PageHead } from '../components/PageHead';
 
 export function ProductsPage() {
@@ -70,8 +71,9 @@ export function ProductsPage() {
         descriptionEn="Browse built-in appliance collections separated by dedicated category or search by verified brand and model."
       />
 
-      <section className="bg-[#111111] text-[#F7F5F0] pt-32 pb-14">
-        <div className="mx-auto max-w-7xl px-4 sm:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+      <section className="relative overflow-hidden bg-[#111111] text-[#F7F5F0] pt-32 pb-14">
+        <SectionBackground variant="header-mesh" interactive />
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
           <div>
             <p className="text-xs font-semibold tracking-wider text-[#BFA882]">
               {hasActiveFilter ? t.brands.kicker : t.collections.kicker}
@@ -95,8 +97,9 @@ export function ProductsPage() {
         </div>
       </section>
 
-      <section className="bg-[#F7F5F0] py-12 sm:py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-8">
+      <section className="relative overflow-hidden bg-[#F7F5F0] py-12 sm:py-16">
+        <SectionBackground variant="catalog-blueprint" />
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-8">
           {/* Search Bar */}
           <div className="bg-white border border-[#E6E2DA] p-4 sm:p-6">
             <div className="grid grid-cols-1 gap-4 md:grid-cols-12 items-center">

@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { BRANDS } from '../data/brands';
 import { PRODUCTS } from '../data/catalog';
 import { useLanguage } from '../context/LanguageContext';
+import { SectionBackground } from '../components/SectionBackground';
 import { PageHead } from '../components/PageHead';
 
 export function BrandsPage() {
@@ -18,8 +19,9 @@ export function BrandsPage() {
         descriptionEn="Explore verified appliance brands available at World Gases and Ovens Built-in: ELBA, CONTI, Blumatic, MAIELER, A-TEC, and more."
       />
 
-      <section className="bg-[#111111] text-[#F7F5F0] pt-32 pb-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-8">
+      <section className="relative overflow-hidden bg-[#111111] text-[#F7F5F0] pt-32 pb-16">
+        <SectionBackground variant="header-prism" interactive />
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-8">
           <p className="text-xs font-semibold tracking-wider text-[#BFA882]">
             {t.brands.kicker}
           </p>
@@ -30,8 +32,9 @@ export function BrandsPage() {
         </div>
       </section>
 
-      <section className="bg-[#F7F5F0] py-16 sm:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-8">
+      <section className="relative overflow-hidden bg-[#F7F5F0] py-16 sm:py-24">
+        <SectionBackground variant="brands-chevron" />
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-8">
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {BRANDS.map((brand) => {
               const items = PRODUCTS.filter((p) => p.brand === brand.id);

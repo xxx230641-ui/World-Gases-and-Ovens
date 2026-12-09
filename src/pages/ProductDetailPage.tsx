@@ -8,6 +8,7 @@ import { BUSINESS } from '../data/business';
 import { useLanguage } from '../context/LanguageContext';
 import { buildWhatsAppUrl, formatPrice, getRelatedProducts } from '../utils/catalogLogic';
 import { ProductCard } from '../components/ProductCard';
+import { SectionBackground } from '../components/SectionBackground';
 import { PageHead } from '../components/PageHead';
 import { WhatsAppIcon } from '../components/SocialIcons';
 
@@ -57,8 +58,9 @@ export function ProductDetailPage() {
         descriptionEn={product.descriptionEn}
       />
 
-      <section className="bg-[#F7F5F0] pt-28 pb-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-8">
+      <section className="relative overflow-x-clip bg-[#F7F5F0] pt-28 pb-20">
+        <SectionBackground variant="catalog-blueprint" />
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-8">
           {/* Breadcrumbs */}
           <nav aria-label="Breadcrumb" className="mb-8 flex flex-wrap items-center gap-2 text-xs text-[#6B6760]">
             <Link to={pathFor('')} className="hover:text-[#141414]">

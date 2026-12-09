@@ -6,6 +6,7 @@ import { PRODUCTS } from '../data/catalog';
 import { useLanguage } from '../context/LanguageContext';
 import { buildWhatsAppUrl } from '../utils/catalogLogic';
 import { ShowroomPlaceholder } from '../components/ShowroomPlaceholder';
+import { SectionBackground } from '../components/SectionBackground';
 import { PageHead } from '../components/PageHead';
 import { WhatsAppIcon } from '../components/SocialIcons';
 
@@ -23,8 +24,9 @@ export function AboutPage() {
         descriptionEn="Learn about World Gases and Ovens Built-in showroom on Abbad Ben Beshr Street 3, Amman, specializing in built-in ovens, cooktops, and microwaves."
       />
 
-      <section className="bg-[#111111] text-[#F7F5F0] pt-32 pb-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-8">
+      <section className="relative overflow-hidden bg-[#111111] text-[#F7F5F0] pt-32 pb-16">
+        <SectionBackground variant="header-arcs" interactive />
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-8">
           <p className="text-xs font-semibold tracking-wider text-[#BFA882]">
             {t.showroom.kicker}
           </p>
@@ -37,8 +39,9 @@ export function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-[#F7F5F0] py-16 sm:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-8 space-y-16">
+      <section className="relative overflow-hidden bg-[#F7F5F0] py-16 sm:py-24">
+        <SectionBackground variant="collections-tessellation" />
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-8 space-y-16">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 items-start">
             <div className="lg:col-span-5 space-y-6">
               <div className="bg-white border border-[#E6E2DA] p-7">

@@ -14,6 +14,7 @@ import {
 } from '../utils/catalogLogic';
 import { ProductCard } from '../components/ProductCard';
 import { CategoryVisualPlaceholder } from '../components/CategoryVisualPlaceholder';
+import { SectionBackground } from '../components/SectionBackground';
 import { WhatsAppIcon } from '../components/SocialIcons';
 import { PageHead } from '../components/PageHead';
 
@@ -96,6 +97,7 @@ export function CategoryPage() {
             <CategoryVisualPlaceholder category={category} variant="hero" />
           )}
         </motion.div>
+        {category.heroImage && <SectionBackground variant="hero-filigree" interactive />}
 
         <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-8 pb-14 pt-12">
           <nav aria-label="Breadcrumb" className="mb-4 flex items-center gap-2 text-xs text-[#A8A9AD]">
@@ -122,8 +124,9 @@ export function CategoryPage() {
       </section>
 
       {/* Unique Editorial Chapter */}
-      <section className="bg-[#EAE5DC] text-[#141414] border-b border-[#D4CEC3] py-12">
-        <div className="mx-auto max-w-7xl px-4 sm:px-8 grid grid-cols-1 gap-6 lg:grid-cols-12 items-center">
+      <section className="relative overflow-hidden bg-[#EAE5DC] text-[#141414] border-b border-[#D4CEC3] py-12">
+        <SectionBackground variant="modern-flow" />
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-8 grid grid-cols-1 gap-6 lg:grid-cols-12 items-center">
           <div className="lg:col-span-4">
             <h2 className="font-display text-2xl font-semibold text-[#141414]">
               {lang === 'ar' ? category.editorialHeadingAr : category.editorialHeadingEn}
@@ -138,8 +141,9 @@ export function CategoryPage() {
       </section>
 
       {/* Category Products OR Professional Placeholder */}
-      <section className="bg-[#F7F5F0] py-14 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-8">
+      <section className="relative overflow-hidden bg-[#F7F5F0] py-14 sm:py-20">
+        <SectionBackground variant="catalog-blueprint" />
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-8">
           {categoryProducts.length === 0 ? (
             <div className="border border-[#E6E2DA] bg-white p-10 sm:p-16 text-center max-w-3xl mx-auto">
               <p className="text-xs font-semibold tracking-wider text-[#8C734B] tabular-nums">

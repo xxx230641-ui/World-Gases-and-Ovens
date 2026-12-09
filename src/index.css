@@ -62,3 +62,106 @@
     }
   }
 }
+
+@keyframes bg-float-slow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(14px, -16px, 0) scale(1.035);
+  }
+}
+
+@keyframes bg-drift-reverse {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(-16px, 12px, 0) rotate(4deg);
+  }
+}
+
+@keyframes bg-sway-gentle {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(10px, -6px, 0);
+  }
+}
+
+@keyframes bg-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes bg-spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes bg-pulse-soft {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.78;
+    transform: scale(1.05);
+  }
+}
+
+.animate-bg-float {
+  animation: bg-float-slow 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-bg-drift {
+  animation: bg-drift-reverse 22s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-bg-sway {
+  animation: bg-sway-gentle 16s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-bg-spin {
+  animation: bg-spin-slow 72s linear infinite;
+  will-change: transform;
+}
+
+.animate-bg-spin-reverse {
+  animation: bg-spin-reverse 96s linear infinite;
+  will-change: transform;
+}
+
+.animate-bg-pulse {
+  animation: bg-pulse-soft 14s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@media (max-width: 767px) {
+  .animate-bg-spin {
+    animation-duration: 96s;
+  }
+  .animate-bg-spin-reverse {
+    animation-duration: 120s;
+  }
+  .animate-bg-sway {
+    animation-duration: 24s;
+  }
+}
+

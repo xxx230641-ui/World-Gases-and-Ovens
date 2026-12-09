@@ -5601,1380 +5601,649 @@ export const PRODUCTS: Product[] = [
     ]
   },
   {
-    "id": "microwaves-55",
-    "slug": "microwaves-55",
+    "id": "mw-01",
+    "slug": "mw-01",
     "categoryId": "microwaves",
-    "nameAr": "ميكرويف بلت ان كونتي أسود",
-    "nameEn": "Conti Built-in Microwave Black",
-    "brand": "CONTI",
-    "model": "MICROWAVES-55",
-    "originAr": "صنع في إيطاليا",
-    "originEn": "Made in Italy",
-    "image": "/images/microwaves/IMG-20260901-WA0026.jpg",
-    "priceJod": 185,
-    "isFeatured": true,
-    "isSpecialOffer": false,
-    "sizeAr": "30 لتر",
-    "sizeEn": "30 L",
-    "descriptionAr": "ميكرويف بلت ان من ماركة كونتي الإيطالية، سعة 30 لتر مع شواية كهربائية، قفل أمان للأطفال، شاشة إلكترونية، 8 برامج أوتوماتيكية، وكفالة الوكيل.",
-    "descriptionEn": "Built-in microwave by Conti Italy, 30L capacity with electric grill, child safety lock, electronic display, 8 automatic programs, and agent warranty.",
-    "specs": [
-      {
-        "labelAr": "العلامة التجارية",
-        "labelEn": "Brand",
-        "valueAr": "CONTI",
-        "valueEn": "CONTI"
-      },
-      {
-        "labelAr": "رقم الموديل",
-        "labelEn": "Model",
-        "valueAr": "MICROWAVES-55",
-        "valueEn": "MICROWAVES-55"
-      },
-      {
-        "labelAr": "السعة",
-        "labelEn": "Capacity",
-        "valueAr": "30 لتر",
-        "valueEn": "30 L"
-      },
-      {
-        "labelAr": "بلد المنشأ",
-        "labelEn": "Origin",
-        "valueAr": "صنع في إيطاليا",
-        "valueEn": "Made in Italy"
-      },
-      {
-        "labelAr": "الوظائف",
-        "labelEn": "Functions",
-        "valueAr": "ميكرويف + شواية كهربائية",
-        "valueEn": "Microwave + Electric Grill"
-      },
-      {
-        "labelAr": "البرامج",
-        "labelEn": "Programs",
-        "valueAr": "8 برامج أوتوماتيكية + قفل أمان للأطفال",
-        "valueEn": "8 Auto Programs · Child Lock"
-      },
-      {
-        "labelAr": "الضمان",
-        "labelEn": "Warranty",
-        "valueAr": "كفالة الوكيل الرسمية",
-        "valueEn": "Official Agent Warranty"
-      }
-    ]
-  },
-  {
-    "id": "microwaves-56",
-    "slug": "microwaves-56",
-    "categoryId": "microwaves",
-    "nameAr": "ميكرويف بلت ان كونتي سيلفر",
-    "nameEn": "Conti Built-in Microwave Silver",
-    "brand": "CONTI",
-    "model": "MICROWAVES-56",
-    "originAr": "صنع في إيطاليا",
-    "originEn": "Made in Italy",
-    "image": "/images/microwaves/IMG-20260901-WA0028.jpg",
-    "priceJod": 185,
-    "isFeatured": false,
-    "isSpecialOffer": false,
-    "sizeAr": "30 لتر",
-    "sizeEn": "30 L",
-    "descriptionAr": "ميكرويف بلت ان من ماركة كونتي الإيطالية، سعة 30 لتر مع شواية كهربائية، قفل أمان للأطفال، شاشة إلكترونية، 8 برامج أوتوماتيكية، وكفالة الوكيل.",
-    "descriptionEn": "Built-in microwave by Conti Italy, 30L capacity with electric grill, child safety lock, electronic display, 8 automatic programs, and agent warranty.",
-    "specs": [
-      {
-        "labelAr": "العلامة التجارية",
-        "labelEn": "Brand",
-        "valueAr": "CONTI",
-        "valueEn": "CONTI"
-      },
-      {
-        "labelAr": "رقم الموديل",
-        "labelEn": "Model",
-        "valueAr": "MICROWAVES-56",
-        "valueEn": "MICROWAVES-56"
-      },
-      {
-        "labelAr": "السعة",
-        "labelEn": "Capacity",
-        "valueAr": "30 لتر",
-        "valueEn": "30 L"
-      },
-      {
-        "labelAr": "بلد المنشأ",
-        "labelEn": "Origin",
-        "valueAr": "صنع في إيطاليا",
-        "valueEn": "Made in Italy"
-      },
-      {
-        "labelAr": "الوظائف",
-        "labelEn": "Functions",
-        "valueAr": "ميكرويف + شواية كهربائية",
-        "valueEn": "Microwave + Electric Grill"
-      },
-      {
-        "labelAr": "البرامج",
-        "labelEn": "Programs",
-        "valueAr": "8 برامج أوتوماتيكية + قفل أمان للأطفال",
-        "valueEn": "8 Auto Programs · Child Lock"
-      },
-      {
-        "labelAr": "الضمان",
-        "labelEn": "Warranty",
-        "valueAr": "كفالة الوكيل الرسمية",
-        "valueEn": "Official Agent Warranty"
-      }
-    ]
-  },
-  {
-    "id": "microwaves-57",
-    "slug": "microwaves-57",
-    "categoryId": "microwaves",
-    "nameAr": "ميكرويف بلت ان بلوماتيك ستانلس",
-    "nameEn": "Blumatic Built-in Microwave Stainless Steel",
-    "brand": "BLUMATIC",
-    "model": "MICROWAVES-57",
-    "image": "/images/microwaves/IMG-20260901-WA0030.jpg",
-    "priceJod": 249,
-    "isFeatured": false,
-    "isSpecialOffer": false,
-    "sizeAr": "37 لتر",
-    "sizeEn": "37 L",
-    "descriptionAr": "ميكرويف بلت ان بلوماتيك سعة 37 لتر، شواية كهربائية، قفل أمان للأطفال، شاشة إلكترونية، 8 برامج أوتوماتيكية، وكفالة الوكيل.",
-    "descriptionEn": "Blumatic built-in microwave with 37L capacity, electric grill, child safety lock, electronic screen, 8 automatic programs, and agent warranty.",
-    "specs": [
-      {
-        "labelAr": "العلامة التجارية",
-        "labelEn": "Brand",
-        "valueAr": "BLUMATIC",
-        "valueEn": "BLUMATIC"
-      },
-      {
-        "labelAr": "رقم الموديل",
-        "labelEn": "Model",
-        "valueAr": "MICROWAVES-57",
-        "valueEn": "MICROWAVES-57"
-      },
-      {
-        "labelAr": "السعة",
-        "labelEn": "Capacity",
-        "valueAr": "37 لتر",
-        "valueEn": "37 L"
-      },
-      {
-        "labelAr": "الوظائف",
-        "labelEn": "Functions",
-        "valueAr": "ميكرويف + شواية كهربائية",
-        "valueEn": "Microwave + Electric Grill"
-      },
-      {
-        "labelAr": "البرامج",
-        "labelEn": "Programs",
-        "valueAr": "8 برامج أوتوماتيكية + قفل أمان للأطفال",
-        "valueEn": "8 Auto Programs · Child Lock"
-      },
-      {
-        "labelAr": "الضمان",
-        "labelEn": "Warranty",
-        "valueAr": "كفالة الوكيل الرسمية",
-        "valueEn": "Official Agent Warranty"
-      }
-    ]
-  },
-  {
-    "id": "microwaves-58",
-    "slug": "microwaves-58",
-    "categoryId": "microwaves",
-    "nameAr": "ميكرويف بلت ان إيلبا أسود",
-    "nameEn": "ELBA Built-in Microwave Black",
-    "brand": "ELBA",
-    "model": "MICROWAVES-58",
-    "originAr": "صنع في إيطاليا",
-    "originEn": "Made in Italy",
-    "image": "/images/microwaves/IMG-20260901-WA0032.jpg",
-    "priceJod": 375,
-    "isFeatured": true,
-    "isSpecialOffer": false,
-    "sizeAr": "38 لتر",
-    "sizeEn": "38 L",
-    "descriptionAr": "ميكرويف بلت ان ماركة إيلبا إيطالي الصنع سعة 38 لتر، شواية كهربائية، قفل أمان للأطفال، شاشة إلكترونية، 8 برامج أوتوماتيكية، وكفالة الوكيل.",
-    "descriptionEn": "ELBA Italian made built-in microwave, 38L capacity, electric grill, child lock, electronic display, 8 automatic programs, and agent warranty.",
-    "specs": [
-      {
-        "labelAr": "العلامة التجارية",
-        "labelEn": "Brand",
-        "valueAr": "ELBA",
-        "valueEn": "ELBA"
-      },
-      {
-        "labelAr": "رقم الموديل",
-        "labelEn": "Model",
-        "valueAr": "MICROWAVES-58",
-        "valueEn": "MICROWAVES-58"
-      },
-      {
-        "labelAr": "السعة",
-        "labelEn": "Capacity",
-        "valueAr": "38 لتر",
-        "valueEn": "38 L"
-      },
-      {
-        "labelAr": "بلد المنشأ",
-        "labelEn": "Origin",
-        "valueAr": "صنع في إيطاليا",
-        "valueEn": "Made in Italy"
-      },
-      {
-        "labelAr": "الوظائف",
-        "labelEn": "Functions",
-        "valueAr": "ميكرويف + شواية كهربائية",
-        "valueEn": "Microwave + Electric Grill"
-      },
-      {
-        "labelAr": "البرامج",
-        "labelEn": "Programs",
-        "valueAr": "8 برامج أوتوماتيكية + قفل أمان للأطفال",
-        "valueEn": "8 Auto Programs · Child Lock"
-      },
-      {
-        "labelAr": "الضمان",
-        "labelEn": "Warranty",
-        "valueAr": "كفالة الوكيل الرسمية",
-        "valueEn": "Official Agent Warranty"
-      }
-    ]
-  },
-  {
-    "id": "microwaves-59",
-    "slug": "microwaves-59",
-    "categoryId": "microwaves",
-    "nameAr": "ميكرويف بلت ان فاغ سيلفر",
-    "nameEn": "FAG Built-in Microwave Silver",
-    "brand": "FAG",
-    "model": "MICROWAVES-59",
-    "originAr": "صنع في إيطاليا",
-    "originEn": "Made in Italy",
-    "image": "/images/microwaves/IMG-20260901-WA0034.jpg",
-    "priceJod": 140,
-    "isFeatured": false,
-    "isSpecialOffer": false,
-    "sizeAr": "32 لتر",
-    "sizeEn": "32 L",
-    "descriptionAr": "ميكرويف بلت ان فاغ صنع في إيطاليا سعة 32 لتر، شواية كهربائية، قفل أمان للأطفال، شاشة إلكترونية، 8 برامج أوتوماتيكية، وكفالة الوكيل.",
-    "descriptionEn": "FAG built-in microwave made in Italy, 32L capacity, electric grill, child lock, electronic screen, 8 automatic programs, and agent warranty.",
-    "specs": [
-      {
-        "labelAr": "العلامة التجارية",
-        "labelEn": "Brand",
-        "valueAr": "FAG",
-        "valueEn": "FAG"
-      },
-      {
-        "labelAr": "رقم الموديل",
-        "labelEn": "Model",
-        "valueAr": "MICROWAVES-59",
-        "valueEn": "MICROWAVES-59"
-      },
-      {
-        "labelAr": "السعة",
-        "labelEn": "Capacity",
-        "valueAr": "32 لتر",
-        "valueEn": "32 L"
-      },
-      {
-        "labelAr": "بلد المنشأ",
-        "labelEn": "Origin",
-        "valueAr": "صنع في إيطاليا",
-        "valueEn": "Made in Italy"
-      },
-      {
-        "labelAr": "الوظائف",
-        "labelEn": "Functions",
-        "valueAr": "ميكرويف + شواية كهربائية",
-        "valueEn": "Microwave + Electric Grill"
-      },
-      {
-        "labelAr": "البرامج",
-        "labelEn": "Programs",
-        "valueAr": "8 برامج أوتوماتيكية + قفل أمان للأطفال",
-        "valueEn": "8 Auto Programs · Child Lock"
-      },
-      {
-        "labelAr": "الضمان",
-        "labelEn": "Warranty",
-        "valueAr": "كفالة الوكيل الرسمية",
-        "valueEn": "Official Agent Warranty"
-      }
-    ]
-  },
-  {
-    "id": "microwaves-60",
-    "slug": "microwaves-60",
-    "categoryId": "microwaves",
-    "nameAr": "ميكرويف بلت ان فاغ أسود",
-    "nameEn": "FAG Built-in Microwave Black",
-    "brand": "FAG",
-    "model": "MICROWAVES-60",
-    "originAr": "صنع في إيطاليا",
-    "originEn": "Made in Italy",
-    "image": "/images/microwaves/IMG-20260901-WA0036.jpg",
-    "priceJod": 145,
-    "isFeatured": false,
-    "isSpecialOffer": false,
-    "sizeAr": "32 لتر",
-    "sizeEn": "32 L",
-    "descriptionAr": "ميكرويف بلت ان فاغ صنع في إيطاليا سعة 32 لتر، شواية كهربائية، قفل أمان للأطفال، شاشة إلكترونية، 8 برامج أوتوماتيكية، وكفالة الوكيل.",
-    "descriptionEn": "FAG built-in microwave made in Italy, 32L capacity, electric grill, child lock, electronic screen, 8 automatic programs, and agent warranty.",
-    "specs": [
-      {
-        "labelAr": "العلامة التجارية",
-        "labelEn": "Brand",
-        "valueAr": "FAG",
-        "valueEn": "FAG"
-      },
-      {
-        "labelAr": "رقم الموديل",
-        "labelEn": "Model",
-        "valueAr": "MICROWAVES-60",
-        "valueEn": "MICROWAVES-60"
-      },
-      {
-        "labelAr": "السعة",
-        "labelEn": "Capacity",
-        "valueAr": "32 لتر",
-        "valueEn": "32 L"
-      },
-      {
-        "labelAr": "بلد المنشأ",
-        "labelEn": "Origin",
-        "valueAr": "صنع في إيطاليا",
-        "valueEn": "Made in Italy"
-      },
-      {
-        "labelAr": "الوظائف",
-        "labelEn": "Functions",
-        "valueAr": "ميكرويف + شواية كهربائية",
-        "valueEn": "Microwave + Electric Grill"
-      },
-      {
-        "labelAr": "البرامج",
-        "labelEn": "Programs",
-        "valueAr": "8 برامج أوتوماتيكية + قفل أمان للأطفال",
-        "valueEn": "8 Auto Programs · Child Lock"
-      },
-      {
-        "labelAr": "الضمان",
-        "labelEn": "Warranty",
-        "valueAr": "كفالة الوكيل الرسمية",
-        "valueEn": "Official Agent Warranty"
-      }
-    ]
-  },
-  {
-    "id": "microwaves-61",
-    "slug": "microwaves-61",
-    "categoryId": "microwaves",
-    "nameAr": "ميكرويف بلت ان بلوماتيك أسود",
-    "nameEn": "Blumatic Built-in Microwave Black",
-    "brand": "BLUMATIC",
-    "model": "MICROWAVES-61",
-    "image": "/images/microwaves/IMG-20260901-WA0038.jpg",
-    "priceJod": 249,
-    "isFeatured": false,
-    "isSpecialOffer": false,
-    "sizeAr": "37 لتر",
-    "sizeEn": "37 L",
-    "descriptionAr": "ميكرويف بلت ان بلوماتيك أسود سعة 37 لتر، شواية كهربائية، قفل أمان للأطفال، شاشة إلكترونية، 8 برامج أوتوماتيكية، وكفالة الوكيل.",
-    "descriptionEn": "Blumatic built-in microwave in black, 37L capacity, electric grill, child safety lock, electronic screen, 8 automatic programs, and agent warranty.",
-    "specs": [
-      {
-        "labelAr": "العلامة التجارية",
-        "labelEn": "Brand",
-        "valueAr": "BLUMATIC",
-        "valueEn": "BLUMATIC"
-      },
-      {
-        "labelAr": "رقم الموديل",
-        "labelEn": "Model",
-        "valueAr": "MICROWAVES-61",
-        "valueEn": "MICROWAVES-61"
-      },
-      {
-        "labelAr": "السعة",
-        "labelEn": "Capacity",
-        "valueAr": "37 لتر",
-        "valueEn": "37 L"
-      },
-      {
-        "labelAr": "الوظائف",
-        "labelEn": "Functions",
-        "valueAr": "ميكرويف + شواية كهربائية",
-        "valueEn": "Microwave + Electric Grill"
-      },
-      {
-        "labelAr": "البرامج",
-        "labelEn": "Programs",
-        "valueAr": "8 برامج أوتوماتيكية + قفل أمان للأطفال",
-        "valueEn": "8 Auto Programs · Child Lock"
-      },
-      {
-        "labelAr": "الضمان",
-        "labelEn": "Warranty",
-        "valueAr": "كفالة الوكيل الرسمية",
-        "valueEn": "Official Agent Warranty"
-      }
-    ]
-  },
-  {
-    "id": "microwaves-62",
-    "slug": "microwaves-62",
-    "categoryId": "microwaves",
-    "nameAr": "ميكرويف بلت ان فيرونا أسود",
-    "nameEn": "Verona Built-in Microwave Black",
-    "brand": "VERONA",
-    "model": "MICROWAVES-62",
-    "originAr": "صنع في إيطاليا",
-    "originEn": "Made in Italy",
-    "image": "/images/microwaves/IMG-20260901-WA0040.jpg",
-    "priceJod": 190,
-    "isFeatured": false,
-    "isSpecialOffer": false,
-    "sizeAr": "35 لتر",
-    "sizeEn": "35 L",
-    "descriptionAr": "ميكرويف بلت ان فيرونا إيطالي الصنع سعة 35 لتر، شواية كهربائية، قفل أمان للأطفال، شاشة إلكترونية، 8 برامج أوتوماتيكية، وكفالة الوكيل.",
-    "descriptionEn": "Verona built-in microwave made in Italy, 35L capacity, electric grill, child safety lock, electronic display, 8 automatic programs, and agent warranty.",
-    "specs": [
-      {
-        "labelAr": "العلامة التجارية",
-        "labelEn": "Brand",
-        "valueAr": "VERONA",
-        "valueEn": "VERONA"
-      },
-      {
-        "labelAr": "رقم الموديل",
-        "labelEn": "Model",
-        "valueAr": "MICROWAVES-62",
-        "valueEn": "MICROWAVES-62"
-      },
-      {
-        "labelAr": "السعة",
-        "labelEn": "Capacity",
-        "valueAr": "35 لتر",
-        "valueEn": "35 L"
-      },
-      {
-        "labelAr": "بلد المنشأ",
-        "labelEn": "Origin",
-        "valueAr": "صنع في إيطاليا",
-        "valueEn": "Made in Italy"
-      },
-      {
-        "labelAr": "الوظائف",
-        "labelEn": "Functions",
-        "valueAr": "ميكرويف + شواية كهربائية",
-        "valueEn": "Microwave + Electric Grill"
-      },
-      {
-        "labelAr": "البرامج",
-        "labelEn": "Programs",
-        "valueAr": "8 برامج أوتوماتيكية + قفل أمان للأطفال",
-        "valueEn": "8 Auto Programs · Child Lock"
-      },
-      {
-        "labelAr": "الضمان",
-        "labelEn": "Warranty",
-        "valueAr": "كفالة الوكيل الرسمية",
-        "valueEn": "Official Agent Warranty"
-      }
-    ]
-  },
-  {
-    "id": "microwaves-63",
-    "slug": "microwaves-63",
-    "categoryId": "microwaves",
-    "nameAr": "ميكرويف بلت ان فيرونا سيلفر",
-    "nameEn": "Verona Built-in Microwave Silver",
-    "brand": "VERONA",
-    "model": "MICROWAVES-63",
-    "originAr": "صنع في إيطاليا",
-    "originEn": "Made in Italy",
-    "image": "/images/microwaves/IMG-20260901-WA0042.jpg",
-    "priceJod": 190,
-    "isFeatured": false,
-    "isSpecialOffer": false,
-    "sizeAr": "35 لتر",
-    "sizeEn": "35 L",
-    "descriptionAr": "ميكرويف بلت ان فيرونا إيطالي الصنع سعة 35 لتر، شواية كهربائية، قفل أمان للأطفال، شاشة إلكترونية، 8 برامج أوتوماتيكية، وكفالة الوكيل.",
-    "descriptionEn": "Verona built-in microwave made in Italy, 35L capacity, electric grill, child safety lock, electronic display, 8 automatic programs, and agent warranty.",
-    "specs": [
-      {
-        "labelAr": "العلامة التجارية",
-        "labelEn": "Brand",
-        "valueAr": "VERONA",
-        "valueEn": "VERONA"
-      },
-      {
-        "labelAr": "رقم الموديل",
-        "labelEn": "Model",
-        "valueAr": "MICROWAVES-63",
-        "valueEn": "MICROWAVES-63"
-      },
-      {
-        "labelAr": "السعة",
-        "labelEn": "Capacity",
-        "valueAr": "35 لتر",
-        "valueEn": "35 L"
-      },
-      {
-        "labelAr": "بلد المنشأ",
-        "labelEn": "Origin",
-        "valueAr": "صنع في إيطاليا",
-        "valueEn": "Made in Italy"
-      },
-      {
-        "labelAr": "الوظائف",
-        "labelEn": "Functions",
-        "valueAr": "ميكرويف + شواية كهربائية",
-        "valueEn": "Microwave + Electric Grill"
-      },
-      {
-        "labelAr": "البرامج",
-        "labelEn": "Programs",
-        "valueAr": "8 برامج أوتوماتيكية + قفل أمان للأطفال",
-        "valueEn": "8 Auto Programs · Child Lock"
-      },
-      {
-        "labelAr": "الضمان",
-        "labelEn": "Warranty",
-        "valueAr": "كفالة الوكيل الرسمية",
-        "valueEn": "Official Agent Warranty"
-      }
-    ]
-  },
-  {
-    "id": "microwaves-64",
-    "slug": "microwaves-64",
-    "categoryId": "microwaves",
-    "nameAr": "ميكرويف بلت ان كندا أسود",
-    "nameEn": "Kinda Built-in Microwave Black",
-    "brand": "KINDA",
-    "model": "MICROWAVES-64",
-    "image": "/images/microwaves/IMG-20260901-WA0044.jpg",
-    "priceJod": 139,
-    "isFeatured": false,
-    "isSpecialOffer": false,
-    "sizeAr": "25 لتر",
-    "sizeEn": "25 L",
-    "descriptionAr": "ميكرويف بلت ان كندا سعة 25 لتر، شواية كهربائية، قفل أمان للأطفال، شاشة إلكترونية، 8 برامج أوتوماتيكية، وكفالة الوكيل.",
-    "descriptionEn": "Kinda built-in microwave, 25L capacity, electric grill, child safety lock, electronic display, 8 automatic programs, and agent warranty.",
-    "specs": [
-      {
-        "labelAr": "العلامة التجارية",
-        "labelEn": "Brand",
-        "valueAr": "KINDA",
-        "valueEn": "KINDA"
-      },
-      {
-        "labelAr": "رقم الموديل",
-        "labelEn": "Model",
-        "valueAr": "MICROWAVES-64",
-        "valueEn": "MICROWAVES-64"
-      },
-      {
-        "labelAr": "السعة",
-        "labelEn": "Capacity",
-        "valueAr": "25 لتر",
-        "valueEn": "25 L"
-      },
-      {
-        "labelAr": "الوظائف",
-        "labelEn": "Functions",
-        "valueAr": "ميكرويف + شواية كهربائية",
-        "valueEn": "Microwave + Electric Grill"
-      },
-      {
-        "labelAr": "البرامج",
-        "labelEn": "Programs",
-        "valueAr": "8 برامج أوتوماتيكية + قفل أمان للأطفال",
-        "valueEn": "8 Auto Programs · Child Lock"
-      },
-      {
-        "labelAr": "الضمان",
-        "labelEn": "Warranty",
-        "valueAr": "كفالة الوكيل الرسمية",
-        "valueEn": "Official Agent Warranty"
-      }
-    ]
-  },
-  {
-    "id": "microwaves-65",
-    "slug": "microwaves-65",
-    "categoryId": "microwaves",
-    "nameAr": "ميكرويف بلت ان سوبر شيف أسود",
-    "nameEn": "SuperChef Built-in Microwave Black",
-    "brand": "SUPERCHEF",
-    "model": "MICROWAVES-65",
-    "image": "/images/microwaves/IMG-20260901-WA0046.jpg",
-    "priceJod": 220,
-    "isFeatured": false,
-    "isSpecialOffer": false,
-    "sizeAr": "35 لتر",
-    "sizeEn": "35 L",
-    "descriptionAr": "ميكرويف بلت ان سوبر شيف سعة 35 لتر، شواية كهربائية، قفل أمان للأطفال، شاشة إلكترونية، 8 برامج أوتوماتيكية، وكفالة الوكيل.",
-    "descriptionEn": "SuperChef built-in microwave, 35L capacity, electric grill, child lock, electronic screen, 8 automatic programs, and agent warranty.",
-    "specs": [
-      {
-        "labelAr": "العلامة التجارية",
-        "labelEn": "Brand",
-        "valueAr": "SUPERCHEF",
-        "valueEn": "SUPERCHEF"
-      },
-      {
-        "labelAr": "رقم الموديل",
-        "labelEn": "Model",
-        "valueAr": "MICROWAVES-65",
-        "valueEn": "MICROWAVES-65"
-      },
-      {
-        "labelAr": "السعة",
-        "labelEn": "Capacity",
-        "valueAr": "35 لتر",
-        "valueEn": "35 L"
-      },
-      {
-        "labelAr": "الوظائف",
-        "labelEn": "Functions",
-        "valueAr": "ميكرويف + شواية كهربائية",
-        "valueEn": "Microwave + Electric Grill"
-      },
-      {
-        "labelAr": "البرامج",
-        "labelEn": "Programs",
-        "valueAr": "8 برامج أوتوماتيكية + قفل أمان للأطفال",
-        "valueEn": "8 Auto Programs · Child Lock"
-      },
-      {
-        "labelAr": "الضمان",
-        "labelEn": "Warranty",
-        "valueAr": "كفالة الوكيل الرسمية",
-        "valueEn": "Official Agent Warranty"
-      }
-    ]
-  },
-  {
-    "id": "microwaves-66",
-    "slug": "microwaves-66",
-    "categoryId": "microwaves",
-    "nameAr": "ميكرويف بلت ان سيلفرلاين أبيض",
-    "nameEn": "Silverline Built-in Microwave White",
+    "nameAr": "مايكرويف بلت ان سيلفرلاين أبيض 25 لتر",
+    "nameEn": "Silverline Built-in Microwave White 25L",
     "brand": "SILVERLINE",
-    "model": "MICROWAVES-66",
-    "image": "/images/microwaves/IMG-20260901-WA0048.jpg",
-    "priceJod": 129,
+    "model": "MW-01",
+    "image": "/assets/aistudio/01_Silverline_25L_125JD_f4f22dc7.jpg",
+    "priceJod": 125,
     "isFeatured": false,
     "isSpecialOffer": false,
     "sizeAr": "25 لتر",
     "sizeEn": "25 L",
-    "descriptionAr": "ميكرويف بلت ان سيلفرلاين أبيض سعة 25 لتر، شواية كهربائية، قفل أمان للأطفال، شاشة إلكترونية، 8 برامج أوتوماتيكية، وكفالة الوكيل.",
-    "descriptionEn": "Silverline built-in microwave in white, 25L capacity, electric grill, child lock, electronic display, 8 automatic programs, and agent warranty.",
+    "descriptionAr": "مايكرويف بلت ان من علامة SILVERLINE سعة 25 لتر، بإطار أبيض وباب زجاجي أسود، مزود بشاشة رقمية، قرص دوار وأزرار تحكم وزر فتح الباب.",
+    "descriptionEn": "SILVERLINE 25L built-in microwave featuring a white frame with black glass door, digital display, rotary dial, control buttons, and door release button.",
     "specs": [
-      {
-        "labelAr": "العلامة التجارية",
-        "labelEn": "Brand",
-        "valueAr": "SILVERLINE",
-        "valueEn": "SILVERLINE"
-      },
-      {
-        "labelAr": "رقم الموديل",
-        "labelEn": "Model",
-        "valueAr": "MICROWAVES-66",
-        "valueEn": "MICROWAVES-66"
-      },
-      {
-        "labelAr": "السعة",
-        "labelEn": "Capacity",
-        "valueAr": "25 لتر",
-        "valueEn": "25 L"
-      },
-      {
-        "labelAr": "الوظائف",
-        "labelEn": "Functions",
-        "valueAr": "ميكرويف + شواية كهربائية",
-        "valueEn": "Microwave + Electric Grill"
-      },
-      {
-        "labelAr": "البرامج",
-        "labelEn": "Programs",
-        "valueAr": "8 برامج أوتوماتيكية + قفل أمان للأطفال",
-        "valueEn": "8 Auto Programs · Child Lock"
-      },
-      {
-        "labelAr": "الضمان",
-        "labelEn": "Warranty",
-        "valueAr": "كفالة الوكيل الرسمية",
-        "valueEn": "Official Agent Warranty"
-      }
+      { "labelAr": "العلامة التجارية", "labelEn": "Brand", "valueAr": "SILVERLINE", "valueEn": "SILVERLINE" },
+      { "labelAr": "السعة", "labelEn": "Capacity", "valueAr": "25 لتر", "valueEn": "25 L" },
+      { "labelAr": "اللون", "labelEn": "Finish", "valueAr": "أبيض + واجهة باب سوداء", "valueEn": "White · Black Glass Door" },
+      { "labelAr": "التحكم", "labelEn": "Controls", "valueAr": "شاشة رقمية + أزرار وقرص دوار", "valueEn": "Digital Display · Buttons & Rotary Dial" }
     ]
   },
   {
-    "id": "microwaves-67",
-    "slug": "microwaves-67",
+    "id": "mw-02",
+    "slug": "mw-02",
     "categoryId": "microwaves",
-    "nameAr": "ميكرويف بلت ان كندا سيلفر",
-    "nameEn": "Kinda Built-in Microwave Silver",
-    "brand": "KINDA",
-    "model": "MICROWAVES-67",
-    "image": "/images/microwaves/IMG-20260901-WA0050.jpg",
-    "priceJod": 139,
-    "isFeatured": false,
-    "isSpecialOffer": false,
-    "sizeAr": "25 لتر",
-    "sizeEn": "25 L",
-    "descriptionAr": "ميكرويف بلت ان كندا سعة 25 لتر، شواية كهربائية، قفل أمان للأطفال، شاشة إلكترونية، 8 برامج أوتوماتيكية، وكفالة الوكيل.",
-    "descriptionEn": "Kinda built-in microwave, 25L capacity, electric grill, child safety lock, electronic display, 8 automatic programs, and agent warranty.",
-    "specs": [
-      {
-        "labelAr": "العلامة التجارية",
-        "labelEn": "Brand",
-        "valueAr": "KINDA",
-        "valueEn": "KINDA"
-      },
-      {
-        "labelAr": "رقم الموديل",
-        "labelEn": "Model",
-        "valueAr": "MICROWAVES-67",
-        "valueEn": "MICROWAVES-67"
-      },
-      {
-        "labelAr": "السعة",
-        "labelEn": "Capacity",
-        "valueAr": "25 لتر",
-        "valueEn": "25 L"
-      },
-      {
-        "labelAr": "الوظائف",
-        "labelEn": "Functions",
-        "valueAr": "ميكرويف + شواية كهربائية",
-        "valueEn": "Microwave + Electric Grill"
-      },
-      {
-        "labelAr": "البرامج",
-        "labelEn": "Programs",
-        "valueAr": "8 برامج أوتوماتيكية + قفل أمان للأطفال",
-        "valueEn": "8 Auto Programs · Child Lock"
-      },
-      {
-        "labelAr": "الضمان",
-        "labelEn": "Warranty",
-        "valueAr": "كفالة الوكيل الرسمية",
-        "valueEn": "Official Agent Warranty"
-      }
-    ]
-  },
-  {
-    "id": "microwaves-68",
-    "slug": "microwaves-68",
-    "categoryId": "microwaves",
-    "nameAr": "ميكرويف بلت ان أي تك أسود",
-    "nameEn": "A-Tec Built-in Microwave Black",
-    "brand": "A-TEC",
-    "model": "MICROWAVES-68",
-    "originAr": "صنع في إيطاليا",
-    "originEn": "Made in Italy",
-    "image": "/images/microwaves/IMG-20260901-WA0052.jpg",
-    "priceJod": 220,
-    "isFeatured": false,
-    "isSpecialOffer": false,
-    "sizeAr": "35 لتر",
-    "sizeEn": "35 L",
-    "descriptionAr": "ميكرويف بلت ان أي تك إيطالي الصنع سعة 35 لتر، شواية كهربائية، قفل أمان للأطفال، شاشة إلكترونية، 8 برامج أوتوماتيكية، وكفالة الوكيل.",
-    "descriptionEn": "A-Tec built-in microwave made in Italy, 35L capacity, electric grill, child safety lock, electronic display, 8 automatic programs, and agent warranty.",
-    "specs": [
-      {
-        "labelAr": "العلامة التجارية",
-        "labelEn": "Brand",
-        "valueAr": "A-TEC",
-        "valueEn": "A-TEC"
-      },
-      {
-        "labelAr": "رقم الموديل",
-        "labelEn": "Model",
-        "valueAr": "MICROWAVES-68",
-        "valueEn": "MICROWAVES-68"
-      },
-      {
-        "labelAr": "السعة",
-        "labelEn": "Capacity",
-        "valueAr": "35 لتر",
-        "valueEn": "35 L"
-      },
-      {
-        "labelAr": "بلد المنشأ",
-        "labelEn": "Origin",
-        "valueAr": "صنع في إيطاليا",
-        "valueEn": "Made in Italy"
-      },
-      {
-        "labelAr": "الوظائف",
-        "labelEn": "Functions",
-        "valueAr": "ميكرويف + شواية كهربائية",
-        "valueEn": "Microwave + Electric Grill"
-      },
-      {
-        "labelAr": "البرامج",
-        "labelEn": "Programs",
-        "valueAr": "8 برامج أوتوماتيكية + قفل أمان للأطفال",
-        "valueEn": "8 Auto Programs · Child Lock"
-      },
-      {
-        "labelAr": "الضمان",
-        "labelEn": "Warranty",
-        "valueAr": "كفالة الوكيل الرسمية",
-        "valueEn": "Official Agent Warranty"
-      }
-    ]
-  },
-  {
-    "id": "microwaves-69",
-    "slug": "microwaves-69",
-    "categoryId": "microwaves",
-    "nameAr": "ميكرويف بلت ان سوبر شيف سيلفر",
-    "nameEn": "SuperChef Built-in Microwave Silver",
-    "brand": "SUPERCHEF",
-    "model": "MICROWAVES-69",
-    "image": "/images/microwaves/IMG-20260901-WA0054.jpg",
-    "priceJod": 220,
-    "isFeatured": false,
-    "isSpecialOffer": false,
-    "sizeAr": "35 لتر",
-    "sizeEn": "35 L",
-    "descriptionAr": "ميكرويف بلت ان سوبر شيف سعة 35 لتر، شواية كهربائية، قفل أمان للأطفال، شاشة إلكترونية، 8 برامج أوتوماتيكية، وكفالة الوكيل.",
-    "descriptionEn": "SuperChef built-in microwave, 35L capacity, electric grill, child lock, electronic screen, 8 automatic programs, and agent warranty.",
-    "specs": [
-      {
-        "labelAr": "العلامة التجارية",
-        "labelEn": "Brand",
-        "valueAr": "SUPERCHEF",
-        "valueEn": "SUPERCHEF"
-      },
-      {
-        "labelAr": "رقم الموديل",
-        "labelEn": "Model",
-        "valueAr": "MICROWAVES-69",
-        "valueEn": "MICROWAVES-69"
-      },
-      {
-        "labelAr": "السعة",
-        "labelEn": "Capacity",
-        "valueAr": "35 لتر",
-        "valueEn": "35 L"
-      },
-      {
-        "labelAr": "الوظائف",
-        "labelEn": "Functions",
-        "valueAr": "ميكرويف + شواية كهربائية",
-        "valueEn": "Microwave + Electric Grill"
-      },
-      {
-        "labelAr": "البرامج",
-        "labelEn": "Programs",
-        "valueAr": "8 برامج أوتوماتيكية + قفل أمان للأطفال",
-        "valueEn": "8 Auto Programs · Child Lock"
-      },
-      {
-        "labelAr": "الضمان",
-        "labelEn": "Warranty",
-        "valueAr": "كفالة الوكيل الرسمية",
-        "valueEn": "Official Agent Warranty"
-      }
-    ]
-  },
-  {
-    "id": "microwaves-70",
-    "slug": "microwaves-70",
-    "categoryId": "microwaves",
-    "nameAr": "ميكرويف بلت ان A-TEC",
-    "nameEn": "A-TEC Built-in Microwave",
-    "brand": "A-TEC",
-    "model": "MICROWAVES-70",
-    "originAr": "صنع في إيطاليا",
-    "originEn": "Made in Italy",
-    "image": "/images/microwaves/IMG-20260901-WA0056.jpg",
-    "priceJod": 199,
-    "isFeatured": false,
-    "isSpecialOffer": false,
-    "sizeAr": "35 لتر",
-    "sizeEn": "35 L",
-    "descriptionAr": "سعة 35 لتر - شواية كهربائية - قفل أمان للأطفال - شاشة الكترونية - 8 برامج اوتوماتيكية - كفالة الوكيل - صنع في إيطاليا",
-    "descriptionEn": "35 Liters Capacity - Electric Grill - Child Safety Lock - Electronic Display - 8 Automatic Programs - Agent Warranty - Made in Italy",
-    "specs": [
-      {
-        "labelAr": "العلامة التجارية",
-        "labelEn": "Brand",
-        "valueAr": "A-TEC",
-        "valueEn": "A-TEC"
-      },
-      {
-        "labelAr": "رقم الموديل",
-        "labelEn": "Model",
-        "valueAr": "MICROWAVES-70",
-        "valueEn": "MICROWAVES-70"
-      },
-      {
-        "labelAr": "السعة",
-        "labelEn": "Capacity",
-        "valueAr": "35 لتر",
-        "valueEn": "35 L"
-      },
-      {
-        "labelAr": "بلد المنشأ",
-        "labelEn": "Origin",
-        "valueAr": "صنع في إيطاليا",
-        "valueEn": "Made in Italy"
-      },
-      {
-        "labelAr": "الوظائف",
-        "labelEn": "Functions",
-        "valueAr": "ميكرويف + شواية كهربائية",
-        "valueEn": "Microwave + Electric Grill"
-      },
-      {
-        "labelAr": "البرامج",
-        "labelEn": "Programs",
-        "valueAr": "8 برامج أوتوماتيكية + قفل أمان للأطفال",
-        "valueEn": "8 Auto Programs · Child Lock"
-      },
-      {
-        "labelAr": "الضمان",
-        "labelEn": "Warranty",
-        "valueAr": "كفالة الوكيل الرسمية",
-        "valueEn": "Official Agent Warranty"
-      }
-    ]
-  },
-  {
-    "id": "microwaves-71",
-    "slug": "microwaves-71",
-    "categoryId": "microwaves",
-    "nameAr": "ميكرويف بلت ان ELBA",
-    "nameEn": "ELBA Built-in Microwave",
-    "brand": "ELBA",
-    "model": "MICROWAVES-71",
-    "originAr": "صنع في إيطاليا",
-    "originEn": "Made in Italy",
-    "image": "/images/microwaves/IMG-20260901-WA0058.jpg",
-    "priceJod": 235,
-    "isFeatured": false,
-    "isSpecialOffer": false,
-    "sizeAr": "30 لتر",
-    "sizeEn": "30 L",
-    "descriptionAr": "سعة 30 لتر - شواية كهربائية - قفل أمان للأطفال - شاشة الكترونية - 8 برامج اوتوماتيكية - كفالة الوكيل - صنع في إيطاليا",
-    "descriptionEn": "30 Liters Capacity - Electric Grill - Child Safety Lock - Electronic Display - 8 Automatic Programs - Agent Warranty - Made in Italy",
-    "specs": [
-      {
-        "labelAr": "العلامة التجارية",
-        "labelEn": "Brand",
-        "valueAr": "ELBA",
-        "valueEn": "ELBA"
-      },
-      {
-        "labelAr": "رقم الموديل",
-        "labelEn": "Model",
-        "valueAr": "MICROWAVES-71",
-        "valueEn": "MICROWAVES-71"
-      },
-      {
-        "labelAr": "السعة",
-        "labelEn": "Capacity",
-        "valueAr": "30 لتر",
-        "valueEn": "30 L"
-      },
-      {
-        "labelAr": "بلد المنشأ",
-        "labelEn": "Origin",
-        "valueAr": "صنع في إيطاليا",
-        "valueEn": "Made in Italy"
-      },
-      {
-        "labelAr": "الوظائف",
-        "labelEn": "Functions",
-        "valueAr": "ميكرويف + شواية كهربائية",
-        "valueEn": "Microwave + Electric Grill"
-      },
-      {
-        "labelAr": "البرامج",
-        "labelEn": "Programs",
-        "valueAr": "8 برامج أوتوماتيكية + قفل أمان للأطفال",
-        "valueEn": "8 Auto Programs · Child Lock"
-      },
-      {
-        "labelAr": "الضمان",
-        "labelEn": "Warranty",
-        "valueAr": "كفالة الوكيل الرسمية",
-        "valueEn": "Official Agent Warranty"
-      }
-    ]
-  },
-  {
-    "id": "microwaves-72",
-    "slug": "microwaves-72",
-    "categoryId": "microwaves",
-    "nameAr": "ميكرويف بلت ان MAIELER",
-    "nameEn": "MAIELER Built-in Microwave",
-    "brand": "MAIELER",
-    "model": "MICROWAVES-72",
-    "originAr": "صنع في إيطاليا",
-    "originEn": "Made in Italy",
-    "image": "/images/microwaves/IMG-20260901-WA0060.jpg",
-    "priceJod": 185,
-    "isFeatured": false,
-    "isSpecialOffer": false,
-    "sizeAr": "35 لتر",
-    "sizeEn": "35 L",
-    "descriptionAr": "سعة 35 لتر - شواية كهربائية - قفل أمان للأطفال - شاشة الكترونية - 8 برامج اوتوماتيكية - كفالة الوكيل - صنع في إيطاليا",
-    "descriptionEn": "35 Liters Capacity - Electric Grill - Child Safety Lock - Electronic Display - 8 Automatic Programs - Agent Warranty - Made in Italy",
-    "specs": [
-      {
-        "labelAr": "العلامة التجارية",
-        "labelEn": "Brand",
-        "valueAr": "MAIELER",
-        "valueEn": "MAIELER"
-      },
-      {
-        "labelAr": "رقم الموديل",
-        "labelEn": "Model",
-        "valueAr": "MICROWAVES-72",
-        "valueEn": "MICROWAVES-72"
-      },
-      {
-        "labelAr": "السعة",
-        "labelEn": "Capacity",
-        "valueAr": "35 لتر",
-        "valueEn": "35 L"
-      },
-      {
-        "labelAr": "بلد المنشأ",
-        "labelEn": "Origin",
-        "valueAr": "صنع في إيطاليا",
-        "valueEn": "Made in Italy"
-      },
-      {
-        "labelAr": "الوظائف",
-        "labelEn": "Functions",
-        "valueAr": "ميكرويف + شواية كهربائية",
-        "valueEn": "Microwave + Electric Grill"
-      },
-      {
-        "labelAr": "البرامج",
-        "labelEn": "Programs",
-        "valueAr": "8 برامج أوتوماتيكية + قفل أمان للأطفال",
-        "valueEn": "8 Auto Programs · Child Lock"
-      },
-      {
-        "labelAr": "الضمان",
-        "labelEn": "Warranty",
-        "valueAr": "كفالة الوكيل الرسمية",
-        "valueEn": "Official Agent Warranty"
-      }
-    ]
-  },
-  {
-    "id": "microwaves-73",
-    "slug": "microwaves-73",
-    "categoryId": "microwaves",
-    "nameAr": "ميكرويف بلت ان SILVERLINE",
-    "nameEn": "SILVERLINE Built-in Microwave",
+    "nameAr": "مايكرويف بلت ان سيلفرلاين أبيض 35 لتر",
+    "nameEn": "Silverline Built-in Microwave White 35L",
     "brand": "SILVERLINE",
-    "model": "MICROWAVES-73",
-    "image": "/images/microwaves/IMG-20260901-WA0062.jpg",
-    "priceJod": 185,
-    "isFeatured": false,
-    "isSpecialOffer": false,
-    "sizeAr": "35 لتر",
-    "sizeEn": "35 L",
-    "descriptionAr": "سعة 35 لتر - شواية كهربائية - قفل أمان للأطفال - شاشة الكترونية - 8 برامج اوتوماتيكية - كفالة الوكيل",
-    "descriptionEn": "35 Liters Capacity - Electric Grill - Child Safety Lock - Electronic Display - 8 Automatic Programs - Agent Warranty",
-    "specs": [
-      {
-        "labelAr": "العلامة التجارية",
-        "labelEn": "Brand",
-        "valueAr": "SILVERLINE",
-        "valueEn": "SILVERLINE"
-      },
-      {
-        "labelAr": "رقم الموديل",
-        "labelEn": "Model",
-        "valueAr": "MICROWAVES-73",
-        "valueEn": "MICROWAVES-73"
-      },
-      {
-        "labelAr": "السعة",
-        "labelEn": "Capacity",
-        "valueAr": "35 لتر",
-        "valueEn": "35 L"
-      },
-      {
-        "labelAr": "الوظائف",
-        "labelEn": "Functions",
-        "valueAr": "ميكرويف + شواية كهربائية",
-        "valueEn": "Microwave + Electric Grill"
-      },
-      {
-        "labelAr": "البرامج",
-        "labelEn": "Programs",
-        "valueAr": "8 برامج أوتوماتيكية + قفل أمان للأطفال",
-        "valueEn": "8 Auto Programs · Child Lock"
-      },
-      {
-        "labelAr": "الضمان",
-        "labelEn": "Warranty",
-        "valueAr": "كفالة الوكيل الرسمية",
-        "valueEn": "Official Agent Warranty"
-      }
-    ]
-  },
-  {
-    "id": "microwaves-74",
-    "slug": "microwaves-74",
-    "categoryId": "microwaves",
-    "nameAr": "ميكرويف بلت ان MAIELER",
-    "nameEn": "MAIELER Built-in Microwave",
-    "brand": "MAIELER",
-    "model": "MICROWAVES-74",
-    "originAr": "صنع في إيطاليا",
-    "originEn": "Made in Italy",
-    "image": "/images/microwaves/IMG-20260901-WA0064.jpg",
+    "model": "MW-02",
+    "image": "/assets/aistudio/02_Silverline_35L_White_175JD_16f4dddd.jpg",
     "priceJod": 175,
     "isFeatured": false,
     "isSpecialOffer": false,
     "sizeAr": "35 لتر",
     "sizeEn": "35 L",
-    "descriptionAr": "سعة 35 لتر - شواية كهربائية - قفل أمان للأطفال - شاشة الكترونية - 8 برامج اوتوماتيكية - كفالة الوكيل - صنع في إيطاليا",
-    "descriptionEn": "35 Liters Capacity - Electric Grill - Child Safety Lock - Electronic Display - 8 Automatic Programs - Agent Warranty - Made in Italy",
+    "descriptionAr": "مايكرويف بلت ان من علامة SILVERLINE سعة 35 لتر، بإطار أبيض وباب زجاجي أسود، شاشة رقمية ولوحة تحكم جانبية باللمس مع زر فتح الباب.",
+    "descriptionEn": "SILVERLINE 35L built-in microwave in a white frame with black door glass, digital display, side touch control panel, and door release button.",
     "specs": [
-      {
-        "labelAr": "العلامة التجارية",
-        "labelEn": "Brand",
-        "valueAr": "MAIELER",
-        "valueEn": "MAIELER"
-      },
-      {
-        "labelAr": "رقم الموديل",
-        "labelEn": "Model",
-        "valueAr": "MICROWAVES-74",
-        "valueEn": "MICROWAVES-74"
-      },
-      {
-        "labelAr": "السعة",
-        "labelEn": "Capacity",
-        "valueAr": "35 لتر",
-        "valueEn": "35 L"
-      },
-      {
-        "labelAr": "بلد المنشأ",
-        "labelEn": "Origin",
-        "valueAr": "صنع في إيطاليا",
-        "valueEn": "Made in Italy"
-      },
-      {
-        "labelAr": "الوظائف",
-        "labelEn": "Functions",
-        "valueAr": "ميكرويف + شواية كهربائية",
-        "valueEn": "Microwave + Electric Grill"
-      },
-      {
-        "labelAr": "البرامج",
-        "labelEn": "Programs",
-        "valueAr": "8 برامج أوتوماتيكية + قفل أمان للأطفال",
-        "valueEn": "8 Auto Programs · Child Lock"
-      },
-      {
-        "labelAr": "الضمان",
-        "labelEn": "Warranty",
-        "valueAr": "كفالة الوكيل الرسمية",
-        "valueEn": "Official Agent Warranty"
-      }
+      { "labelAr": "العلامة التجارية", "labelEn": "Brand", "valueAr": "SILVERLINE", "valueEn": "SILVERLINE" },
+      { "labelAr": "السعة", "labelEn": "Capacity", "valueAr": "35 لتر", "valueEn": "35 L" },
+      { "labelAr": "اللون", "labelEn": "Finish", "valueAr": "أبيض + باب زجاجي أسود", "valueEn": "White · Black Glass Door" },
+      { "labelAr": "التحكم", "labelEn": "Controls", "valueAr": "شاشة رقمية + تحكم باللمس", "valueEn": "Digital Display · Touch Controls" }
     ]
   },
   {
-    "id": "microwaves-75",
-    "slug": "microwaves-75",
+    "id": "mw-03",
+    "slug": "mw-03",
     "categoryId": "microwaves",
-    "nameAr": "ميكرويف بلت ان SILVERLINE",
-    "nameEn": "SILVERLINE Built-in Microwave",
+    "nameAr": "مايكرويف بلت ان سيلفرلاين أسود 35 لتر",
+    "nameEn": "Silverline Built-in Microwave Black 35L",
     "brand": "SILVERLINE",
-    "model": "MICROWAVES-75",
-    "image": "/images/microwaves/IMG-20260901-WA0066.jpg",
+    "model": "MW-03",
+    "image": "/assets/aistudio/03_Silverline_35L_Black_185JD_e556f87a.jpg",
+    "priceJod": 185,
+    "isFeatured": false,
+    "isSpecialOffer": false,
+    "sizeAr": "35 لتر",
+    "sizeEn": "35 L",
+    "descriptionAr": "مايكرويف بلت ان من علامة SILVERLINE سعة 35 لتر باللون الأسود الكامل، مزود بشاشة رقمية ولوحة تحكم جانبية باللمس وزر فتح الباب.",
+    "descriptionEn": "SILVERLINE 35L built-in microwave in all-black finish with digital screen, side touch control panel, and door release button.",
+    "specs": [
+      { "labelAr": "العلامة التجارية", "labelEn": "Brand", "valueAr": "SILVERLINE", "valueEn": "SILVERLINE" },
+      { "labelAr": "السعة", "labelEn": "Capacity", "valueAr": "35 لتر", "valueEn": "35 L" },
+      { "labelAr": "اللون", "labelEn": "Finish", "valueAr": "أسود", "valueEn": "Black" },
+      { "labelAr": "التحكم", "labelEn": "Controls", "valueAr": "شاشة رقمية + تحكم باللمس", "valueEn": "Digital Display · Touch Controls" }
+    ]
+  },
+  {
+    "id": "mw-04",
+    "slug": "mw-04",
+    "categoryId": "microwaves",
+    "nameAr": "مايكرويف بلت ان LG",
+    "nameEn": "LG Built-in Microwave",
+    "brand": "LG",
+    "model": "MW-04",
+    "image": "/assets/aistudio/04_LG_BuiltIn_a38a5062.jpg",
+    "priceJod": null,
+    "isFeatured": false,
+    "isSpecialOffer": false,
+    "sizeAr": "بلت إن",
+    "sizeEn": "Built-in",
+    "descriptionAr": "مايكرويف بلت ان LG باللون الأسود، مزود بشاشة رقمية ولوحة تحكم باللمس جانبية. تتوفر تفاصيل السعة والسعر عند الاستفسار.",
+    "descriptionEn": "LG built-in microwave in black finish with digital display and side touch control panel. Exact capacity and price are available upon inquiry.",
+    "specs": [
+      { "labelAr": "العلامة التجارية", "labelEn": "Brand", "valueAr": "LG", "valueEn": "LG" },
+      { "labelAr": "نوع التركيب", "labelEn": "Installation", "valueAr": "بلت إن (مدمج)", "valueEn": "Built-in" },
+      { "labelAr": "اللون", "labelEn": "Finish", "valueAr": "أسود", "valueEn": "Black" },
+      { "labelAr": "التحكم", "labelEn": "Controls", "valueAr": "شاشة رقمية + تحكم باللمس", "valueEn": "Digital Display · Touch Panel" }
+    ]
+  },
+  {
+    "id": "mw-05",
+    "slug": "mw-05",
+    "categoryId": "microwaves",
+    "nameAr": "مايكرويف بلت ان (أسعار تبدأ من 99 دينار)",
+    "nameEn": "Built-in Microwave (Starting from 99 JOD)",
+    "brand": "Built-in",
+    "model": "MW-05",
+    "image": "/assets/aistudio/05_BuiltIn_Starting_From_99JD_1969faf2.jpg",
+    "priceJod": 99,
+    "isFeatured": false,
+    "isSpecialOffer": true,
+    "sizeAr": "بلت إن · أسعار تبدأ من 99 د.أ",
+    "sizeEn": "Built-in · Starting from 99 JOD",
+    "descriptionAr": "مايكرويف بلت ان بتصميم ستيل فضي وباب زجاجي أسود مع شاشة رقمية وقرص دوار وأزرار تحكم. أسعار تبدأ من 99 دينار أردني.",
+    "descriptionEn": "Built-in microwave in stainless steel finish with black glass door, digital screen, rotary dial, and control buttons. Prices starting from 99 JOD.",
+    "specs": [
+      { "labelAr": "نوع التركيب", "labelEn": "Installation", "valueAr": "بلت إن (مدمج)", "valueEn": "Built-in" },
+      { "labelAr": "السعر المكتوب", "labelEn": "Listed Price", "valueAr": "أسعار تبدأ من 99 د.أ", "valueEn": "Starting from 99 JOD" },
+      { "labelAr": "اللون", "labelEn": "Finish", "valueAr": "ستيل فضي + باب أسود", "valueEn": "Silver Steel · Black Door" },
+      { "labelAr": "التحكم", "labelEn": "Controls", "valueAr": "شاشة رقمية + أزرار وقرص دوار", "valueEn": "Digital Display · Buttons & Rotary Dial" }
+    ]
+  },
+  {
+    "id": "mw-06",
+    "slug": "mw-06",
+    "categoryId": "microwaves",
+    "nameAr": "مايكرويف بلت ان كونتي ستيل 30 لتر",
+    "nameEn": "Conti Built-in Microwave Silver 30L",
+    "brand": "CONTI",
+    "model": "MW-06",
+    "image": "/assets/aistudio/06_Conti_30L_Silver_185JD_6763c8c2.jpg",
+    "priceJod": 185,
+    "isFeatured": false,
+    "isSpecialOffer": false,
+    "sizeAr": "30 لتر",
+    "sizeEn": "30 L",
+    "descriptionAr": "مايكرويف بلت ان من علامة CONTI سعة 30 لتر، بإطار ستيل فضي وباب زجاجي أسود، شاشة رقمية حمراء، 6 أزرار تحكم وقرص دوار فضي وزر فتح الباب.",
+    "descriptionEn": "CONTI 30L built-in microwave in brushed silver steel with black door window, red digital display, 6 control buttons, silver rotary dial, and door button.",
+    "specs": [
+      { "labelAr": "العلامة التجارية", "labelEn": "Brand", "valueAr": "CONTI", "valueEn": "CONTI" },
+      { "labelAr": "السعة", "labelEn": "Capacity", "valueAr": "30 لتر", "valueEn": "30 L" },
+      { "labelAr": "اللون", "labelEn": "Finish", "valueAr": "ستيل فضي + باب أسود", "valueEn": "Silver Steel · Black Door" },
+      { "labelAr": "التحكم", "labelEn": "Controls", "valueAr": "شاشة رقمية + 6 أزرار وقرص دوار", "valueEn": "Digital Display · 6 Buttons & Rotary Dial" }
+    ]
+  },
+  {
+    "id": "mw-07",
+    "slug": "mw-07",
+    "categoryId": "microwaves",
+    "nameAr": "مايكرويف بلت ان كونتي أسود 30 لتر",
+    "nameEn": "Conti Built-in Microwave Black 30L",
+    "brand": "CONTI",
+    "model": "MW-07",
+    "originAr": "إيطاليا",
+    "originEn": "Italy",
+    "image": "/assets/aistudio/07_Conti_30L_Black_185JD_7431ef58.jpg",
+    "priceJod": 185,
+    "isFeatured": false,
+    "isSpecialOffer": false,
+    "sizeAr": "30 لتر",
+    "sizeEn": "30 L",
+    "descriptionAr": "مايكرويف بلت ان من علامة CONTI ITALY سعة 30 لتر باللون الأسود، مزود بشاشة رقمية، أزرار لمس وقرص دوار وزر فتح الباب.",
+    "descriptionEn": "CONTI ITALY 30L built-in microwave in black glass finish, featuring a digital display, touch controls, rotary dial, and door release button.",
+    "specs": [
+      { "labelAr": "العلامة التجارية", "labelEn": "Brand", "valueAr": "CONTI", "valueEn": "CONTI" },
+      { "labelAr": "السعة", "labelEn": "Capacity", "valueAr": "30 لتر", "valueEn": "30 L" },
+      { "labelAr": "المنشأ الظاهر", "labelEn": "Origin", "valueAr": "إيطاليا (CONTI ITALY)", "valueEn": "Italy (CONTI ITALY)" },
+      { "labelAr": "اللون", "labelEn": "Finish", "valueAr": "أسود", "valueEn": "Black" },
+      { "labelAr": "التحكم", "labelEn": "Controls", "valueAr": "شاشة رقمية + لمس وقرص دوار", "valueEn": "Digital Display · Touch & Rotary Dial" }
+    ]
+  },
+  {
+    "id": "mw-08",
+    "slug": "mw-08",
+    "categoryId": "microwaves",
+    "nameAr": "مايكرويف بلت ان كونتي أسود 44 لتر",
+    "nameEn": "Conti Built-in Microwave Black 44L",
+    "brand": "CONTI",
+    "model": "MW-08",
+    "image": "/assets/aistudio/08_Conti_44L_Black_399JD_43e415fa.jpg",
+    "priceJod": 399,
+    "isFeatured": true,
+    "isSpecialOffer": false,
+    "sizeAr": "44 لتر",
+    "sizeEn": "44 L",
+    "descriptionAr": "مايكرويف بلت ان من علامة CONTI بسعة كبيرة 44 لتر، بواجهة سوداء وباب يفتح للأسفل مع مقبض ستيل أفقي، شاشة رقمية وسطية ومقبضين دوارين وأزرار لمس.",
+    "descriptionEn": "CONTI large-capacity 44L built-in microwave in black glass with drop-down door, horizontal steel handle, central digital screen, dual rotary knobs, and touch buttons.",
+    "specs": [
+      { "labelAr": "العلامة التجارية", "labelEn": "Brand", "valueAr": "CONTI", "valueEn": "CONTI" },
+      { "labelAr": "السعة", "labelEn": "Capacity", "valueAr": "44 لتر", "valueEn": "44 L" },
+      { "labelAr": "اللون", "labelEn": "Finish", "valueAr": "أسود + مقبض ستيل", "valueEn": "Black · Steel Handle" },
+      { "labelAr": "الباب", "labelEn": "Door Style", "valueAr": "باب يفتح للأسفل بمقبض أفقي", "valueEn": "Drop-Down Door with Horizontal Handle" },
+      { "labelAr": "التحكم", "labelEn": "Controls", "valueAr": "شاشة رقمية + مقبضان دواران ولمس", "valueEn": "Digital Display · Dual Knobs & Touch" }
+    ]
+  },
+  {
+    "id": "mw-09",
+    "slug": "mw-09",
+    "categoryId": "microwaves",
+    "nameAr": "مايكرويف بلت ان مايلر ستيل 35 لتر",
+    "nameEn": "Maieler Built-in Microwave Silver 35L",
+    "brand": "MAIELER",
+    "model": "MW-09",
+    "originAr": "صنع في إيطاليا",
+    "originEn": "Made in Italy",
+    "image": "/assets/aistudio/09_Maieler_35L_Silver_175JD_58ac27dc.jpg",
     "priceJod": 175,
     "isFeatured": false,
     "isSpecialOffer": false,
     "sizeAr": "35 لتر",
     "sizeEn": "35 L",
-    "descriptionAr": "سعة 35 لتر - شواية كهربائية - قفل أمان للأطفال - شاشة الكترونية - 8 برامج اوتوماتيكية - كفالة الوكيل",
-    "descriptionEn": "35 Liters Capacity - Electric Grill - Child Safety Lock - Electronic Display - 8 Automatic Programs - Agent Warranty",
+    "descriptionAr": "مايكرويف بلت ان MAIELER صنع في إيطاليا سعة 35 لتر، بإطار ستيل فضي وباب زجاجي أسود، شاشة رقمية وقرصين دوارين وزرين أفقيين وزر فتح الباب.",
+    "descriptionEn": "MAIELER 35L built-in microwave made in Italy, featuring a silver steel frame, black door window, digital display, dual rotary dials, twin buttons, and door release.",
     "specs": [
-      {
-        "labelAr": "العلامة التجارية",
-        "labelEn": "Brand",
-        "valueAr": "SILVERLINE",
-        "valueEn": "SILVERLINE"
-      },
-      {
-        "labelAr": "رقم الموديل",
-        "labelEn": "Model",
-        "valueAr": "MICROWAVES-75",
-        "valueEn": "MICROWAVES-75"
-      },
-      {
-        "labelAr": "السعة",
-        "labelEn": "Capacity",
-        "valueAr": "35 لتر",
-        "valueEn": "35 L"
-      },
-      {
-        "labelAr": "الوظائف",
-        "labelEn": "Functions",
-        "valueAr": "ميكرويف + شواية كهربائية",
-        "valueEn": "Microwave + Electric Grill"
-      },
-      {
-        "labelAr": "البرامج",
-        "labelEn": "Programs",
-        "valueAr": "8 برامج أوتوماتيكية + قفل أمان للأطفال",
-        "valueEn": "8 Auto Programs · Child Lock"
-      },
-      {
-        "labelAr": "الضمان",
-        "labelEn": "Warranty",
-        "valueAr": "كفالة الوكيل الرسمية",
-        "valueEn": "Official Agent Warranty"
-      }
+      { "labelAr": "العلامة التجارية", "labelEn": "Brand", "valueAr": "MAIELER", "valueEn": "MAIELER" },
+      { "labelAr": "السعة", "labelEn": "Capacity", "valueAr": "35 لتر", "valueEn": "35 L" },
+      { "labelAr": "بلد المنشأ", "labelEn": "Origin", "valueAr": "صنع في إيطاليا", "valueEn": "Made in Italy" },
+      { "labelAr": "اللون", "labelEn": "Finish", "valueAr": "ستيل فضي + باب أسود", "valueEn": "Silver Steel · Black Door" },
+      { "labelAr": "التحكم", "labelEn": "Controls", "valueAr": "شاشة رقمية + قرصان دواران", "valueEn": "Digital Display · Dual Rotary Dials" }
     ]
   },
   {
-    "id": "microwaves-76",
-    "slug": "microwaves-76",
+    "id": "mw-10",
+    "slug": "mw-10",
     "categoryId": "microwaves",
-    "nameAr": "ميكرويف بلت ان ELBA",
-    "nameEn": "ELBA Built-in Microwave",
-    "brand": "ELBA",
-    "model": "MICROWAVES-76",
-    "originAr": "صنع في إيطاليا",
-    "originEn": "Made in Italy",
-    "image": "/images/microwaves/IMG-20260901-WA0068.jpg",
-    "priceJod": 249,
-    "isFeatured": false,
-    "isSpecialOffer": false,
-    "sizeAr": "30 لتر",
-    "sizeEn": "30 L",
-    "descriptionAr": "سعة 30 لتر - شواية كهربائية - قفل أمان للأطفال - شاشة الكترونية - 8 برامج اوتوماتيكية - كفالة الوكيل - صنع في إيطاليا",
-    "descriptionEn": "30 Liters Capacity - Electric Grill - Child Safety Lock - Electronic Display - 8 Automatic Programs - Agent Warranty - Made in Italy",
-    "specs": [
-      {
-        "labelAr": "العلامة التجارية",
-        "labelEn": "Brand",
-        "valueAr": "ELBA",
-        "valueEn": "ELBA"
-      },
-      {
-        "labelAr": "رقم الموديل",
-        "labelEn": "Model",
-        "valueAr": "MICROWAVES-76",
-        "valueEn": "MICROWAVES-76"
-      },
-      {
-        "labelAr": "السعة",
-        "labelEn": "Capacity",
-        "valueAr": "30 لتر",
-        "valueEn": "30 L"
-      },
-      {
-        "labelAr": "بلد المنشأ",
-        "labelEn": "Origin",
-        "valueAr": "صنع في إيطاليا",
-        "valueEn": "Made in Italy"
-      },
-      {
-        "labelAr": "الوظائف",
-        "labelEn": "Functions",
-        "valueAr": "ميكرويف + شواية كهربائية",
-        "valueEn": "Microwave + Electric Grill"
-      },
-      {
-        "labelAr": "البرامج",
-        "labelEn": "Programs",
-        "valueAr": "8 برامج أوتوماتيكية + قفل أمان للأطفال",
-        "valueEn": "8 Auto Programs · Child Lock"
-      },
-      {
-        "labelAr": "الضمان",
-        "labelEn": "Warranty",
-        "valueAr": "كفالة الوكيل الرسمية",
-        "valueEn": "Official Agent Warranty"
-      }
-    ]
-  },
-  {
-    "id": "microwaves-77",
-    "slug": "microwaves-77",
-    "categoryId": "microwaves",
-    "nameAr": "ميكرويف بلت ان MAIELER",
-    "nameEn": "MAIELER Built-in Microwave",
+    "nameAr": "مايكرويف بلت ان مايلر أسود بمقبض 35 لتر",
+    "nameEn": "Maieler Built-in Microwave Black Handle 35L",
     "brand": "MAIELER",
-    "model": "MICROWAVES-77",
+    "model": "MW-10",
     "originAr": "صنع في إيطاليا",
     "originEn": "Made in Italy",
-    "image": "/images/microwaves/IMG-20260901-WA0070.jpg",
+    "image": "/assets/aistudio/10_Maieler_35L_Black_240JD_ec8cac7d.jpg",
     "priceJod": 240,
     "isFeatured": false,
     "isSpecialOffer": false,
     "sizeAr": "35 لتر",
     "sizeEn": "35 L",
-    "descriptionAr": "سعة 35 لتر - شواية كهربائية - قفل أمان للأطفال - شاشة الكترونية - 8 برامج اوتوماتيكية - كفالة الوكيل - صنع في إيطاليا",
-    "descriptionEn": "35 Liters Capacity - Electric Grill - Child Safety Lock - Electronic Display - 8 Automatic Programs - Agent Warranty - Made in Italy",
+    "descriptionAr": "مايكرويف بلت ان MAIELER صنع في إيطاليا سعة 35 لتر باللون الأسود، بباب يفتح للأسفل ومقبض ستيل أفقي وشاشة تحكم علوية باللمس.",
+    "descriptionEn": "MAIELER 35L built-in microwave made in Italy in black glass with drop-down door, horizontal stainless handle, and top touch digital display.",
     "specs": [
-      {
-        "labelAr": "العلامة التجارية",
-        "labelEn": "Brand",
-        "valueAr": "MAIELER",
-        "valueEn": "MAIELER"
-      },
-      {
-        "labelAr": "رقم الموديل",
-        "labelEn": "Model",
-        "valueAr": "MICROWAVES-77",
-        "valueEn": "MICROWAVES-77"
-      },
-      {
-        "labelAr": "السعة",
-        "labelEn": "Capacity",
-        "valueAr": "35 لتر",
-        "valueEn": "35 L"
-      },
-      {
-        "labelAr": "بلد المنشأ",
-        "labelEn": "Origin",
-        "valueAr": "صنع في إيطاليا",
-        "valueEn": "Made in Italy"
-      },
-      {
-        "labelAr": "الوظائف",
-        "labelEn": "Functions",
-        "valueAr": "ميكرويف + شواية كهربائية",
-        "valueEn": "Microwave + Electric Grill"
-      },
-      {
-        "labelAr": "البرامج",
-        "labelEn": "Programs",
-        "valueAr": "8 برامج أوتوماتيكية + قفل أمان للأطفال",
-        "valueEn": "8 Auto Programs · Child Lock"
-      },
-      {
-        "labelAr": "الضمان",
-        "labelEn": "Warranty",
-        "valueAr": "كفالة الوكيل الرسمية",
-        "valueEn": "Official Agent Warranty"
-      }
+      { "labelAr": "العلامة التجارية", "labelEn": "Brand", "valueAr": "MAIELER", "valueEn": "MAIELER" },
+      { "labelAr": "السعة", "labelEn": "Capacity", "valueAr": "35 لتر", "valueEn": "35 L" },
+      { "labelAr": "بلد المنشأ", "labelEn": "Origin", "valueAr": "صنع في إيطاليا", "valueEn": "Made in Italy" },
+      { "labelAr": "اللون", "labelEn": "Finish", "valueAr": "أسود + مقبض ستيل", "valueEn": "Black · Steel Handle" },
+      { "labelAr": "الباب", "labelEn": "Door Style", "valueAr": "باب يفتح للأسفل بمقبض أفقي", "valueEn": "Drop-Down Door with Horizontal Handle" }
+    ]
+  },
+  {
+    "id": "mw-11",
+    "slug": "mw-11",
+    "categoryId": "microwaves",
+    "nameAr": "مايكرويف بلت ان مايلر أسود 35 لتر",
+    "nameEn": "Maieler Built-in Microwave Black 35L",
+    "brand": "MAIELER",
+    "model": "MW-11",
+    "originAr": "صنع في إيطاليا",
+    "originEn": "Made in Italy",
+    "image": "/assets/aistudio/11_Maieler_35L_Black_185JD_6cb970c1.jpg",
+    "priceJod": 185,
+    "isFeatured": false,
+    "isSpecialOffer": false,
+    "sizeAr": "35 لتر",
+    "sizeEn": "35 L",
+    "descriptionAr": "مايكرويف بلت ان MAIELER صنع في إيطاليا سعة 35 لتر باللون الأسود الكامل، مزود بشاشة رقمية ولوحة تحكم جانبية باللمس وزر فتح الباب.",
+    "descriptionEn": "MAIELER 35L built-in microwave made in Italy in all-black finish with digital screen, side touch controls, and door release button.",
+    "specs": [
+      { "labelAr": "العلامة التجارية", "labelEn": "Brand", "valueAr": "MAIELER", "valueEn": "MAIELER" },
+      { "labelAr": "السعة", "labelEn": "Capacity", "valueAr": "35 لتر", "valueEn": "35 L" },
+      { "labelAr": "بلد المنشأ", "labelEn": "Origin", "valueAr": "صنع في إيطاليا", "valueEn": "Made in Italy" },
+      { "labelAr": "اللون", "labelEn": "Finish", "valueAr": "أسود", "valueEn": "Black" },
+      { "labelAr": "التحكم", "labelEn": "Controls", "valueAr": "شاشة رقمية + تحكم جانبي باللمس", "valueEn": "Digital Display · Side Touch Panel" }
+    ]
+  },
+  {
+    "id": "mw-12",
+    "slug": "mw-12",
+    "categoryId": "microwaves",
+    "nameAr": "مايكرويف بلت ان إيلبا أسود 38 لتر",
+    "nameEn": "Elba Built-in Microwave Black 38L",
+    "brand": "ELBA",
+    "model": "MW-12",
+    "image": "/assets/aistudio/12_Elba_38L_375JD_9b2cb2e7.jpg",
+    "priceJod": 375,
+    "isFeatured": true,
+    "isSpecialOffer": false,
+    "sizeAr": "38 لتر",
+    "sizeEn": "38 L",
+    "descriptionAr": "مايكرويف بلت ان من علامة ELBA سعة 38 لتر باللون الأسود المات، بباب يفتح للأسفل ومقبض أفقي مع شاشة تحكم رقمية علوية باللمس.",
+    "descriptionEn": "ELBA 38L built-in microwave in matte black finish featuring a drop-down door with horizontal handle and top touch digital display.",
+    "specs": [
+      { "labelAr": "العلامة التجارية", "labelEn": "Brand", "valueAr": "ELBA", "valueEn": "ELBA" },
+      { "labelAr": "السعة", "labelEn": "Capacity", "valueAr": "38 لتر", "valueEn": "38 L" },
+      { "labelAr": "اللون", "labelEn": "Finish", "valueAr": "أسود مات", "valueEn": "Matte Black" },
+      { "labelAr": "الباب", "labelEn": "Door Style", "valueAr": "باب يفتح للأسفل بمقبض أفقي", "valueEn": "Drop-Down Door with Horizontal Handle" },
+      { "labelAr": "التحكم", "labelEn": "Controls", "valueAr": "شاشة علوية + تحكم باللمس", "valueEn": "Top Digital Display · Touch Controls" }
+    ]
+  },
+  {
+    "id": "mw-13",
+    "slug": "mw-13",
+    "categoryId": "microwaves",
+    "nameAr": "مايكرويف بلت ان إيلبا أسود 48 لتر",
+    "nameEn": "Elba Built-in Microwave Black 48L",
+    "brand": "ELBA",
+    "model": "MW-13",
+    "image": "/assets/aistudio/13_Elba_48L_399JD_619fa7ab.jpg",
+    "priceJod": 399,
+    "isFeatured": false,
+    "isSpecialOffer": false,
+    "sizeAr": "48 لتر",
+    "sizeEn": "48 L",
+    "descriptionAr": "مايكرويف بلت ان من علامة ELBA بسعة كبيرة 48 لتر، تصميم أسود بباب يفتح للأسفل ومقبض أفقي مع شاشة إلكترونية علوية وتحكم باللمس.",
+    "descriptionEn": "ELBA large-capacity 48L built-in microwave in black finish with drop-down door, horizontal handle, upper electronic display, and touch controls.",
+    "specs": [
+      { "labelAr": "العلامة التجارية", "labelEn": "Brand", "valueAr": "ELBA", "valueEn": "ELBA" },
+      { "labelAr": "السعة", "labelEn": "Capacity", "valueAr": "48 لتر", "valueEn": "48 L" },
+      { "labelAr": "اللون", "labelEn": "Finish", "valueAr": "أسود", "valueEn": "Black" },
+      { "labelAr": "الباب", "labelEn": "Door Style", "valueAr": "باب يفتح للأسفل بمقبض أفقي", "valueEn": "Drop-Down Door with Horizontal Handle" },
+      { "labelAr": "التحكم", "labelEn": "Controls", "valueAr": "شاشة رقمية علوية + تحكم باللمس", "valueEn": "Top Digital Screen · Touch Controls" }
+    ]
+  },
+  {
+    "id": "mw-14",
+    "slug": "mw-14",
+    "categoryId": "microwaves",
+    "nameAr": "مايكرويف بلت ان إيلبا ستيل 30 لتر",
+    "nameEn": "Elba Built-in Microwave Silver 30L",
+    "brand": "ELBA",
+    "model": "MW-14",
+    "image": "/assets/aistudio/14_Elba_30L_Silver_235JD_d351a05c.jpg",
+    "priceJod": 235,
+    "isFeatured": false,
+    "isSpecialOffer": false,
+    "sizeAr": "30 لتر",
+    "sizeEn": "30 L",
+    "descriptionAr": "مايكرويف بلت ان من علامة ELBA سعة 30 لتر، بإطار ستيل فضي وباب زجاجي أسود، شاشة رقمية، قرص دوار وأزرار تحكم وزر فتح الباب.",
+    "descriptionEn": "ELBA 30L built-in microwave featuring a brushed stainless silver frame, black glass door, digital display, control buttons, rotary dial, and door button.",
+    "specs": [
+      { "labelAr": "العلامة التجارية", "labelEn": "Brand", "valueAr": "ELBA", "valueEn": "ELBA" },
+      { "labelAr": "السعة", "labelEn": "Capacity", "valueAr": "30 لتر", "valueEn": "30 L" },
+      { "labelAr": "اللون", "labelEn": "Finish", "valueAr": "ستيل فضي + باب أسود", "valueEn": "Silver Steel · Black Door" },
+      { "labelAr": "التحكم", "labelEn": "Controls", "valueAr": "شاشة رقمية + أزرار وقرص دوار", "valueEn": "Digital Display · Buttons & Rotary Dial" }
+    ]
+  },
+  {
+    "id": "mw-15",
+    "slug": "mw-15",
+    "categoryId": "microwaves",
+    "nameAr": "مايكرويف بلت ان إيلبا أسود بإطار ستيل 30 لتر",
+    "nameEn": "Elba Built-in Microwave Black Trim 30L",
+    "brand": "ELBA",
+    "model": "MW-15",
+    "image": "/assets/aistudio/15_Elba_30L_Black_249JD_df05f397.jpg",
+    "priceJod": 249,
+    "isFeatured": false,
+    "isSpecialOffer": false,
+    "sizeAr": "30 لتر",
+    "sizeEn": "30 L",
+    "descriptionAr": "مايكرويف بلت ان من علامة ELBA سعة 30 لتر بواجهة زجاجية سوداء وإطار ستيل رفيع علوي وسفلي، مزود بشاشة رقمية ولوحة تحكم باللمس.",
+    "descriptionEn": "ELBA 30L built-in microwave in black glass with slim top and bottom stainless trim, digital screen, and touch control strip.",
+    "specs": [
+      { "labelAr": "العلامة التجارية", "labelEn": "Brand", "valueAr": "ELBA", "valueEn": "ELBA" },
+      { "labelAr": "السعة", "labelEn": "Capacity", "valueAr": "30 لتر", "valueEn": "30 L" },
+      { "labelAr": "اللون", "labelEn": "Finish", "valueAr": "أسود + حواف ستيل علوية وسفلية", "valueEn": "Black Glass · Slim Steel Trim" },
+      { "labelAr": "التحكم", "labelEn": "Controls", "valueAr": "شاشة رقمية + تحكم باللمس", "valueEn": "Digital Display · Touch Controls" }
+    ]
+  },
+  {
+    "id": "mw-16",
+    "slug": "mw-16",
+    "categoryId": "microwaves",
+    "nameAr": "مايكرويف بلت ان FAF ستيل 32 لتر",
+    "nameEn": "FAF Built-in Microwave Silver 32L",
+    "brand": "FAF",
+    "model": "MW-16",
+    "originAr": "صنع في إيطاليا",
+    "originEn": "Made in Italy",
+    "image": "/assets/aistudio/16_FAF_32L_Silver_140JD_628ee893.jpg",
+    "priceJod": 140,
+    "isFeatured": false,
+    "isSpecialOffer": false,
+    "sizeAr": "32 لتر",
+    "sizeEn": "32 L",
+    "descriptionAr": "مايكرويف بلت ان FAF صنع في إيطاليا سعة 32 لتر، بإطار ستيل فضي وباب زجاجي أسود، شاشة رقمية وأزرار تحكم وقرص دوار فضي وزر فتح الباب.",
+    "descriptionEn": "FAF 32L built-in microwave made in Italy with a silver steel frame, black door window, digital screen, control buttons, rotary dial, and door button.",
+    "specs": [
+      { "labelAr": "العلامة التجارية", "labelEn": "Brand", "valueAr": "FAF", "valueEn": "FAF" },
+      { "labelAr": "السعة", "labelEn": "Capacity", "valueAr": "32 لتر", "valueEn": "32 L" },
+      { "labelAr": "بلد المنشأ", "labelEn": "Origin", "valueAr": "صنع في إيطاليا", "valueEn": "Made in Italy" },
+      { "labelAr": "اللون", "labelEn": "Finish", "valueAr": "ستيل فضي + باب أسود", "valueEn": "Silver Steel · Black Door" },
+      { "labelAr": "التحكم", "labelEn": "Controls", "valueAr": "شاشة رقمية + أزرار وقرص دوار", "valueEn": "Digital Display · Buttons & Rotary Dial" }
+    ]
+  },
+  {
+    "id": "mw-17",
+    "slug": "mw-17",
+    "categoryId": "microwaves",
+    "nameAr": "مايكرويف بلت ان FAF أسود 32 لتر",
+    "nameEn": "FAF Built-in Microwave Black 32L",
+    "brand": "FAF",
+    "model": "MW-17",
+    "originAr": "صنع في إيطاليا",
+    "originEn": "Made in Italy",
+    "image": "/assets/aistudio/17_FAF_32L_Black_145JD_65371d2d.jpg",
+    "priceJod": 145,
+    "isFeatured": false,
+    "isSpecialOffer": false,
+    "sizeAr": "32 لتر",
+    "sizeEn": "32 L",
+    "descriptionAr": "مايكرويف بلت ان FAF صنع في إيطاليا سعة 32 لتر باللون الأسود الكامل، مزود بشاشة رقمية ولوحة تحكم جانبية باللمس وزر فتح الباب.",
+    "descriptionEn": "FAF 32L built-in microwave made in Italy in all-black finish with digital screen, side touch panel, and door release button.",
+    "specs": [
+      { "labelAr": "العلامة التجارية", "labelEn": "Brand", "valueAr": "FAF", "valueEn": "FAF" },
+      { "labelAr": "السعة", "labelEn": "Capacity", "valueAr": "32 لتر", "valueEn": "32 L" },
+      { "labelAr": "بلد المنشأ", "labelEn": "Origin", "valueAr": "صنع في إيطاليا", "valueEn": "Made in Italy" },
+      { "labelAr": "اللون", "labelEn": "Finish", "valueAr": "أسود", "valueEn": "Black" },
+      { "labelAr": "التحكم", "labelEn": "Controls", "valueAr": "شاشة رقمية + تحكم جانبي باللمس", "valueEn": "Digital Display · Side Touch Panel" }
+    ]
+  },
+  {
+    "id": "mw-18",
+    "slug": "mw-18",
+    "categoryId": "microwaves",
+    "nameAr": "مايكرويف بلت ان بلوماتيك أسود 37 لتر",
+    "nameEn": "Blumatic Built-in Microwave Black 37L",
+    "brand": "BLUMATIC",
+    "model": "MW-18",
+    "image": "/assets/aistudio/18_Blumatic_37L_Black_249JD_1e686784.jpg",
+    "priceJod": 249,
+    "isFeatured": false,
+    "isSpecialOffer": false,
+    "sizeAr": "37 لتر",
+    "sizeEn": "37 L",
+    "descriptionAr": "مايكرويف بلت ان من علامة Blumatic سعة 37 لتر باللون الأسود، مع أيقونة مروحة توزيع الهواء الحراري على الواجهة الزجاجية وشاشة رقمية ولوحة تحكم باللمس.",
+    "descriptionEn": "Blumatic 37L built-in microwave in black glass finish, featuring a convection fan emblem on the door glass, digital screen, and touch control panel.",
+    "specs": [
+      { "labelAr": "العلامة التجارية", "labelEn": "Brand", "valueAr": "BLUMATIC", "valueEn": "BLUMATIC" },
+      { "labelAr": "السعة", "labelEn": "Capacity", "valueAr": "37 لتر", "valueEn": "37 L" },
+      { "labelAr": "اللون", "labelEn": "Finish", "valueAr": "أسود", "valueEn": "Black" },
+      { "labelAr": "الخاصية الظاهرة", "labelEn": "Visible Feature", "valueAr": "مروحة توزيع حرارة (رمز على الزجاج)", "valueEn": "Convection Fan Symbol on Door" },
+      { "labelAr": "التحكم", "labelEn": "Controls", "valueAr": "شاشة رقمية + تحكم باللمس", "valueEn": "Digital Display · Touch Controls" }
+    ]
+  },
+  {
+    "id": "mw-19",
+    "slug": "mw-19",
+    "categoryId": "microwaves",
+    "nameAr": "مايكرويف بلت ان بلوماتيك ستيل 37 لتر",
+    "nameEn": "Blumatic Built-in Microwave Silver 37L",
+    "brand": "BLUMATIC",
+    "model": "MW-19",
+    "image": "/assets/aistudio/19_Blumatic_37L_Silver_249JD_ca836b21.jpg",
+    "priceJod": 249,
+    "isFeatured": false,
+    "isSpecialOffer": false,
+    "sizeAr": "37 لتر",
+    "sizeEn": "37 L",
+    "descriptionAr": "مايكرويف بلت ان من علامة Blumatic سعة 37 لتر بإطار ستيل فضي وباب أسود مع أيقونة مروحة توزيع الهواء الحراري، شاشة رقمية حمراء، 9 أزرار وقرص دوار وزر فتح الباب.",
+    "descriptionEn": "Blumatic 37L built-in microwave in brushed silver steel and black glass door with convection fan emblem, red digital screen, 9 push buttons, rotary dial, and door button.",
+    "specs": [
+      { "labelAr": "العلامة التجارية", "labelEn": "Brand", "valueAr": "BLUMATIC", "valueEn": "BLUMATIC" },
+      { "labelAr": "السعة", "labelEn": "Capacity", "valueAr": "37 لتر", "valueEn": "37 L" },
+      { "labelAr": "اللون", "labelEn": "Finish", "valueAr": "ستيل فضي + باب أسود", "valueEn": "Silver Steel · Black Door" },
+      { "labelAr": "الخاصية الظاهرة", "labelEn": "Visible Feature", "valueAr": "مروحة توزيع حرارة (رمز على الزجاج)", "valueEn": "Convection Fan Symbol on Door" },
+      { "labelAr": "التحكم", "labelEn": "Controls", "valueAr": "شاشة رقمية + 9 أزرار وقرص دوار", "valueEn": "Digital Display · 9 Buttons & Dial" }
+    ]
+  },
+  {
+    "id": "mw-20",
+    "slug": "mw-20",
+    "categoryId": "microwaves",
+    "nameAr": "مايكرويف بلت ان فيرونا ستيل 35 لتر",
+    "nameEn": "Verona Built-in Microwave Silver 35L",
+    "brand": "VERONA",
+    "model": "MW-20",
+    "image": "/assets/aistudio/20_Verona_35L_Silver_190JD_eb7cad00.jpg",
+    "priceJod": 190,
+    "isFeatured": false,
+    "isSpecialOffer": false,
+    "sizeAr": "35 لتر",
+    "sizeEn": "35 L",
+    "descriptionAr": "مايكرويف بلت ان من علامة VERONA سعة 35 لتر بإطار ستيل فضي وباب أسود مع أيقونة مروحة توزيع الهواء، شاشة رقمية، أزرار تحكم وقرص دوار فضي وزر فتح الباب.",
+    "descriptionEn": "VERONA 35L built-in microwave in silver steel with black door and convection fan emblem, digital display, control buttons, silver rotary dial, and door button.",
+    "specs": [
+      { "labelAr": "العلامة التجارية", "labelEn": "Brand", "valueAr": "VERONA", "valueEn": "VERONA" },
+      { "labelAr": "السعة", "labelEn": "Capacity", "valueAr": "35 لتر", "valueEn": "35 L" },
+      { "labelAr": "اللون", "labelEn": "Finish", "valueAr": "ستيل فضي + باب أسود", "valueEn": "Silver Steel · Black Door" },
+      { "labelAr": "الخاصية الظاهرة", "labelEn": "Visible Feature", "valueAr": "مروحة توزيع حرارة (رمز على الزجاج)", "valueEn": "Convection Fan Symbol on Door" },
+      { "labelAr": "التحكم", "labelEn": "Controls", "valueAr": "شاشة رقمية + أزرار وقرص دوار", "valueEn": "Digital Display · Buttons & Dial" }
+    ]
+  },
+  {
+    "id": "mw-21",
+    "slug": "mw-21",
+    "categoryId": "microwaves",
+    "nameAr": "مايكرويف بلت ان فيرونا أسود 35 لتر",
+    "nameEn": "Verona Built-in Microwave Black 35L",
+    "brand": "VERONA",
+    "model": "MW-21",
+    "image": "/assets/aistudio/21_Verona_35L_Black_190JD_e7208682.jpg",
+    "priceJod": 190,
+    "isFeatured": false,
+    "isSpecialOffer": false,
+    "sizeAr": "35 لتر",
+    "sizeEn": "35 L",
+    "descriptionAr": "مايكرويف بلت ان من علامة VERONA سعة 35 لتر باللون الأسود الكامل مع أيقونة مروحة توزيع الهواء على الزجاج، شاشة رقمية وقرص دوار وأزرار تحكم وزر فتح الباب.",
+    "descriptionEn": "VERONA 35L built-in microwave in black finish with convection fan emblem on the door window, digital screen, control buttons, rotary dial, and door release.",
+    "specs": [
+      { "labelAr": "العلامة التجارية", "labelEn": "Brand", "valueAr": "VERONA", "valueEn": "VERONA" },
+      { "labelAr": "السعة", "labelEn": "Capacity", "valueAr": "35 لتر", "valueEn": "35 L" },
+      { "labelAr": "اللون", "labelEn": "Finish", "valueAr": "أسود", "valueEn": "Black" },
+      { "labelAr": "الخاصية الظاهرة", "labelEn": "Visible Feature", "valueAr": "مروحة توزيع حرارة (رمز على الزجاج)", "valueEn": "Convection Fan Symbol on Door" },
+      { "labelAr": "التحكم", "labelEn": "Controls", "valueAr": "شاشة رقمية + أزرار وقرص دوار", "valueEn": "Digital Display · Buttons & Dial" }
+    ]
+  },
+  {
+    "id": "mw-22",
+    "slug": "mw-22",
+    "categoryId": "microwaves",
+    "nameAr": "مايكرويف بلت ان كندا أسود 25 لتر",
+    "nameEn": "Kinda Built-in Microwave Black 25L",
+    "brand": "KINDA",
+    "model": "MW-22",
+    "image": "/assets/aistudio/22_Kinda_25L_Black_139JD_8b83b984.jpg",
+    "priceJod": 139,
+    "isFeatured": false,
+    "isSpecialOffer": false,
+    "sizeAr": "25 لتر",
+    "sizeEn": "25 L",
+    "descriptionAr": "مايكرويف بلت ان من علامة KINDA سعة 25 لتر باللون الأسود، مزود بشاشة رقمية، أزرار دائرية وقرص دوار وزر فتح الباب.",
+    "descriptionEn": "KINDA 25L built-in microwave in black finish with digital display, circular push indicators, rotary dial, and door release button.",
+    "specs": [
+      { "labelAr": "العلامة التجارية", "labelEn": "Brand", "valueAr": "KINDA", "valueEn": "KINDA" },
+      { "labelAr": "السعة", "labelEn": "Capacity", "valueAr": "25 لتر", "valueEn": "25 L" },
+      { "labelAr": "اللون", "labelEn": "Finish", "valueAr": "أسود", "valueEn": "Black" },
+      { "labelAr": "التحكم", "labelEn": "Controls", "valueAr": "شاشة رقمية + أزرار وقرص دوار", "valueEn": "Digital Display · Buttons & Rotary Dial" }
+    ]
+  },
+  {
+    "id": "mw-23",
+    "slug": "mw-23",
+    "categoryId": "microwaves",
+    "nameAr": "مايكرويف بلت ان كندا ستيل 25 لتر",
+    "nameEn": "Kinda Built-in Microwave Silver 25L",
+    "brand": "KINDA",
+    "model": "MW-23",
+    "image": "/assets/aistudio/23_Kinda_25L_Silver_139JD_e3f4a7e8.jpg",
+    "priceJod": 139,
+    "isFeatured": false,
+    "isSpecialOffer": false,
+    "sizeAr": "25 لتر",
+    "sizeEn": "25 L",
+    "descriptionAr": "مايكرويف بلت ان من علامة KINDA سعة 25 لتر بإطار ستيل فضي وباب زجاجي أسود، مزود بشاشة رقمية و6 أزرار تحكم وقرص دوار فضي وزر فتح الباب.",
+    "descriptionEn": "KINDA 25L built-in microwave in brushed silver steel with black door window, digital screen, 6 buttons, silver rotary dial, and door release button.",
+    "specs": [
+      { "labelAr": "العلامة التجارية", "labelEn": "Brand", "valueAr": "KINDA", "valueEn": "KINDA" },
+      { "labelAr": "السعة", "labelEn": "Capacity", "valueAr": "25 لتر", "valueEn": "25 L" },
+      { "labelAr": "اللون", "labelEn": "Finish", "valueAr": "ستيل فضي + باب أسود", "valueEn": "Silver Steel · Black Door" },
+      { "labelAr": "التحكم", "labelEn": "Controls", "valueAr": "شاشة رقمية + 6 أزرار وقرص دوار", "valueEn": "Digital Display · 6 Buttons & Dial" }
+    ]
+  },
+  {
+    "id": "mw-24",
+    "slug": "mw-24",
+    "categoryId": "microwaves",
+    "nameAr": "مايكرويف بلت ان أي تك ستيل 35 لتر",
+    "nameEn": "A-TEC Built-in Microwave Silver 35L",
+    "brand": "A-TEC",
+    "model": "MW-24",
+    "image": "/assets/aistudio/24_ATec_35L_Silver_199JD_12929449.jpg",
+    "priceJod": 199,
+    "isFeatured": false,
+    "isSpecialOffer": false,
+    "sizeAr": "35 لتر",
+    "sizeEn": "35 L",
+    "descriptionAr": "مايكرويف بلت ان من علامة A-TEC سعة 35 لتر بإطار ستيل فضي وباب زجاجي أسود، مزود بشاشة رقمية، قرصين دوارين ستيل، أزرار جانبية وزر فتح الباب.",
+    "descriptionEn": "A-TEC 35L built-in microwave in silver steel with black door glass, digital screen, dual steel rotary dials, pair of push buttons, and door button.",
+    "specs": [
+      { "labelAr": "العلامة التجارية", "labelEn": "Brand", "valueAr": "A-TEC", "valueEn": "A-TEC" },
+      { "labelAr": "السعة", "labelEn": "Capacity", "valueAr": "35 لتر", "valueEn": "35 L" },
+      { "labelAr": "اللون", "labelEn": "Finish", "valueAr": "ستيل فضي + باب أسود", "valueEn": "Silver Steel · Black Door" },
+      { "labelAr": "التحكم", "labelEn": "Controls", "valueAr": "شاشة رقمية + قرصان دواران", "valueEn": "Digital Display · Dual Rotary Dials" }
+    ]
+  },
+  {
+    "id": "mw-25",
+    "slug": "mw-25",
+    "categoryId": "microwaves",
+    "nameAr": "مايكرويف بلت ان أي تك أسود 35 لتر",
+    "nameEn": "A-TEC Built-in Microwave Black 35L",
+    "brand": "A-TEC",
+    "model": "MW-25",
+    "image": "/assets/aistudio/25_ATec_35L_Black_220JD_5b2e42ce.jpg",
+    "priceJod": 220,
+    "isFeatured": false,
+    "isSpecialOffer": false,
+    "sizeAr": "35 لتر",
+    "sizeEn": "35 L",
+    "descriptionAr": "مايكرويف بلت ان من علامة A-TEC سعة 35 لتر باللون الأسود الزجاجي الكامل، مزود بشاشة رقمية ولوحة تحكم جانبية باللمس.",
+    "descriptionEn": "A-TEC 35L built-in microwave in full black glass finish featuring a digital display and sleek side touch controls.",
+    "specs": [
+      { "labelAr": "العلامة التجارية", "labelEn": "Brand", "valueAr": "A-TEC", "valueEn": "A-TEC" },
+      { "labelAr": "السعة", "labelEn": "Capacity", "valueAr": "35 لتر", "valueEn": "35 L" },
+      { "labelAr": "اللون", "labelEn": "Finish", "valueAr": "أسود زجاجي", "valueEn": "Black Glass" },
+      { "labelAr": "التحكم", "labelEn": "Controls", "valueAr": "شاشة رقمية + تحكم جانبي باللمس", "valueEn": "Digital Display · Side Touch Panel" }
+    ]
+  },
+  {
+    "id": "mw-26",
+    "slug": "mw-26",
+    "categoryId": "microwaves",
+    "nameAr": "مايكرويف بلت ان سوبر شيف ستيل 35 لتر",
+    "nameEn": "SuperChef Built-in Microwave Silver 35L",
+    "brand": "SUPERCHEF",
+    "model": "MW-26",
+    "image": "/assets/aistudio/26_SuperChef_35L_Silver_220JD_2d2ce4b6.jpg",
+    "priceJod": 220,
+    "isFeatured": false,
+    "isSpecialOffer": false,
+    "sizeAr": "35 لتر",
+    "sizeEn": "35 L",
+    "descriptionAr": "مايكرويف بلت ان من علامة SUPERCHEF سعة 35 لتر بإطار ستيل فضي وباب أسود، مزود بشاشة رقمية، أزرار فضية وقرص دوار وزر فتح الباب.",
+    "descriptionEn": "SUPERCHEF 35L built-in microwave in brushed silver steel with black door window, digital screen, silver push buttons, rotary dial, and door button.",
+    "specs": [
+      { "labelAr": "العلامة التجارية", "labelEn": "Brand", "valueAr": "SUPERCHEF", "valueEn": "SUPERCHEF" },
+      { "labelAr": "السعة", "labelEn": "Capacity", "valueAr": "35 لتر", "valueEn": "35 L" },
+      { "labelAr": "اللون", "labelEn": "Finish", "valueAr": "ستيل فضي + باب أسود", "valueEn": "Silver Steel · Black Door" },
+      { "labelAr": "التحكم", "labelEn": "Controls", "valueAr": "شاشة رقمية + أزرار وقرص دوار", "valueEn": "Digital Display · Buttons & Rotary Dial" }
+    ]
+  },
+  {
+    "id": "mw-27",
+    "slug": "mw-27",
+    "categoryId": "microwaves",
+    "nameAr": "مايكرويف بلت ان سوبر شيف أسود 35 لتر",
+    "nameEn": "SuperChef Built-in Microwave Black 35L",
+    "brand": "SUPERCHEF",
+    "model": "MW-27",
+    "image": "/assets/aistudio/27_SuperChef_35L_Black_220JD_aaab5364.jpg",
+    "priceJod": 220,
+    "isFeatured": false,
+    "isSpecialOffer": false,
+    "sizeAr": "35 لتر",
+    "sizeEn": "35 L",
+    "descriptionAr": "مايكرويف بلت ان من علامة SUPERCHEF سعة 35 لتر باللون الأسود، مزود بشاشة رقمية ولوحة تحكم باللمس مع قرص دوار مركزي وزر فتح الباب.",
+    "descriptionEn": "SUPERCHEF 35L built-in microwave in black finish with digital display, touch panel, central rotary dial, and door release button.",
+    "specs": [
+      { "labelAr": "العلامة التجارية", "labelEn": "Brand", "valueAr": "SUPERCHEF", "valueEn": "SUPERCHEF" },
+      { "labelAr": "السعة", "labelEn": "Capacity", "valueAr": "35 لتر", "valueEn": "35 L" },
+      { "labelAr": "اللون", "labelEn": "Finish", "valueAr": "أسود", "valueEn": "Black" },
+      { "labelAr": "التحكم", "labelEn": "Controls", "valueAr": "شاشة رقمية + لمس وقرص دوار", "valueEn": "Digital Display · Touch & Rotary Dial" }
     ]
   },
   {

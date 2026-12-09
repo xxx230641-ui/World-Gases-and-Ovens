@@ -10,6 +10,7 @@ import { buildWhatsAppUrl } from '../utils/catalogLogic';
 import { ProductCard } from '../components/ProductCard';
 import { ShowroomPlaceholder } from '../components/ShowroomPlaceholder';
 import { CategoryVisualPlaceholder } from '../components/CategoryVisualPlaceholder';
+import { SectionBackground } from '../components/SectionBackground';
 import { FacebookIcon, InstagramIcon, WhatsAppIcon } from '../components/SocialIcons';
 import { PageHead } from '../components/PageHead';
 
@@ -53,6 +54,7 @@ export function HomePage() {
           <div className="absolute inset-0 bg-gradient-to-t from-[#0D0D0D]/95 via-[#0D0D0D]/65 to-[#0D0D0D]/45" />
           <div className="absolute inset-0 rtl:bg-gradient-to-l ltr:bg-gradient-to-r from-[#0D0D0D]/75 via-[#0D0D0D]/30 to-transparent" />
         </motion.div>
+        <SectionBackground variant="hero-filigree" interactive />
 
         <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-8 pt-28 pb-16 sm:pb-24">
           <motion.div
@@ -104,8 +106,9 @@ export function HomePage() {
       </section>
 
       {/* 2. DISCOVER OUR COLLECTIONS — ALL 8 ORIGINAL CATEGORIES */}
-      <section id="collections-section" className="bg-[#F7F5F0] py-20 sm:py-28">
-        <div className="mx-auto max-w-7xl px-4 sm:px-8">
+      <section id="collections-section" className="relative overflow-hidden bg-[#F7F5F0] py-20 sm:py-28">
+        <SectionBackground variant="collections-tessellation" interactive />
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-8">
           <div className="max-w-2xl">
             <p className="text-xs font-semibold tracking-wider text-[#8C734B]">
               {t.collections.kicker}
@@ -182,8 +185,9 @@ export function HomePage() {
       </section>
 
       {/* 3. THE ART OF COOKING */}
-      <section className="bg-[#111111] text-[#F7F5F0] py-20 sm:py-28">
-        <div className="mx-auto max-w-7xl px-4 sm:px-8">
+      <section className="relative overflow-hidden bg-[#111111] text-[#F7F5F0] py-20 sm:py-28">
+        <SectionBackground variant="atelier-arcs" />
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-8">
           <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12">
             <motion.div
               initial={{ y: 12 }}
@@ -239,8 +243,9 @@ export function HomePage() {
       </section>
 
       {/* 4. MODERN KITCHEN DESIGN */}
-      <section className="bg-[#EAE5DC] text-[#141414] py-20 sm:py-28">
-        <div className="mx-auto max-w-7xl px-4 sm:px-8">
+      <section className="relative overflow-hidden bg-[#EAE5DC] text-[#141414] py-20 sm:py-28">
+        <SectionBackground variant="modern-flow" interactive />
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-8">
           <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12">
             <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="overflow-hidden border border-[#D4CEC3] bg-[#141414]">
@@ -300,8 +305,9 @@ export function HomePage() {
       </section>
 
       {/* 5. SELECTED PRODUCTS */}
-      <section className="bg-[#F7F5F0] py-20 sm:py-28">
-        <div className="mx-auto max-w-7xl px-4 sm:px-8">
+      <section className="relative overflow-hidden bg-[#F7F5F0] py-20 sm:py-28">
+        <SectionBackground variant="catalog-blueprint" />
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-8">
           <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
             <div>
               <p className="text-xs font-semibold tracking-wider text-[#8C734B]">
@@ -332,8 +338,9 @@ export function HomePage() {
       </section>
 
       {/* 6. OUR SHOWROOM */}
-      <section className="bg-[#111111] text-[#F7F5F0] py-20 sm:py-28">
-        <div className="mx-auto max-w-7xl px-4 sm:px-8">
+      <section className="relative overflow-hidden bg-[#111111] text-[#F7F5F0] py-20 sm:py-28">
+        <SectionBackground variant="showroom-constellation" interactive />
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-8">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-5">
               <p className="text-xs font-semibold tracking-wider text-[#BFA882]">
@@ -374,8 +381,9 @@ export function HomePage() {
       </section>
 
       {/* 7. BRANDS — AUTHENTIC OFFICIAL BRAND LOGOS */}
-      <section className="bg-[#F7F5F0] py-20 sm:py-24 border-b border-[#E6E2DA]">
-        <div className="mx-auto max-w-7xl px-4 sm:px-8">
+      <section className="relative overflow-hidden bg-[#F7F5F0] py-20 sm:py-24 border-b border-[#E6E2DA]">
+        <SectionBackground variant="brands-chevron" />
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-8">
           <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
             <div>
               <p className="text-xs font-semibold tracking-wider text-[#8C734B]">
@@ -430,8 +438,9 @@ export function HomePage() {
       </section>
 
       {/* 8. CONTACT */}
-      <section id="contact-section" className="bg-[#EAE5DC] text-[#141414] py-20 sm:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-8">
+      <section id="contact-section" className="relative overflow-hidden bg-[#EAE5DC] text-[#141414] py-20 sm:py-24">
+        <SectionBackground variant="contact-contours" />
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-8">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
             <div className="lg:col-span-5">
               <p className="text-xs font-semibold tracking-wider text-[#8C734B]">
