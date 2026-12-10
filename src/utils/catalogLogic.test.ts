@@ -187,6 +187,49 @@ test('microwaves catalog contains exactly the 27 new verified microwave products
 
   // Ensure non-microwave categories remain intact
   assert.equal(CATEGORIES.length, 8);
-  assert.ok(PRODUCTS.filter((p) => p.categoryId === 'ovens').length > 0);
+  assert.equal(PRODUCTS.filter((p) => p.categoryId === 'ovens').length, 47);
   assert.ok(PRODUCTS.filter((p) => p.categoryId === 'cooktops').length > 0);
 });
+
+test('ovens catalog contains exactly the 47 new verified built-in oven products', () => {
+  const ovens = PRODUCTS.filter((p) => p.categoryId === 'ovens');
+  assert.equal(ovens.length, 47);
+  assert.ok(ovens.every((p) => /^ov-\d{2}$/.test(p.id)));
+  assert.ok(ovens.every((p) => p.image.startsWith('/assets/aistudio/') && p.image.endsWith('.jpg')));
+  assert.equal(
+    ovens.some(
+      (p) =>
+        p.id.startsWith('ovens-') ||
+        p.image.includes('/images/ovens/')
+    ),
+    false
+  );
+
+  const lof = ovens.find((p) => p.id === 'ov-23');
+  assert.ok(lof);
+  assert.equal(lof.brand, 'LOFRATELLI');
+  assert.equal(lof.priceJod, 475);
+
+  const elbaTop = ovens.find((p) => p.id === 'ov-44');
+  assert.ok(elbaTop);
+  assert.equal(elbaTop.brand, 'ELBA');
+  assert.equal(elbaTop.priceJod, 999);
+  assert.equal(elbaTop.isFeatured, true);
+
+  const qalbKabir = ovens.find((p) => p.id === 'ov-35');
+  assert.ok(qalbKabir);
+  assert.equal(qalbKabir.brand, 'ELBA');
+  assert.equal(qalbKabir.priceJod, 799);
+
+  const contiFeatured = ovens.find((p) => p.id === 'ov-06');
+  assert.ok(contiFeatured);
+  assert.equal(contiFeatured.brand, 'CONTI');
+  assert.equal(contiFeatured.priceJod, 750);
+  assert.equal(contiFeatured.isFeatured, true);
+
+  const aristonSilver = ovens.find((p) => p.id === 'ov-15');
+  assert.ok(aristonSilver);
+  assert.equal(aristonSilver.brand, 'ARISTON');
+  assert.equal(aristonSilver.priceJod, 440);
+});
+
