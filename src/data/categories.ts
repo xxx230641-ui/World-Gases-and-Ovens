@@ -36,9 +36,9 @@ export const CATEGORIES: CategoryMeta[] = [
     taglineAr: 'مواقد غاز وسيراميك بلت إن',
     taglineEn: 'Built-in Gas & Vitroceramic Cooktops',
     descriptionAr:
-      'مسطحات طهي بلت إن بعرض 90 سم بخمس شعلات ومناصب سكب ثقيلة، متوفرة بخيارات الستانلس ستيل والزجاج الأسود والستيل الأسود التيفال والفيتر وسيراميك.',
+      'مسطحات طهي بلت إن بعرض 60 سم و90 سم بـ 4 و5 شعلات ومناصب سكب ثقيلة، متوفرة بخيارات الستانلس ستيل والزجاج الأسود والأبيض والفيتر وسيراميك والمشتركة.',
     descriptionEn:
-      '90 cm built-in hobs featuring five burners with heavy cast-iron pan supports across stainless steel, black tempered glass, Tefal black steel, and vitroceramic surfaces.',
+      '60 cm and 90 cm built-in hobs featuring 4 and 5 burners with heavy cast-iron pan supports across stainless steel, black and white glass, vitroceramic, and gas-electric hybrid surfaces.',
     editorialHeadingAr: 'تحكم فوري باللهب والحرارة',
     editorialHeadingEn: 'Direct Flame & Surface Precision',
     editorialBodyAr:

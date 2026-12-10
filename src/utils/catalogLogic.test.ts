@@ -233,3 +233,57 @@ test('ovens catalog contains exactly the 47 new verified built-in oven products'
   assert.equal(aristonSilver.priceJod, 440);
 });
 
+test('cooktops catalog contains exactly the 70 new verified built-in cooktop products', () => {
+  const cooktops = PRODUCTS.filter((p) => p.categoryId === 'cooktops');
+  assert.equal(cooktops.length, 70);
+  assert.ok(cooktops.every((p) => /^ct-\d{2}$/.test(p.id)));
+  assert.ok(cooktops.every((p) => p.image.startsWith('/assets/aistudio/') && p.image.endsWith('.jpg')));
+  assert.equal(
+    cooktops.some(
+      (p) =>
+        p.id.startsWith('cooktops-') ||
+        p.image.includes('/images/cooktops/')
+    ),
+    false
+  );
+
+  assert.equal(PRODUCTS.length, 144);
+  assert.equal(PRODUCTS.filter((p) => p.categoryId === 'ovens').length, 47);
+  assert.equal(PRODUCTS.filter((p) => p.categoryId === 'microwaves').length, 27);
+
+  const ceramicAtec = cooktops.find((p) => p.id === 'ct-05');
+  assert.ok(ceramicAtec);
+  assert.equal(ceramicAtec.brand, 'A-TEC');
+  assert.equal(ceramicAtec.priceJod, 375);
+
+  const elbaFeatured = cooktops.find((p) => p.id === 'ct-09');
+  assert.ok(elbaFeatured);
+  assert.equal(elbaFeatured.brand, 'ELBA');
+  assert.equal(elbaFeatured.priceJod, 399);
+  assert.equal(elbaFeatured.isFeatured, true);
+
+  const atecHybrid = cooktops.find((p) => p.id === 'ct-45');
+  assert.ok(atecHybrid);
+  assert.equal(atecHybrid.brand, 'A-TEC');
+  assert.equal(atecHybrid.priceJod, 255);
+
+  const elbaCeramicTop = cooktops.find((p) => p.id === 'ct-48');
+  assert.ok(elbaCeramicTop);
+  assert.equal(elbaCeramicTop.brand, 'ELBA');
+  assert.equal(elbaCeramicTop.priceJod, 475);
+  assert.equal(elbaCeramicTop.isFeatured, true);
+
+  const thomson60 = cooktops.find((p) => p.id === 'ct-64');
+  assert.ok(thomson60);
+  assert.equal(thomson60.brand, 'THOMSON');
+  assert.equal(thomson60.sizeAr, '60 سم');
+  assert.equal(thomson60.priceJod, 145);
+  assert.equal(thomson60.originEn, 'Made in Italy');
+
+  const atecLast = cooktops.find((p) => p.id === 'ct-70');
+  assert.ok(atecLast);
+  assert.equal(atecLast.brand, 'A-TEC');
+  assert.equal(atecLast.priceJod, 169);
+});
+
+
