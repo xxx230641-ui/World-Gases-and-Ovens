@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { useState } from 'react';
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Maximize2, Phone, X } from 'lucide-react';
 import { PRODUCTS } from '../data/catalog';
 import { CATEGORY_MAP } from '../data/categories';
@@ -14,14 +14,14 @@ import { WhatsAppIcon } from '../components/SocialIcons';
 
 export function ProductDetailPage() {
   const { id } = useParams<{ id: string }>();
+  const navigate = useNavigate();
+  const location = useLocation();
   const { lang, t, pathFor } = useLanguage();
   const [zoomOpen, setZoomOpen] = useState(false);
 
   const product = PRODUCTS.find((p) => p.id === id || p.slug === id);
-
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'auto' });
-  }, [id]);
+  const BackIcon = lang === 'ar' ? ArrowRight : ArrowLeft;
+  const backFromState = (location.state as { from?: string } | null)?.from;
 
   if (!product) {
     return (
@@ -46,8 +46,23 @@ export function ProductDetailPage() {
   const priceText = formatPrice(product.priceJod, lang);
   const whatsappUrl = buildWhatsAppUrl(product, lang);
   const related = getRelatedProducts(PRODUCTS, product, 3);
-  const BackIcon = lang === 'ar' ? ArrowRight : ArrowLeft;
   const brandLogo = getBrandLogo(product.brand);
+
+  const hasHistory = typeof window !== 'undefined' && (window.history.state?.idx ?? 0) > 0;
+  const categoryTarget =
+    backFromState && backFromState.includes(`/categories/${category.slug}`)
+      ? backFromState
+      : pathFor(`categories/${category.slug}`);
+
+  const handleBack = () => {
+    if (hasHistory) {
+      navigate(-1);
+    } else if (backFromState) {
+      navigate(backFromState);
+    } else {
+      navigate(pathFor(`categories/${category.slug}`));
+    }
+  };
 
   return (
     <>
@@ -61,20 +76,31 @@ export function ProductDetailPage() {
       <section className="relative overflow-x-clip bg-[#F7F5F0] pt-28 pb-20">
         <SectionBackground variant="catalog-blueprint" />
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-8">
-          {/* Breadcrumbs */}
-          <nav aria-label="Breadcrumb" className="mb-8 flex flex-wrap items-center gap-2 text-xs text-[#6B6760]">
-            <Link to={pathFor('')} className="hover:text-[#141414]">
-              {t.nav.home}
-            </Link>
-            <span aria-hidden="true">/</span>
-            <Link to={pathFor(`categories/${category.slug}`)} className="hover:text-[#141414]">
-              {lang === 'ar' ? category.nameAr : category.nameEn}
-            </Link>
-            <span aria-hidden="true">/</span>
-            <span className="text-[#141414] font-medium">{product.model}</span>
-          </nav>
+          {/* Top Bar: Prominent Back Button + Breadcrumbs */}
+          <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+            <button
+              type="button"
+              onClick={handleBack}
+              className="inline-flex items-center gap-2 border border-[#D4CEC3] bg-white px-4 py-2 text-xs font-semibold text-[#141414] transition-colors hover:border-[#141414] hover:bg-[#141414] hover:text-[#F7F5F0]"
+            >
+              <BackIcon className="h-3.5 w-3.5" />
+              <span>{t.catalog.back}</span>
+            </button>
 
-          {/* Contiguous Product Showcase + Purchase / Inquiry Module */}
+            <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs text-[#6B6760]">
+              <Link to={pathFor('')} className="hover:text-[#141414]">
+                {t.nav.home}
+              </Link>
+              <span aria-hidden="true">/</span>
+              <Link to={categoryTarget} className="hover:text-[#141414]">
+                {lang === 'ar' ? category.nameAr : category.nameEn}
+              </Link>
+              <span aria-hidden="true">/</span>
+              <span className="text-[#141414] font-medium">{product.model}</span>
+            </nav>
+          </div>
+
+          {/* Contiguous Product Showcase + Inquiry Module */}
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 items-start">
             {/* Sticky Gallery Left */}
             <div className="lg:col-span-6 lg:sticky lg:top-24 bg-white border border-[#E6E2DA] p-6 sm:p-10">
@@ -186,13 +212,14 @@ export function ProductDetailPage() {
               </div>
 
               <div className="mt-8">
-                <Link
-                  to={pathFor(`categories/${category.slug}`)}
-                  className="inline-flex items-center gap-2 text-xs font-semibold text-[#6B6760] hover:text-[#141414]"
+                <button
+                  type="button"
+                  onClick={handleBack}
+                  className="inline-flex items-center gap-2 border border-[#D4CEC3] bg-[#F7F5F0] px-4 py-2.5 text-xs font-semibold text-[#141414] transition-colors hover:border-[#141414] hover:bg-[#141414] hover:text-[#F7F5F0]"
                 >
-                  <BackIcon className="h-4 w-4" />
-                  <span>{t.catalog.backToCategory}</span>
-                </Link>
+                  <BackIcon className="h-3.5 w-3.5" />
+                  <span>{hasHistory ? t.catalog.backToResults : t.catalog.backToCategory}</span>
+                </button>
               </div>
             </div>
           </div>

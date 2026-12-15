@@ -1,5 +1,12 @@
-import { Suspense, lazy, useEffect } from 'react';
-import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { Suspense, lazy, useEffect, useRef } from 'react';
+import {
+  BrowserRouter,
+  Navigate,
+  Route,
+  Routes,
+  useLocation,
+  useNavigationType,
+} from 'react-router-dom';
 import { MotionConfig } from 'motion/react';
 import { LanguageProvider } from './context/LanguageContext';
 import { Navbar } from './components/Navbar';
@@ -33,10 +40,106 @@ function RouteFallback() {
   return <div className="min-h-[70vh] bg-[#F7F5F0]" aria-hidden="true" />;
 }
 
-function ScrollToTop() {
-  const { pathname, hash } = useLocation();
+const SCROLL_STORAGE_KEY = 'wg_scroll_positions_v1';
+const memoryScrollMap = new Map<string, number>();
+
+function hydrateScrollMap() {
+  if (memoryScrollMap.size > 0) return;
+  try {
+    const raw = sessionStorage.getItem(SCROLL_STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw) as Record<string, number>;
+      for (const [k, v] of Object.entries(parsed)) {
+        if (typeof v === 'number') memoryScrollMap.set(k, v);
+      }
+    }
+  } catch {
+    // Ignore storage errors
+  }
+}
+
+function flushScrollMap() {
+  try {
+    const entries = Array.from(memoryScrollMap.entries()).slice(-60);
+    sessionStorage.setItem(SCROLL_STORAGE_KEY, JSON.stringify(Object.fromEntries(entries)));
+  } catch {
+    // Ignore storage quota errors
+  }
+}
+
+function ScrollManager() {
+  const { key, pathname, hash } = useLocation();
+  const navigationType = useNavigationType();
+  const activeKeyRef = useRef(key || 'default');
+  const prevPathnameRef = useRef(pathname);
+  const restoringRef = useRef(false);
 
   useEffect(() => {
+    if (typeof window !== 'undefined' && 'scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
+  }, []);
+
+  useEffect(() => {
+    hydrateScrollMap();
+    activeKeyRef.current = key || 'default';
+
+    const onScroll = () => {
+      if (restoringRef.current) return;
+      memoryScrollMap.set(activeKeyRef.current, window.scrollY);
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('pagehide', flushScrollMap);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('pagehide', flushScrollMap);
+      flushScrollMap();
+    };
+  }, [key]);
+
+  useEffect(() => {
+    hydrateScrollMap();
+    const pathnameChanged = prevPathnameRef.current !== pathname;
+    prevPathnameRef.current = pathname;
+
+    if (navigationType === 'POP') {
+      const savedY = memoryScrollMap.get(key || 'default');
+      if (typeof savedY === 'number' && savedY > 0) {
+        restoringRef.current = true;
+        let attempts = 0;
+        const timers: number[] = [];
+
+        const tryRestore = () => {
+          attempts += 1;
+          window.scrollTo({ top: savedY, behavior: 'instant' as ScrollBehavior });
+          const maxScroll = Math.max(
+            0,
+            document.documentElement.scrollHeight - window.innerHeight
+          );
+          const reachedTarget =
+            Math.abs(window.scrollY - savedY) <= 4 || maxScroll < savedY - 24;
+          if ((reachedTarget && attempts >= 2) || attempts >= 8) {
+            timers.push(
+              window.setTimeout(() => {
+                restoringRef.current = false;
+              }, 80)
+            );
+            return;
+          }
+          timers.push(window.setTimeout(tryRestore, 50));
+        };
+
+        const rafId = window.requestAnimationFrame(tryRestore);
+        return () => {
+          window.cancelAnimationFrame(rafId);
+          timers.forEach((id) => window.clearTimeout(id));
+          restoringRef.current = false;
+        };
+      }
+      return;
+    }
+
     if (hash) {
       const target = document.getElementById(hash.slice(1));
       if (target) {
@@ -44,8 +147,11 @@ function ScrollToTop() {
         return;
       }
     }
-    window.scrollTo({ top: 0, behavior: 'auto' });
-  }, [pathname, hash]);
+
+    if (pathnameChanged) {
+      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    }
+  }, [key, pathname, hash, navigationType]);
 
   return null;
 }
@@ -53,7 +159,7 @@ function ScrollToTop() {
 function AppShell() {
   return (
     <div className="min-h-screen flex flex-col bg-[#F7F5F0] text-[#141414]">
-      <ScrollToTop />
+      <ScrollManager />
       <Navbar />
       <main id="main-content" className="flex-1">
         <Suspense fallback={<RouteFallback />}>

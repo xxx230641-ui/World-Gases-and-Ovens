@@ -1,15 +1,30 @@
-import { useMemo, useState } from 'react';
-import { Link, Navigate, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, Phone, RotateCcw, Search } from 'lucide-react';
+import { useMemo, useRef } from 'react';
+import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import {
+  ArrowLeft,
+  ArrowRight,
+  ChevronLeft,
+  ChevronRight,
+  Phone,
+  Plus,
+  RotateCcw,
+  Search,
+} from 'lucide-react';
 import { motion } from 'motion/react';
 import { CATEGORIES, CATEGORY_MAP, isCategorySlug } from '../data/categories';
 import { PRODUCTS } from '../data/catalog';
 import { BUSINESS } from '../data/business';
 import { useLanguage } from '../context/LanguageContext';
 import {
+  buildCategorySearchParams,
   buildCategoryWhatsAppUrl,
+  CATEGORY_PAGE_SIZE,
   filterProducts,
+  getPaginationTokens,
   getUniqueBrands,
+  paginateProducts,
+  parseCategoryQueryState,
+  type CategoryQueryState,
   type SortOrder,
 } from '../utils/catalogLogic';
 import { ProductCard } from '../components/ProductCard';
@@ -20,24 +35,21 @@ import { PageHead } from '../components/PageHead';
 
 export function CategoryPage() {
   const { slug } = useParams<{ slug: string }>();
+  const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
   const { lang, t, pathFor } = useLanguage();
-  const [query, setQuery] = useState('');
-  const [selectedBrand, setSelectedBrand] = useState('all');
-  const [onlyOffers, setOnlyOffers] = useState(false);
-  const [sortBy, setSortBy] = useState<SortOrder>('featured');
+  const catalogTopRef = useRef<HTMLDivElement>(null);
 
-  if (!isCategorySlug(slug)) {
-    return <Navigate to={pathFor('categories/ovens')} replace />;
-  }
+  const validSlug = isCategorySlug(slug);
+  const safeSlug = validSlug ? slug : 'ovens';
 
-  const category = CATEGORY_MAP[slug];
-  const categoryName = lang === 'ar' ? category.nameAr : category.nameEn;
+  const urlState = useMemo(() => parseCategoryQueryState(searchParams), [searchParams]);
 
   const categoryProducts = useMemo(
-    () => PRODUCTS.filter((p) => p.categoryId === slug),
-    [slug]
+    () => PRODUCTS.filter((p) => p.categoryId === safeSlug),
+    [safeSlug]
   );
-  const brands = useMemo(() => getUniqueBrands(PRODUCTS, slug), [slug]);
+  const brands = useMemo(() => getUniqueBrands(PRODUCTS, safeSlug), [safeSlug]);
   const hasOffersInCategory = useMemo(
     () => categoryProducts.some((p) => p.isSpecialOffer),
     [categoryProducts]
@@ -46,25 +58,74 @@ export function CategoryPage() {
   const filtered = useMemo(
     () =>
       filterProducts(PRODUCTS, {
-        categoryId: slug,
-        brand: selectedBrand,
-        query,
-        onlySpecialOffers: onlyOffers,
-        sortBy,
+        categoryId: safeSlug,
+        brand: urlState.brand,
+        query: urlState.query,
+        onlySpecialOffers: urlState.onlyOffers,
+        sortBy: urlState.sortBy,
       }),
-    [slug, selectedBrand, query, onlyOffers, sortBy]
+    [safeSlug, urlState.brand, urlState.query, urlState.onlyOffers, urlState.sortBy]
   );
 
-  const otherCategories = CATEGORIES.filter((c) => c.id !== slug);
+  const pagination = useMemo(
+    () => paginateProducts(filtered, urlState.page, urlState.more, CATEGORY_PAGE_SIZE),
+    [filtered, urlState.page, urlState.more]
+  );
+
+  const paginationTokens = useMemo(
+    () => getPaginationTokens(pagination.totalPages, pagination.loadedUntilPage),
+    [pagination.totalPages, pagination.loadedUntilPage]
+  );
+
+  if (!validSlug) {
+    return <Navigate to={pathFor('categories/ovens')} replace />;
+  }
+
+  const category = CATEGORY_MAP[safeSlug];
+  const categoryName = lang === 'ar' ? category.nameAr : category.nameEn;
+  const otherCategories = CATEGORIES.filter((c) => c.id !== safeSlug);
   const ArrowDir = lang === 'ar' ? ArrowLeft : ArrowRight;
+  const BackIcon = lang === 'ar' ? ArrowRight : ArrowLeft;
+  const PrevPageIcon = lang === 'ar' ? ChevronRight : ChevronLeft;
+  const NextPageIcon = lang === 'ar' ? ChevronLeft : ChevronRight;
   const categoryWhatsappUrl = buildCategoryWhatsAppUrl(categoryName, lang);
 
-  const resetAll = () => {
-    setQuery('');
-    setSelectedBrand('all');
-    setOnlyOffers(false);
-    setSortBy('featured');
+  const updateUrlState = (
+    patch: Partial<CategoryQueryState>,
+    options: { replace?: boolean; scrollToGrid?: boolean } = {}
+  ) => {
+    const nextState: CategoryQueryState = {
+      ...urlState,
+      ...patch,
+    };
+    setSearchParams(buildCategorySearchParams(nextState), {
+      replace: options.replace ?? false,
+    });
+    if (options.scrollToGrid) {
+      window.requestAnimationFrame(() => {
+        catalogTopRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
   };
+
+  const resetAll = () => {
+    setSearchParams({}, { replace: true });
+  };
+
+  const handleBack = () => {
+    if (typeof window !== 'undefined' && (window.history.state?.idx ?? 0) > 0) {
+      navigate(-1);
+    } else {
+      navigate(pathFor(''));
+    }
+  };
+
+  const hasActiveFilters = Boolean(
+    urlState.query.trim() ||
+      urlState.brand !== 'all' ||
+      urlState.onlyOffers ||
+      urlState.sortBy !== 'featured'
+  );
 
   return (
     <>
@@ -100,13 +161,24 @@ export function CategoryPage() {
         {category.heroImage && <SectionBackground variant="hero-filigree" interactive />}
 
         <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-8 pb-14 pt-12">
-          <nav aria-label="Breadcrumb" className="mb-4 flex items-center gap-2 text-xs text-[#A8A9AD]">
-            <Link to={pathFor('')} className="hover:text-[#F7F5F0]">
-              {t.nav.home}
-            </Link>
-            <span aria-hidden="true">/</span>
-            <span className="text-[#BFA882]">{categoryName}</span>
-          </nav>
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+            <button
+              type="button"
+              onClick={handleBack}
+              className="inline-flex items-center gap-2 border border-white/25 bg-[#111111]/60 backdrop-blur-sm px-3.5 py-2 text-xs font-medium text-[#F7F5F0] transition-colors hover:border-[#BFA882] hover:text-[#BFA882]"
+            >
+              <BackIcon className="h-3.5 w-3.5" />
+              <span>{t.catalog.back}</span>
+            </button>
+
+            <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-[#A8A9AD]">
+              <Link to={pathFor('')} className="hover:text-[#F7F5F0]">
+                {t.nav.home}
+              </Link>
+              <span aria-hidden="true">/</span>
+              <span className="text-[#BFA882]">{categoryName}</span>
+            </nav>
+          </div>
 
           <p className="text-xs font-semibold tracking-wider text-[#BFA882] tabular-nums">
             {category.code} · {lang === 'ar' ? category.taglineAr : category.taglineEn}{' '}
@@ -177,7 +249,7 @@ export function CategoryPage() {
             </div>
           ) : (
             <>
-              <div className="bg-white border border-[#E6E2DA] p-4 sm:p-6">
+              <div ref={catalogTopRef} id="category-catalog-start" className="scroll-mt-24 bg-white border border-[#E6E2DA] p-4 sm:p-6">
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-12 items-center">
                   <div className="md:col-span-5 relative">
                     <label htmlFor="cat-search" className="sr-only">
@@ -187,8 +259,10 @@ export function CategoryPage() {
                     <input
                       id="cat-search"
                       type="search"
-                      value={query}
-                      onChange={(e) => setQuery(e.target.value)}
+                      value={urlState.query}
+                      onChange={(e) =>
+                        updateUrlState({ query: e.target.value, page: 1, more: 0 }, { replace: true })
+                      }
                       placeholder={t.catalog.searchPlaceholder}
                       className="w-full border border-[#D4CEC3] bg-[#F7F5F0] py-2.5 ps-10 pe-3 text-sm text-[#141414] placeholder:text-[#7D786F] focus:border-[#141414] focus:outline-none"
                     />
@@ -200,8 +274,10 @@ export function CategoryPage() {
                     </label>
                     <select
                       id="cat-brand"
-                      value={selectedBrand}
-                      onChange={(e) => setSelectedBrand(e.target.value)}
+                      value={urlState.brand}
+                      onChange={(e) =>
+                        updateUrlState({ brand: e.target.value, page: 1, more: 0 }, { replace: true })
+                      }
                       className="w-full border border-[#D4CEC3] bg-[#F7F5F0] px-3 py-2.5 text-sm text-[#141414] focus:border-[#141414] focus:outline-none"
                     >
                       <option value="all">{t.catalog.allBrands}</option>
@@ -219,8 +295,13 @@ export function CategoryPage() {
                     </label>
                     <select
                       id="cat-sort"
-                      value={sortBy}
-                      onChange={(e) => setSortBy(e.target.value as SortOrder)}
+                      value={urlState.sortBy}
+                      onChange={(e) =>
+                        updateUrlState(
+                          { sortBy: e.target.value as SortOrder, page: 1, more: 0 },
+                          { replace: true }
+                        )
+                      }
                       className="flex-1 min-w-[160px] border border-[#D4CEC3] bg-[#F7F5F0] px-3 py-2.5 text-sm text-[#141414] focus:border-[#141414] focus:outline-none"
                     >
                       <option value="featured">{t.catalog.sortFeatured}</option>
@@ -231,9 +312,14 @@ export function CategoryPage() {
                     {hasOffersInCategory && (
                       <button
                         type="button"
-                        onClick={() => setOnlyOffers((v) => !v)}
+                        onClick={() =>
+                          updateUrlState(
+                            { onlyOffers: !urlState.onlyOffers, page: 1, more: 0 },
+                            { replace: true }
+                          )
+                        }
                         className={`px-3.5 py-2.5 text-xs font-medium border transition-colors whitespace-nowrap shrink-0 ${
-                          onlyOffers
+                          urlState.onlyOffers
                             ? 'bg-[#141414] text-[#F7F5F0] border-[#141414]'
                             : 'bg-[#F7F5F0] text-[#141414] border-[#D4CEC3] hover:border-[#141414]'
                         }`}
@@ -247,11 +333,19 @@ export function CategoryPage() {
                 <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#F0ECE4] pt-4 text-xs text-[#6B6760]">
                   <span className="tabular-nums">
                     {t.catalog.resultsLabel}:{' '}
-                    <strong className="text-[#141414]">{filtered.length}</strong> /{' '}
-                    {categoryProducts.length}
+                    <strong className="text-[#141414]">
+                      {filtered.length > 0
+                        ? `${pagination.startItemIndex}–${pagination.endItemIndex}`
+                        : 0}
+                    </strong>{' '}
+                    {t.catalog.ofLabel}{' '}
+                    <strong className="text-[#141414]">{filtered.length}</strong>
+                    {filtered.length !== categoryProducts.length && (
+                      <span className="text-[#8C734B]"> ({categoryProducts.length})</span>
+                    )}
                   </span>
 
-                  {(query || selectedBrand !== 'all' || onlyOffers || sortBy !== 'featured') && (
+                  {hasActiveFilters && (
                     <button
                       type="button"
                       onClick={resetAll}
@@ -279,11 +373,142 @@ export function CategoryPage() {
                   </button>
                 </div>
               ) : (
-                <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                  {filtered.map((product, index) => (
-                    <ProductCard key={product.id} product={product} index={index} />
-                  ))}
-                </div>
+                <>
+                  <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                    {pagination.items.map((product, index) => (
+                      <ProductCard key={product.id} product={product} index={index} />
+                    ))}
+                  </div>
+
+                  {(pagination.totalPages > 1 || pagination.hasMore) && (
+                    <div className="mt-12 border border-[#E6E2DA] bg-white px-3.5 py-5 sm:px-8 sm:py-6">
+                      <div className="flex flex-col items-center gap-6">
+                        {/* Range status & Load More CTA */}
+                        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 w-full">
+                          <div className="text-xs text-[#6B6760] tabular-nums">
+                            <span>
+                              {t.catalog.resultsLabel}:{' '}
+                              <strong className="text-[#141414]">
+                                {pagination.startItemIndex}–{pagination.endItemIndex}
+                              </strong>{' '}
+                              {t.catalog.ofLabel}{' '}
+                              <strong className="text-[#141414]">{pagination.totalItems}</strong>
+                            </span>
+                            <span className="mx-2 text-[#D4CEC3]" aria-hidden="true">
+                              ·
+                            </span>
+                            <span>
+                              {t.catalog.pageLabel}{' '}
+                              <strong className="text-[#141414]">{pagination.loadedUntilPage}</strong>{' '}
+                              {t.catalog.ofLabel}{' '}
+                              <strong className="text-[#141414]">{pagination.totalPages}</strong>
+                            </span>
+                          </div>
+
+                          {pagination.hasMore && (
+                            <button
+                              type="button"
+                              onClick={() =>
+                                updateUrlState({ more: urlState.more + 1 }, { replace: true })
+                              }
+                              className="inline-flex items-center justify-center gap-2 bg-[#141414] px-6 py-3 text-xs font-semibold text-[#F7F5F0] transition-colors hover:bg-[#8C734B] w-full sm:w-auto"
+                            >
+                              <Plus className="h-3.5 w-3.5" />
+                              <span>{t.catalog.loadMore}</span>
+                              <span className="text-[#D4CEC3] tabular-nums">
+                                (+{pagination.nextBatchCount})
+                              </span>
+                            </button>
+                          )}
+                        </div>
+
+                        {/* Numbered Pagination (1, 2, 3, 4...) */}
+                        {pagination.totalPages > 1 && (
+                          <nav
+                            aria-label="Pagination"
+                            className="flex flex-wrap items-center justify-center gap-1 sm:gap-2 border-t border-[#F0ECE4] pt-5 w-full"
+                          >
+                            <button
+                              type="button"
+                              disabled={pagination.currentPage <= 1}
+                              onClick={() =>
+                                updateUrlState(
+                                  { page: pagination.currentPage - 1, more: 0 },
+                                  { replace: false, scrollToGrid: true }
+                                )
+                              }
+                              aria-label={t.catalog.prevPage}
+                              className="inline-flex h-9 sm:h-10 items-center gap-1 border border-[#D4CEC3] bg-[#F7F5F0] px-2 sm:px-3 text-xs font-medium text-[#141414] transition-colors hover:border-[#141414] disabled:opacity-40 disabled:pointer-events-none"
+                            >
+                              <PrevPageIcon className="h-3.5 w-3.5" />
+                              <span className="hidden sm:inline">{t.catalog.prevPage}</span>
+                            </button>
+
+                            {paginationTokens.map((token, idx) =>
+                              token === 'ellipsis' ? (
+                                <span
+                                  key={`ellipsis-${idx}`}
+                                  aria-hidden="true"
+                                  className="inline-flex h-9 sm:h-10 min-w-5 sm:min-w-8 items-center justify-center text-xs text-[#6B6760]"
+                                >
+                                  …
+                                </span>
+                              ) : (
+                                (() => {
+                                  const isInActiveRange =
+                                    token >= pagination.currentPage &&
+                                    token <= pagination.loadedUntilPage;
+                                  return (
+                                    <button
+                                      key={token}
+                                      type="button"
+                                      onClick={() =>
+                                        updateUrlState(
+                                          { page: token, more: 0 },
+                                          { replace: false, scrollToGrid: true }
+                                        )
+                                      }
+                                      aria-current={isInActiveRange ? 'page' : undefined}
+                                      className={`inline-flex h-9 sm:h-10 min-w-[30px] sm:min-w-10 items-center justify-center border px-1.5 sm:px-3 text-xs font-semibold tabular-nums transition-colors ${
+                                        isInActiveRange
+                                          ? 'border-[#141414] bg-[#141414] text-[#F7F5F0]'
+                                          : 'border-[#D4CEC3] bg-white text-[#141414] hover:border-[#141414]'
+                                      }`}
+                                    >
+                                      {token}
+                                    </button>
+                                  );
+                                })()
+                              )
+                            )}
+
+                            <button
+                              type="button"
+                              disabled={pagination.loadedUntilPage >= pagination.totalPages}
+                              onClick={() =>
+                                updateUrlState(
+                                  {
+                                    page: Math.min(
+                                      pagination.totalPages,
+                                      pagination.loadedUntilPage + 1
+                                    ),
+                                    more: 0,
+                                  },
+                                  { replace: false, scrollToGrid: true }
+                                )
+                              }
+                              aria-label={t.catalog.nextPage}
+                              className="inline-flex h-9 sm:h-10 items-center gap-1 border border-[#D4CEC3] bg-[#F7F5F0] px-2 sm:px-3 text-xs font-medium text-[#141414] transition-colors hover:border-[#141414] disabled:opacity-40 disabled:pointer-events-none"
+                            >
+                              <span className="hidden sm:inline">{t.catalog.nextPage}</span>
+                              <NextPageIcon className="h-3.5 w-3.5" />
+                            </button>
+                          </nav>
+                        )}
+                      </div>
+                    </div>
+                  )}
+                </>
               )}
             </>
           )}

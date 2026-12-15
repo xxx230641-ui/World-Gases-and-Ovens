@@ -1,13 +1,18 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  buildCategorySearchParams,
   buildCategoryWhatsAppUrl,
   buildWhatsAppUrl,
+  CATEGORY_PAGE_SIZE,
   filterProducts,
   formatPrice,
+  getPaginationTokens,
   getRelatedProducts,
   getUniqueBrands,
   localizedPath,
+  paginateProducts,
+  parseCategoryQueryState,
   parsePriceJod,
 } from './catalogLogic';
 import { PRODUCTS } from '../data/catalog';
@@ -285,5 +290,91 @@ test('cooktops catalog contains exactly the 70 new verified built-in cooktop pro
   assert.equal(atecLast.brand, 'A-TEC');
   assert.equal(atecLast.priceJod, 169);
 });
+
+test('paginateProducts slices 12 items per page, supports progressive Load More, and clamps bounds', () => {
+  const cooktops = PRODUCTS.filter((p) => p.categoryId === 'cooktops');
+  assert.equal(CATEGORY_PAGE_SIZE, 12);
+
+  // Page 1 initial load -> 12 items out of 70 across 6 pages
+  const p1 = paginateProducts(cooktops, 1, 0);
+  assert.equal(p1.items.length, 12);
+  assert.equal(p1.totalItems, 70);
+  assert.equal(p1.totalPages, 6);
+  assert.equal(p1.currentPage, 1);
+  assert.equal(p1.loadedUntilPage, 1);
+  assert.equal(p1.startItemIndex, 1);
+  assert.equal(p1.endItemIndex, 12);
+  assert.equal(p1.hasMore, true);
+  assert.equal(p1.remainingCount, 58);
+  assert.equal(p1.nextBatchCount, 12);
+
+  // Click Load More once from Page 1 -> 24 items (1..24)
+  const p1More = paginateProducts(cooktops, 1, 1);
+  assert.equal(p1More.items.length, 24);
+  assert.equal(p1More.currentPage, 1);
+  assert.equal(p1More.loadedUntilPage, 2);
+  assert.equal(p1More.startItemIndex, 1);
+  assert.equal(p1More.endItemIndex, 24);
+  assert.equal(p1More.remainingCount, 46);
+
+  // Last page (Page 6) -> 10 remaining items (61..70)
+  const p6 = paginateProducts(cooktops, 6, 0);
+  assert.equal(p6.items.length, 10);
+  assert.equal(p6.startItemIndex, 61);
+  assert.equal(p6.endItemIndex, 70);
+  assert.equal(p6.hasMore, false);
+  assert.equal(p6.remainingCount, 0);
+  assert.equal(p6.nextBatchCount, 0);
+
+  // Out-of-range page clamps safely
+  const clamped = paginateProducts(cooktops, 99, 5);
+  assert.equal(clamped.currentPage, 6);
+  assert.equal(clamped.loadedUntilPage, 6);
+  assert.equal(clamped.items.length, 10);
+
+  // Empty array handled gracefully
+  const empty = paginateProducts([], 2, 1);
+  assert.equal(empty.items.length, 0);
+  assert.equal(empty.totalPages, 1);
+  assert.equal(empty.hasMore, false);
+});
+
+test('getPaginationTokens returns compact page numbers and ellipsis when pages exceed 7', () => {
+  assert.deepEqual(getPaginationTokens(6, 2), [1, 2, 3, 4, 5, 6]);
+  assert.deepEqual(getPaginationTokens(10, 1), [1, 2, 3, 4, 'ellipsis', 10]);
+  assert.deepEqual(getPaginationTokens(10, 5), [1, 'ellipsis', 4, 5, 6, 'ellipsis', 10]);
+  assert.deepEqual(getPaginationTokens(10, 9), [1, 'ellipsis', 7, 8, 9, 10]);
+});
+
+test('parseCategoryQueryState and buildCategorySearchParams preserve filter, sort, page, and load-more state', () => {
+  const defaultParams = buildCategorySearchParams({
+    query: '',
+    brand: 'all',
+    onlyOffers: false,
+    sortBy: 'featured',
+    page: 1,
+    more: 0,
+  });
+  assert.equal(defaultParams.toString(), '');
+
+  const built = buildCategorySearchParams({
+    query: '90 ',
+    brand: 'A-TEC',
+    onlyOffers: true,
+    sortBy: 'price-asc',
+    page: 2,
+    more: 1,
+  });
+  const parsed = parseCategoryQueryState(built);
+  assert.deepEqual(parsed, {
+    query: '90 ',
+    brand: 'A-TEC',
+    onlyOffers: true,
+    sortBy: 'price-asc',
+    page: 2,
+    more: 1,
+  });
+});
+
 
 

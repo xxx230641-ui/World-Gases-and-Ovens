@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { ArrowUpLeft, ArrowUpRight } from 'lucide-react';
 import { motion } from 'motion/react';
 import type { Product } from '../types/catalog';
@@ -14,10 +14,12 @@ interface ProductCardProps {
 
 export function ProductCard({ product, index = 0 }: ProductCardProps) {
   const { lang, t, pathFor } = useLanguage();
+  const location = useLocation();
   const name = lang === 'ar' ? product.nameAr : product.nameEn;
   const size = lang === 'ar' ? product.sizeAr : product.sizeEn;
   const priceText = formatPrice(product.priceJod, lang);
   const detailUrl = pathFor(`products/${product.id}`);
+  const linkState = { from: `${location.pathname}${location.search}` };
   const whatsappUrl = buildWhatsAppUrl(product, lang);
   const ArrowIcon = lang === 'ar' ? ArrowUpLeft : ArrowUpRight;
   const brandLogo = getBrandLogo(product.brand);
@@ -27,18 +29,19 @@ export function ProductCard({ product, index = 0 }: ProductCardProps) {
       initial={{ y: 10 }}
       whileInView={{ y: 0 }}
       viewport={{ once: true, amount: 'some' }}
-      transition={{ duration: 0.3, delay: Math.min(index * 0.02, 0.12), ease: [0.16, 1, 0.3, 1] }}
+      transition={{ duration: 0.3, delay: Math.min((index % 12) * 0.02, 0.12), ease: [0.16, 1, 0.3, 1] }}
       className="group flex flex-col bg-white border border-[#E6E2DA] transition-transform duration-300 hover:-translate-y-0.5 hover:border-[#BFA882]"
     >
       <Link
         to={detailUrl}
+        state={linkState}
         className="relative block aspect-square w-full overflow-hidden bg-white p-4"
       >
         <img
           src={product.image}
           alt={name}
-          loading={index < 9 ? 'eager' : 'lazy'}
-          decoding={index < 9 ? 'sync' : 'async'}
+          loading={index < 6 ? 'eager' : 'lazy'}
+          decoding={index < 6 ? 'sync' : 'async'}
           referrerPolicy="no-referrer"
           className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.03]"
         />
@@ -66,7 +69,7 @@ export function ProductCard({ product, index = 0 }: ProductCardProps) {
             )}
           </div>
 
-          <Link to={detailUrl} className="block">
+          <Link to={detailUrl} state={linkState} className="block">
             <h3 className="text-base font-semibold leading-snug text-[#141414] transition-colors group-hover:text-[#8C734B] line-clamp-2">
               {name}
             </h3>
@@ -106,6 +109,7 @@ export function ProductCard({ product, index = 0 }: ProductCardProps) {
             </a>
             <Link
               to={detailUrl}
+              state={linkState}
               className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-[#141414] border border-[#141414] transition-colors hover:bg-[#141414] hover:text-[#F7F5F0] whitespace-nowrap shrink-0"
             >
               <span>{t.catalog.viewDetails}</span>

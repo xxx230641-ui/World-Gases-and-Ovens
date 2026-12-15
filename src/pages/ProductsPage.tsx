@@ -1,11 +1,16 @@
-import { useEffect, useMemo, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, RotateCcw, Search } from 'lucide-react';
+import { useMemo } from 'react';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { ArrowLeft, ArrowRight, Plus, RotateCcw, Search } from 'lucide-react';
 import { CATEGORIES } from '../data/categories';
 import { PRODUCTS } from '../data/catalog';
 import { getBrandLogo } from '../data/brands';
 import { useLanguage } from '../context/LanguageContext';
-import { filterProducts, type SortOrder } from '../utils/catalogLogic';
+import {
+  CATEGORY_PAGE_SIZE,
+  filterProducts,
+  paginateProducts,
+  type SortOrder,
+} from '../utils/catalogLogic';
 import { ProductCard } from '../components/ProductCard';
 import { CategoryVisualPlaceholder } from '../components/CategoryVisualPlaceholder';
 import { SectionBackground } from '../components/SectionBackground';
@@ -13,20 +18,18 @@ import { PageHead } from '../components/PageHead';
 
 export function ProductsPage() {
   const { lang, t, pathFor } = useLanguage();
+  const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const ArrowDir = lang === 'ar' ? ArrowLeft : ArrowRight;
+  const BackIcon = lang === 'ar' ? ArrowRight : ArrowLeft;
 
-  const initialQuery = searchParams.get('q') || '';
-  const initialBrand = searchParams.get('brand') || 'all';
-
-  const [query, setQuery] = useState(initialQuery);
-  const [brand, setBrand] = useState(initialBrand);
-  const [sortBy, setSortBy] = useState<SortOrder>('featured');
-
-  useEffect(() => {
-    setQuery(searchParams.get('q') || '');
-    setBrand(searchParams.get('brand') || 'all');
-  }, [searchParams]);
+  const query = searchParams.get('q') || '';
+  const brand = searchParams.get('brand') || 'all';
+  const rawSort = searchParams.get('sort');
+  const sortBy: SortOrder =
+    rawSort === 'price-asc' || rawSort === 'price-desc' ? rawSort : 'featured';
+  const rawMore = Number(searchParams.get('more') || '0');
+  const more = Number.isFinite(rawMore) && rawMore >= 0 ? Math.floor(rawMore) : 0;
 
   const hasActiveFilter = Boolean(query.trim()) || brand !== 'all';
   const brandLogo = brand !== 'all' ? getBrandLogo(brand) : null;
@@ -47,11 +50,30 @@ export function ProductsPage() {
 
   const totalMatches = groupedByCategory.reduce((sum, g) => sum + g.items.length, 0);
 
+  const updateParams = (patch: { q?: string; brand?: string; sort?: SortOrder; more?: number }) => {
+    const next = new URLSearchParams();
+    const nextQ = patch.q !== undefined ? patch.q : query;
+    const nextBrand = patch.brand !== undefined ? patch.brand : brand;
+    const nextSort = patch.sort !== undefined ? patch.sort : sortBy;
+    const nextMore = patch.more !== undefined ? patch.more : more;
+
+    if (nextQ.trim()) next.set('q', nextQ);
+    if (nextBrand && nextBrand !== 'all') next.set('brand', nextBrand);
+    if (nextSort !== 'featured') next.set('sort', nextSort);
+    if (nextMore > 0) next.set('more', String(nextMore));
+    setSearchParams(next, { replace: true });
+  };
+
   const resetAll = () => {
-    setQuery('');
-    setBrand('all');
-    setSortBy('featured');
-    setSearchParams({});
+    setSearchParams({}, { replace: true });
+  };
+
+  const handleBack = () => {
+    if (typeof window !== 'undefined' && (window.history.state?.idx ?? 0) > 0) {
+      navigate(-1);
+    } else {
+      navigate(pathFor(''));
+    }
   };
 
   return (
@@ -71,29 +93,42 @@ export function ProductsPage() {
         descriptionEn="Browse built-in appliance collections separated by dedicated category or search by verified brand and model."
       />
 
-      <section className="relative overflow-hidden bg-[#111111] text-[#F7F5F0] pt-32 pb-14">
+      <section className="relative overflow-hidden bg-[#111111] text-[#F7F5F0] pt-28 pb-14">
         <SectionBackground variant="header-mesh" interactive />
-        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-          <div>
-            <p className="text-xs font-semibold tracking-wider text-[#BFA882]">
-              {hasActiveFilter ? t.brands.kicker : t.collections.kicker}
-            </p>
-            <h1 className="mt-3 font-display text-3xl sm:text-5xl font-semibold text-[#F7F5F0]">
-              {brand !== 'all'
-                ? brand
-                : query.trim()
-                  ? `${t.nav.search}: ${query.trim()}`
-                  : t.collections.title}
-            </h1>
-            <p className="mt-4 max-w-2xl text-base text-[#E6E2DA]/85">
-              {hasActiveFilter ? t.selectedProducts.subtitle : t.collections.subtitle}
-            </p>
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-8">
+          <div className="mb-6">
+            <button
+              type="button"
+              onClick={handleBack}
+              className="inline-flex items-center gap-2 border border-white/25 bg-[#111111]/60 backdrop-blur-sm px-3.5 py-2 text-xs font-medium text-[#F7F5F0] transition-colors hover:border-[#BFA882] hover:text-[#BFA882]"
+            >
+              <BackIcon className="h-3.5 w-3.5" />
+              <span>{t.catalog.back}</span>
+            </button>
           </div>
-          {brandLogo && (
-            <div className="bg-white border border-white/20 p-4 h-20 w-44 flex items-center justify-center shrink-0">
-              <img src={brandLogo} alt={`${brand} logo`} className="max-h-14 w-auto object-contain" />
+
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+            <div>
+              <p className="text-xs font-semibold tracking-wider text-[#BFA882]">
+                {hasActiveFilter ? t.brands.kicker : t.collections.kicker}
+              </p>
+              <h1 className="mt-3 font-display text-3xl sm:text-5xl font-semibold text-[#F7F5F0]">
+                {brand !== 'all'
+                  ? brand
+                  : query.trim()
+                    ? `${t.nav.search}: ${query.trim()}`
+                    : t.collections.title}
+              </h1>
+              <p className="mt-4 max-w-2xl text-base text-[#E6E2DA]/85">
+                {hasActiveFilter ? t.selectedProducts.subtitle : t.collections.subtitle}
+              </p>
             </div>
-          )}
+            {brandLogo && (
+              <div className="bg-white border border-white/20 p-4 h-20 w-44 flex items-center justify-center shrink-0">
+                <img src={brandLogo} alt={`${brand} logo`} className="max-h-14 w-auto object-contain" />
+              </div>
+            )}
+          </div>
         </div>
       </section>
 
@@ -112,7 +147,7 @@ export function ProductsPage() {
                   id="directory-search"
                   type="search"
                   value={query}
-                  onChange={(e) => setQuery(e.target.value)}
+                  onChange={(e) => updateParams({ q: e.target.value, more: 0 })}
                   placeholder={t.catalog.searchPlaceholder}
                   className="w-full border border-[#D4CEC3] bg-[#F7F5F0] py-2.5 ps-10 pe-3 text-sm text-[#141414] placeholder:text-[#7D786F] focus:border-[#141414] focus:outline-none"
                 />
@@ -125,7 +160,7 @@ export function ProductsPage() {
                 <select
                   id="directory-sort"
                   value={sortBy}
-                  onChange={(e) => setSortBy(e.target.value as SortOrder)}
+                  onChange={(e) => updateParams({ sort: e.target.value as SortOrder, more: 0 })}
                   className="flex-1 min-w-[160px] border border-[#D4CEC3] bg-[#F7F5F0] px-3 py-2.5 text-sm text-[#141414] focus:border-[#141414] focus:outline-none"
                 >
                   <option value="featured">{t.catalog.sortFeatured}</option>
@@ -148,7 +183,7 @@ export function ProductsPage() {
           </div>
 
           {!hasActiveFilter ? (
-            /* Separate Dedicated Category Pages Directory (Never combine all products on one page) */
+            /* Separate Dedicated Category Pages Directory */
             <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {CATEGORIES.map((category) => {
                 const count = PRODUCTS.filter((p) => p.categoryId === category.id).length;
@@ -163,6 +198,7 @@ export function ProductsPage() {
                         <img
                           src={category.heroImage}
                           alt={lang === 'ar' ? category.nameAr : category.nameEn}
+                          loading="lazy"
                           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                         />
                       ) : (
@@ -205,33 +241,52 @@ export function ProductsPage() {
           ) : (
             /* Search/Brand Results Strictly Grouped Under Dedicated Category Headers */
             <div className="mt-10 space-y-14">
-              {groupedByCategory.map(({ category, items }) => (
-                <div key={category.id}>
-                  <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#D4CEC3] pb-4">
-                    <div>
-                      <p className="text-xs font-semibold text-[#8C734B] tabular-nums">
-                        {category.code} · {items.length} {t.collections.productsCount}
-                      </p>
-                      <h2 className="mt-1 font-display text-2xl font-semibold text-[#141414]">
-                        {lang === 'ar' ? category.nameAr : category.nameEn}
-                      </h2>
+              {groupedByCategory.map(({ category, items }) => {
+                const groupSlice = paginateProducts(items, 1, more, CATEGORY_PAGE_SIZE);
+                return (
+                  <div key={category.id}>
+                    <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#D4CEC3] pb-4">
+                      <div>
+                        <p className="text-xs font-semibold text-[#8C734B] tabular-nums">
+                          {category.code} · {items.length} {t.collections.productsCount}
+                        </p>
+                        <h2 className="mt-1 font-display text-2xl font-semibold text-[#141414]">
+                          {lang === 'ar' ? category.nameAr : category.nameEn}
+                        </h2>
+                      </div>
+                      <Link
+                        to={pathFor(`categories/${category.slug}`)}
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#141414] underline underline-offset-4 hover:text-[#8C734B]"
+                      >
+                        <span>{t.collections.exploreCta}</span>
+                        <ArrowDir className="h-3.5 w-3.5" />
+                      </Link>
                     </div>
-                    <Link
-                      to={pathFor(`categories/${category.slug}`)}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#141414] underline underline-offset-4 hover:text-[#8C734B]"
-                    >
-                      <span>{t.collections.exploreCta}</span>
-                      <ArrowDir className="h-3.5 w-3.5" />
-                    </Link>
-                  </div>
 
-                  <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                    {items.map((product, idx) => (
-                      <ProductCard key={product.id} product={product} index={idx} />
-                    ))}
+                    <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                      {groupSlice.items.map((product, idx) => (
+                        <ProductCard key={product.id} product={product} index={idx} />
+                      ))}
+                    </div>
+
+                    {groupSlice.hasMore && (
+                      <div className="mt-6 flex items-center justify-center">
+                        <button
+                          type="button"
+                          onClick={() => updateParams({ more: more + 1 })}
+                          className="inline-flex items-center gap-2 border border-[#141414] bg-white px-6 py-2.5 text-xs font-semibold text-[#141414] transition-colors hover:bg-[#141414] hover:text-[#F7F5F0]"
+                        >
+                          <Plus className="h-3.5 w-3.5" />
+                          <span>{t.catalog.loadMore}</span>
+                          <span className="text-[#8C734B] tabular-nums">
+                            (+{groupSlice.nextBatchCount})
+                          </span>
+                        </button>
+                      </div>
+                    )}
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           )}
         </div>

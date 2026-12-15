@@ -152,3 +152,153 @@ export function localizedPath(lang: Language, subpath = ''): string {
   const clean = subpath.replace(/^\/+/, '');
   return clean ? `/${lang}/${clean}` : `/${lang}`;
 }
+
+export const CATEGORY_PAGE_SIZE = 12;
+
+export interface PaginationResult<T> {
+  items: T[];
+  totalItems: number;
+  totalPages: number;
+  currentPage: number;
+  loadedUntilPage: number;
+  startItemIndex: number;
+  endItemIndex: number;
+  hasMore: boolean;
+  remainingCount: number;
+  nextBatchCount: number;
+}
+
+export function paginateProducts<T>(
+  items: readonly T[],
+  page = 1,
+  morePages = 0,
+  pageSize = CATEGORY_PAGE_SIZE
+): PaginationResult<T> {
+  const safePageSize = Math.max(1, Math.floor(Number.isFinite(pageSize) ? pageSize : CATEGORY_PAGE_SIZE));
+  const totalItems = items.length;
+  const totalPages = Math.max(1, Math.ceil(totalItems / safePageSize));
+  const requestedPage = Number.isFinite(page) ? Math.floor(page) : 1;
+  const currentPage = Math.min(totalPages, Math.max(1, requestedPage));
+  const safeMore = Math.max(0, Number.isFinite(morePages) ? Math.floor(morePages) : 0);
+  const loadedUntilPage = Math.min(totalPages, currentPage + safeMore);
+
+  if (totalItems === 0) {
+    return {
+      items: [],
+      totalItems: 0,
+      totalPages: 1,
+      currentPage: 1,
+      loadedUntilPage: 1,
+      startItemIndex: 0,
+      endItemIndex: 0,
+      hasMore: false,
+      remainingCount: 0,
+      nextBatchCount: 0,
+    };
+  }
+
+  const startZero = (currentPage - 1) * safePageSize;
+  const endZero = Math.min(totalItems, loadedUntilPage * safePageSize);
+  const remainingCount = Math.max(0, totalItems - endZero);
+
+  return {
+    items: items.slice(startZero, endZero),
+    totalItems,
+    totalPages,
+    currentPage,
+    loadedUntilPage,
+    startItemIndex: startZero + 1,
+    endItemIndex: endZero,
+    hasMore: loadedUntilPage < totalPages,
+    remainingCount,
+    nextBatchCount: Math.min(safePageSize, remainingCount),
+  };
+}
+
+export type PaginationToken = number | 'ellipsis';
+
+export function getPaginationTokens(totalPages: number, activePage: number): PaginationToken[] {
+  const safeTotal = Math.max(1, Math.floor(totalPages));
+  const safeActive = Math.min(safeTotal, Math.max(1, Math.floor(activePage)));
+
+  if (safeTotal <= 7) {
+    return Array.from({ length: safeTotal }, (_, i) => i + 1);
+  }
+
+  const pages = new Set<number>([1, safeTotal, safeActive]);
+  if (safeActive <= 3) {
+    pages.add(2);
+    pages.add(3);
+    pages.add(4);
+  } else if (safeActive >= safeTotal - 2) {
+    pages.add(safeTotal - 1);
+    pages.add(safeTotal - 2);
+    pages.add(safeTotal - 3);
+  } else {
+    pages.add(safeActive - 1);
+    pages.add(safeActive + 1);
+  }
+
+  const sorted = Array.from(pages)
+    .filter((p) => p >= 1 && p <= safeTotal)
+    .sort((a, b) => a - b);
+
+  const tokens: PaginationToken[] = [];
+  for (let i = 0; i < sorted.length; i += 1) {
+    if (i > 0 && sorted[i] - sorted[i - 1] > 1) {
+      tokens.push('ellipsis');
+    }
+    tokens.push(sorted[i]);
+  }
+  return tokens;
+}
+
+export interface CategoryQueryState {
+  query: string;
+  brand: string;
+  onlyOffers: boolean;
+  sortBy: SortOrder;
+  page: number;
+  more: number;
+}
+
+export function parseCategoryQueryState(params: URLSearchParams): CategoryQueryState {
+  const rawSort = params.get('sort');
+  const sortBy: SortOrder =
+    rawSort === 'price-asc' || rawSort === 'price-desc' ? rawSort : 'featured';
+  const rawPage = Number(params.get('page') || '1');
+  const rawMore = Number(params.get('more') || '0');
+
+  return {
+    query: params.get('q') || '',
+    brand: params.get('brand') || 'all',
+    onlyOffers: params.get('offers') === '1',
+    sortBy,
+    page: Number.isFinite(rawPage) && rawPage >= 1 ? Math.floor(rawPage) : 1,
+    more: Number.isFinite(rawMore) && rawMore >= 0 ? Math.floor(rawMore) : 0,
+  };
+}
+
+export function buildCategorySearchParams(state: CategoryQueryState): URLSearchParams {
+  const next = new URLSearchParams();
+  if (state.query.trim()) {
+    next.set('q', state.query);
+  }
+  if (state.brand && state.brand !== 'all') {
+    next.set('brand', state.brand);
+  }
+  if (state.onlyOffers) {
+    next.set('offers', '1');
+  }
+  if (state.sortBy !== 'featured') {
+    next.set('sort', state.sortBy);
+  }
+  if (state.page > 1) {
+    next.set('page', String(state.page));
+  }
+  if (state.more > 0) {
+    next.set('more', String(state.more));
+  }
+  return next;
+}
+
