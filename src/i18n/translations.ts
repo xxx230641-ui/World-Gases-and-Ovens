@@ -29,7 +29,7 @@ export const COPY = {
       kicker: 'المجموعات المعمارية',
       title: 'اكتشف أقسامنا المتخصصة',
       subtitle:
-        'ثمانية أقسام متكاملة لأجهزة البلت إن والمنزل، صُمم كل قسم بصفحته الخاصة لتمنح مطبخك توازناً دقيقاً بين الأداء العملي والخطوط المعمارية الهادئة.',
+        'تسعة أقسام متكاملة لأجهزة البلت إن والمنزل، صُمم كل قسم بصفحته الخاصة لتمنح مطبخك ومنزلك توازناً دقيقاً بين الأداء العملي والخطوط المعمارية الهادئة.',
       exploreCta: 'استكشف القسم',
       productsCount: 'منتجاً متوفراً',
       upcomingLabel: 'قيد التحديث · الاستفسار متاح في المعرض',
@@ -129,7 +129,7 @@ export const COPY = {
     },
     footer: {
       tagline:
-        'تجهيزات المطابخ المدمجة والأجهزة المنزلية في عمّان — أفران بلت إن، طباخات سطحية، شفاطات، مايكرويفات، كولرات، جلايات، غسالات، وثلاجات.',
+        'تجهيزات المطابخ المدمجة والأجهزة المنزلية في عمّان — أفران بلت إن، طباخات سطحية، شفاطات، مايكرويفات، كولرات، جلايات، غسالات، نشافات، وثلاجات.',
       navTitle: 'التنقل',
       collectionsTitle: 'الأقسام',
       contactTitle: 'معلومات المعرض',
@@ -164,7 +164,7 @@ export const COPY = {
       kicker: 'Architectural Collections',
       title: 'Discover Our Collections',
       subtitle:
-        'Eight dedicated built-in kitchen and home appliance collections, each presented in its own architectural showcase.',
+        'Nine dedicated built-in kitchen and home appliance collections, each presented in its own architectural showcase.',
       exploreCta: 'Explore Collection',
       productsCount: 'models available',
       upcomingLabel: 'Showroom Inquiry Available',
@@ -264,7 +264,7 @@ export const COPY = {
     },
     footer: {
       tagline:
-        'Built-in kitchen and home appliance specialists in Amman — ovens, cooktops, hoods, microwaves, coolers, dishwashers, washing machines, and refrigerators.',
+        'Built-in kitchen and home appliance specialists in Amman — ovens, cooktops, hoods, microwaves, coolers, dishwashers, washing machines, dryers, and refrigerators.',
       navTitle: 'Navigation',
       collectionsTitle: 'Collections',
       contactTitle: 'Showroom',

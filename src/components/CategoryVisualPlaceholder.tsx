@@ -68,7 +68,7 @@ export function CategoryVisualPlaceholder({
             strokeWidth="1"
           />
         )}
-        {(category.id === 'dishwashers' || category.id === 'washers') && (
+        {(category.id === 'dishwashers' || category.id === 'washers' || category.id === 'dryers') && (
           <circle cx="180" cy="106" r="52" stroke="#BFA882" strokeOpacity="0.2" strokeWidth="1" />
         )}
 

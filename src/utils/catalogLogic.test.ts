@@ -191,7 +191,7 @@ test('microwaves catalog contains exactly the 27 new verified microwave products
   assert.equal(elba38.priceJod, 375);
 
   // Ensure non-microwave categories remain intact
-  assert.equal(CATEGORIES.length, 8);
+  assert.equal(CATEGORIES.length, 9);
   assert.equal(PRODUCTS.filter((p) => p.categoryId === 'ovens').length, 47);
   assert.ok(PRODUCTS.filter((p) => p.categoryId === 'cooktops').length > 0);
 });
@@ -252,9 +252,10 @@ test('cooktops catalog contains exactly the 70 new verified built-in cooktop pro
     false
   );
 
-  assert.equal(PRODUCTS.length, 144);
+  assert.equal(PRODUCTS.length, 155);
   assert.equal(PRODUCTS.filter((p) => p.categoryId === 'ovens').length, 47);
   assert.equal(PRODUCTS.filter((p) => p.categoryId === 'microwaves').length, 27);
+  assert.equal(PRODUCTS.filter((p) => p.categoryId === 'dryers').length, 11);
 
   const ceramicAtec = cooktops.find((p) => p.id === 'ct-05');
   assert.ok(ceramicAtec);
@@ -374,6 +375,50 @@ test('parseCategoryQueryState and buildCategorySearchParams preserve filter, sor
     page: 2,
     more: 1,
   });
+});
+
+test('dryers category contains all 11 verified dryers and all 9 category showcase images are wired', () => {
+  const dryersCat = CATEGORIES.find((c) => c.id === 'dryers');
+  assert.ok(dryersCat);
+  assert.equal(dryersCat.nameAr, 'النشافات');
+  assert.equal(dryersCat.heroImage, '/assets/aistudio/0c912bc3a941c0aee44503fdc9f2c5fa_dd221cd8.jpg');
+
+  const dryers = PRODUCTS.filter((p) => p.categoryId === 'dryers');
+  assert.equal(dryers.length, 11);
+  assert.equal(dryers[0].id, 'dr-01');
+  assert.equal(dryers[0].brand, 'IT WASH');
+  assert.equal(dryers[0].priceJod, 390);
+  assert.equal(dryers[0].originEn, 'Made in Italy');
+
+  const lgDryer = dryers.find((d) => d.id === 'dr-07');
+  assert.ok(lgDryer);
+  assert.equal(lgDryer.brand, 'LG');
+  assert.equal(lgDryer.priceJod, 809);
+
+  const sharpDryer = dryers.find((d) => d.id === 'dr-05');
+  assert.ok(sharpDryer);
+  assert.equal(sharpDryer.brand, 'SHARP');
+  assert.equal(sharpDryer.priceJod, 399);
+
+  const skyworthDryer = dryers.find((d) => d.id === 'dr-04');
+  assert.ok(skyworthDryer);
+  assert.equal(skyworthDryer.brand, 'SKYWORTH');
+  assert.equal(skyworthDryer.priceJod, 299);
+
+  const expectedHeroBySlug: Record<string, string> = {
+    ovens: '/assets/aistudio/408734385f3428f023d6479e9007c13c_547dd5be.jpg',
+    cooktops: '/assets/aistudio/1846d1819b2928762a4d311d4a601741_3280bdf6.jpg',
+    hoods: '/assets/aistudio/260e74f22231cd8a5610425e15158216_35a12146.jpg',
+    microwaves: '/assets/aistudio/1a5ca83fe7519ab2f5f7e818608e4308_3256f2cc.jpg',
+    coolers: '/assets/aistudio/5448cd1fa04738faac91ffcc965aac13_eef6ee73.jpg',
+    dishwashers: '/assets/aistudio/d23b82ae7d5f09f74a61be968b28ff10_70cd0187.jpg',
+    washers: '/assets/aistudio/455618f598873ee1d5637e985503cb57_31174925.jpg',
+    refrigerators: '/assets/aistudio/32395b6b330b13857a49153ea275cce9_1ce8fd2c.jpg',
+    dryers: '/assets/aistudio/0c912bc3a941c0aee44503fdc9f2c5fa_dd221cd8.jpg',
+  };
+  for (const [slug, heroPath] of Object.entries(expectedHeroBySlug)) {
+    assert.equal(CATEGORIES.find((c) => c.id === slug)?.heroImage, heroPath);
+  }
 });
 
 

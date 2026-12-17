@@ -21,9 +21,10 @@ export const CATEGORIES: CategoryMeta[] = [
       'تمثل الأفران المدمجة القلب النابض للمطبخ العصري؛ حيث تندمج الواجهات الزجاجية الداكنة والستانلس ستيل المصقول داخل الخزائن بانسيابية تامة، مع شاشات تحكم إلكترونية دقيقة وتوزيع متوازن للحرارة.',
     editorialBodyEn:
       'Integrated seamlessly within bespoke cabinetry, our built-in ovens pair dark tempered securit glass and brushed stainless steel with multi-fan heat distribution and intuitive digital controls.',
-    heroImage: '/images/editorial/editorial-dark.webp',
+    heroImage: '/assets/aistudio/408734385f3428f023d6479e9007c13c_547dd5be.jpg',
+    heroImagePositionClass: 'object-[center_78%]',
     heroFallbackImage: '/images/editorial/editorial-dark.jpg',
-    imageAttribution: 'Architectural Kitchen Interior · CC BY-SA 4.0',
+    imageAttribution: 'Showroom Built-in Oven Kitchen Showcase',
   },
   {
     id: 'cooktops',
@@ -45,9 +46,9 @@ export const CATEGORIES: CategoryMeta[] = [
       'من شعلات التوربو عالية الكفاءة إلى الأسطح الزجاجية والفيتر وسيراميك سهلة التنظيف، صُممت مواقد البلت إن لتمنح مساحة العمل المعمارية كفاءة يومية وإشعالاً ذاتياً آمناً.',
     editorialBodyEn:
       'From high-output turbo gas burners to flush black glass and vitroceramic zones, each cooktop balances responsive thermal power with clean architectural integration.',
-    heroImage: '/images/editorial/burner-macro.webp',
+    heroImage: '/assets/aistudio/1846d1819b2928762a4d311d4a601741_3280bdf6.jpg',
     heroFallbackImage: '/images/editorial/burner-macro.jpg',
-    imageAttribution: 'Precision Gas Burner Detail · CC BY-SA 4.0',
+    imageAttribution: 'Showroom Built-in Cooktop Kitchen Showcase',
   },
   {
     id: 'hoods',
@@ -69,9 +70,9 @@ export const CATEGORIES: CategoryMeta[] = [
       'تتكامل أنظمة الشفط الجدارية وشفاطات الجزيرة فوق مسطحات الطهي لتجديد الهواء بهدوء وحماية الخزائن المحيطة مع إضاءة عملية لسطح العمل.',
     editorialBodyEn:
       'Paired directly above built-in hobs and central kitchen islands, modern extraction hoods clear cooking vapors quietly while preserving clean sightlines.',
-    heroImage: null,
+    heroImage: '/assets/aistudio/260e74f22231cd8a5610425e15158216_35a12146.jpg',
     heroFallbackImage: null,
-    imageAttribution: 'Category photography awaiting verified showroom or manufacturer media',
+    imageAttribution: 'Showroom Kitchen Extraction Hood Showcase',
   },
   {
     id: 'microwaves',
@@ -93,9 +94,9 @@ export const CATEGORIES: CategoryMeta[] = [
       'تصطف أجهزة الميكرويف المدمجة بتناغم لوني ومعماري باللون الأسود أو الستانلس ستيل أو الأبيض فوق الأفران المدمجة لتوفير مساحات التحضير والحفاظ على صفاء الخطوط التصميمية.',
     editorialBodyEn:
       'Designed to align cleanly beside or above your built-in oven in black, stainless steel, or white, keeping countertops unobstructed while expanding culinary versatility.',
-    heroImage: '/images/editorial/hero-quartz.webp',
+    heroImage: '/assets/aistudio/1a5ca83fe7519ab2f5f7e818608e4308_3256f2cc.jpg',
     heroFallbackImage: '/images/editorial/hero-quartz.jpg',
-    imageAttribution: 'Contemporary Integrated Kitchen · CC BY-SA 4.0',
+    imageAttribution: 'Showroom Microwave Kitchen Showcase',
   },
   {
     id: 'coolers',
@@ -117,9 +118,10 @@ export const CATEGORIES: CategoryMeta[] = [
       'حلول تبريد مدمجة تتوافق مع تصميم المطابخ الحديثة وتتيح الوصول اليومي المريح للمياه داخل التجهيزات المعمارية.',
     editorialBodyEn:
       'Flush cabinetry integration brings daily hydration solutions seamlessly into modern residential and executive kitchens.',
-    heroImage: null,
+    heroImage: '/assets/aistudio/5448cd1fa04738faac91ffcc965aac13_eef6ee73.jpg',
+    heroImagePositionClass: 'object-[center_30%]',
     heroFallbackImage: null,
-    imageAttribution: 'Category photography awaiting verified showroom or manufacturer media',
+    imageAttribution: 'Showroom Water Cooler Showcase',
   },
   {
     id: 'dishwashers',
@@ -141,9 +143,10 @@ export const CATEGORIES: CategoryMeta[] = [
       'تحافظ الجلايات المدمجة على امتداد واجهات المطبخ دون انقطاع بصري مع أداء تنظيف هادئ يلائم المساحات المفتوحة.',
     editorialBodyEn:
       'Designed to preserve uninterrupted kitchen millwork while delivering quiet, thorough dish care for open-plan homes.',
-    heroImage: null,
+    heroImage: '/assets/aistudio/d23b82ae7d5f09f74a61be968b28ff10_70cd0187.jpg',
+    heroImagePositionClass: 'object-center',
     heroFallbackImage: null,
-    imageAttribution: 'Category photography awaiting verified showroom or manufacturer media',
+    imageAttribution: 'Showroom Built-in Dishwasher Showcase',
   },
   {
     id: 'washers',
@@ -165,9 +168,10 @@ export const CATEGORIES: CategoryMeta[] = [
       'تسمح الغسالات المدمجة بإخفاء أجهزة الغسيل خلف أبواب الخزائن المعيارية للحفاظ على المظهر الهادئ للمنزل.',
     editorialBodyEn:
       'Seamless under-counter mounting lets laundry appliances sit cleanly behind standard cabinet fronts.',
-    heroImage: null,
+    heroImage: '/assets/aistudio/455618f598873ee1d5637e985503cb57_31174925.jpg',
+    heroImagePositionClass: 'object-[center_24%]',
     heroFallbackImage: null,
-    imageAttribution: 'Category photography awaiting verified showroom or manufacturer media',
+    imageAttribution: 'Showroom Front-Load Washer Showcase',
   },
   {
     id: 'refrigerators',
@@ -189,9 +193,35 @@ export const CATEGORIES: CategoryMeta[] = [
       'ترتقي الثلاجات المدمجة بجماليات المطبخ المعماري من خلال محاذاتها التامة مع وحدات التخزين والأفران الطولية.',
     editorialBodyEn:
       'Flush column alignment integrates refrigeration cleanly alongside tall oven and pantry cabinetry.',
-    heroImage: null,
+    heroImage: '/assets/aistudio/32395b6b330b13857a49153ea275cce9_1ce8fd2c.jpg',
+    heroImagePositionClass: 'object-[center_35%]',
     heroFallbackImage: null,
-    imageAttribution: 'Category photography awaiting verified showroom or manufacturer media',
+    imageAttribution: 'Showroom Built-in Refrigerator Showcase',
+  },
+  {
+    id: 'dryers',
+    slug: 'dryers',
+    code: '09',
+    nameAr: 'النشافات',
+    nameEn: 'Clothes Dryers',
+    shortNameAr: 'النشافات',
+    shortNameEn: 'Dryers',
+    taglineAr: 'نشافات ملابس بمضخة حرارية وانفيرتر',
+    taglineEn: 'Heat Pump & Inverter Clothes Dryers',
+    descriptionAr:
+      'نشافات ملابس حديثة بتقنية المضخة الحرارية (Heat Pump) ومحركات الانفيرتر وكفاءة الطاقة ++A مع برامج تجفيف متعددة للعناية بجميع أنواع الملابس.',
+    descriptionEn:
+      'Modern heat-pump and inverter clothes dryers featuring A++ energy efficiency and specialized drying programs for everyday and delicate garments.',
+    editorialHeadingAr: 'تجفيف ذكي وعناية فائقة بالأقمشة',
+    editorialHeadingEn: 'Precision Heat-Pump Drying',
+    editorialBodyAr:
+      'توفر نشافات الملابس المزودة بتقنية المضخة الحرارية ومحرك الانفيرتر تجفيفاً لطيفاً ومتوازناً باستهلاك منخفض للطاقة واندماج أنيق في غرفة الغسيل أو تحت أسطح العمل.',
+    editorialBodyEn:
+      'Heat Pump and Inverter technologies deliver gentle low-temperature garment care, A++ energy savings, and quiet integration inside modern laundry spaces.',
+    heroImage: '/assets/aistudio/0c912bc3a941c0aee44503fdc9f2c5fa_dd221cd8.jpg',
+    heroImagePositionClass: 'object-[center_32%]',
+    heroFallbackImage: null,
+    imageAttribution: 'Showroom Under-Counter Laundry Dryer Showcase',
   },
 ];
 
@@ -204,6 +234,7 @@ export const CATEGORY_MAP: Record<CategorySlug, CategoryMeta> = {
   dishwashers: CATEGORIES[5],
   washers: CATEGORIES[6],
   refrigerators: CATEGORIES[7],
+  dryers: CATEGORIES[8],
 };
 
 export function isCategorySlug(value: string | undefined): value is CategorySlug {
@@ -215,6 +246,7 @@ export function isCategorySlug(value: string | undefined): value is CategorySlug
     value === 'coolers' ||
     value === 'dishwashers' ||
     value === 'washers' ||
-    value === 'refrigerators'
+    value === 'refrigerators' ||
+    value === 'dryers'
   );
 }

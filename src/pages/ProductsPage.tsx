@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useLayoutEffect, useMemo, useRef, type MouseEvent } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Plus, RotateCcw, Search } from 'lucide-react';
 import { CATEGORIES } from '../data/categories';
@@ -30,6 +30,7 @@ export function ProductsPage() {
     rawSort === 'price-asc' || rawSort === 'price-desc' ? rawSort : 'featured';
   const rawMore = Number(searchParams.get('more') || '0');
   const more = Number.isFinite(rawMore) && rawMore >= 0 ? Math.floor(rawMore) : 0;
+  const pendingLoadMoreScrollYRef = useRef<number | null>(null);
 
   const hasActiveFilter = Boolean(query.trim()) || brand !== 'all';
   const brandLogo = brand !== 'all' ? getBrandLogo(brand) : null;
@@ -49,6 +50,17 @@ export function ProductsPage() {
   }, [hasActiveFilter, brand, query, sortBy]);
 
   const totalMatches = groupedByCategory.reduce((sum, g) => sum + g.items.length, 0);
+
+  useLayoutEffect(() => {
+    if (pendingLoadMoreScrollYRef.current === null) return;
+    const lockedY = pendingLoadMoreScrollYRef.current;
+    pendingLoadMoreScrollYRef.current = null;
+    window.scrollTo({ top: lockedY, behavior: 'instant' as ScrollBehavior });
+    const rafId = window.requestAnimationFrame(() => {
+      window.scrollTo({ top: lockedY, behavior: 'instant' as ScrollBehavior });
+    });
+    return () => window.cancelAnimationFrame(rafId);
+  }, [more]);
 
   const updateParams = (patch: { q?: string; brand?: string; sort?: SortOrder; more?: number }) => {
     const next = new URLSearchParams();
@@ -93,19 +105,24 @@ export function ProductsPage() {
         descriptionEn="Browse built-in appliance collections separated by dedicated category or search by verified brand and model."
       />
 
-      <section className="relative overflow-hidden bg-[#111111] text-[#F7F5F0] pt-28 pb-14">
+      <section className="relative overflow-hidden bg-[#111111] text-[#F7F5F0] pt-16 sm:pt-18 pb-14">
         <SectionBackground variant="header-mesh" interactive />
-        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-8">
-          <div className="mb-6">
+        <div className="relative z-10 w-full border-b border-white/10 bg-[#111111]/70 backdrop-blur-md mb-10">
+          <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 sm:px-8 py-3">
             <button
               type="button"
               onClick={handleBack}
-              className="inline-flex items-center gap-2 border border-white/25 bg-[#111111]/60 backdrop-blur-sm px-3.5 py-2 text-xs font-medium text-[#F7F5F0] transition-colors hover:border-[#BFA882] hover:text-[#BFA882]"
+              className="group inline-flex items-center gap-2.5 border border-[#BFA882]/45 bg-[#181818]/90 ps-1.5 pe-4 py-1.5 text-xs font-semibold text-[#F7F5F0] transition-all duration-200 hover:border-[#BFA882] hover:bg-[#BFA882] hover:text-[#111111]"
             >
-              <BackIcon className="h-3.5 w-3.5" />
+              <span className="inline-flex h-6 w-6 items-center justify-center bg-[#BFA882]/15 text-[#BFA882] transition-colors group-hover:bg-[#111111]/15 group-hover:text-[#111111]">
+                <BackIcon className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-0.5 rtl:group-hover:translate-x-0.5" />
+              </span>
               <span>{t.catalog.back}</span>
             </button>
           </div>
+        </div>
+
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-8">
 
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
             <div>
@@ -184,7 +201,7 @@ export function ProductsPage() {
 
           {!hasActiveFilter ? (
             /* Separate Dedicated Category Pages Directory */
-            <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {CATEGORIES.map((category) => {
                 const count = PRODUCTS.filter((p) => p.categoryId === category.id).length;
                 return (
@@ -240,7 +257,7 @@ export function ProductsPage() {
             </div>
           ) : (
             /* Search/Brand Results Strictly Grouped Under Dedicated Category Headers */
-            <div className="mt-10 space-y-14">
+            <div className="mt-10 space-y-14 [overflow-anchor:none]">
               {groupedByCategory.map(({ category, items }) => {
                 const groupSlice = paginateProducts(items, 1, more, CATEGORY_PAGE_SIZE);
                 return (
@@ -263,17 +280,21 @@ export function ProductsPage() {
                       </Link>
                     </div>
 
-                    <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                    <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 [overflow-anchor:none]">
                       {groupSlice.items.map((product, idx) => (
                         <ProductCard key={product.id} product={product} index={idx} />
                       ))}
                     </div>
 
                     {groupSlice.hasMore && (
-                      <div className="mt-6 flex items-center justify-center">
+                      <div className="mt-6 flex items-center justify-center [overflow-anchor:none]">
                         <button
                           type="button"
-                          onClick={() => updateParams({ more: more + 1 })}
+                          onClick={(e: MouseEvent<HTMLButtonElement>) => {
+                            e.currentTarget.blur();
+                            pendingLoadMoreScrollYRef.current = window.scrollY;
+                            updateParams({ more: more + 1 });
+                          }}
                           className="inline-flex items-center gap-2 border border-[#141414] bg-white px-6 py-2.5 text-xs font-semibold text-[#141414] transition-colors hover:bg-[#141414] hover:text-[#F7F5F0]"
                         >
                           <Plus className="h-3.5 w-3.5" />

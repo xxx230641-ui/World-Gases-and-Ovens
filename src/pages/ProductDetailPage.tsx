@@ -73,26 +73,28 @@ export function ProductDetailPage() {
         descriptionEn={product.descriptionEn}
       />
 
-      <section className="relative overflow-x-clip bg-[#F7F5F0] pt-28 pb-20">
+      <section className="relative overflow-x-clip bg-[#F7F5F0] pt-24 sm:pt-28 pb-20">
         <SectionBackground variant="catalog-blueprint" />
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-8">
-          {/* Top Bar: Prominent Back Button + Breadcrumbs */}
-          <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+          {/* Unified Architectural Top Bar: Elevated Back Button + Breadcrumbs */}
+          <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border border-[#E6E2DA] bg-white px-4 py-3">
             <button
               type="button"
               onClick={handleBack}
-              className="inline-flex items-center gap-2 border border-[#D4CEC3] bg-white px-4 py-2 text-xs font-semibold text-[#141414] transition-colors hover:border-[#141414] hover:bg-[#141414] hover:text-[#F7F5F0]"
+              className="group inline-flex items-center gap-2.5 bg-[#141414] ps-1.5 pe-4 py-1.5 text-xs font-semibold text-[#F7F5F0] transition-colors duration-200 hover:bg-[#8C734B]"
             >
-              <BackIcon className="h-3.5 w-3.5" />
-              <span>{t.catalog.back}</span>
+              <span className="inline-flex h-6 w-6 items-center justify-center bg-white/15 text-[#BFA882] transition-colors group-hover:bg-[#141414]/20 group-hover:text-white">
+                <BackIcon className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-0.5 rtl:group-hover:translate-x-0.5" />
+              </span>
+              <span>{hasHistory ? t.catalog.backToResults : t.catalog.back}</span>
             </button>
 
             <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs text-[#6B6760]">
-              <Link to={pathFor('')} className="hover:text-[#141414]">
+              <Link to={pathFor('')} className="hover:text-[#141414] transition-colors">
                 {t.nav.home}
               </Link>
               <span aria-hidden="true">/</span>
-              <Link to={categoryTarget} className="hover:text-[#141414]">
+              <Link to={categoryTarget} className="hover:text-[#141414] transition-colors">
                 {lang === 'ar' ? category.nameAr : category.nameEn}
               </Link>
               <span aria-hidden="true">/</span>

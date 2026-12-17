@@ -8,7 +8,8 @@ export type CategorySlug =
   | 'coolers'
   | 'dishwashers'
   | 'washers'
-  | 'refrigerators';
+  | 'refrigerators'
+  | 'dryers';
 
 export interface ProductSpec {
   labelAr: string;
@@ -55,6 +56,7 @@ export interface CategoryMeta {
   editorialBodyAr: string;
   editorialBodyEn: string;
   heroImage: string | null;
+  heroImagePositionClass?: string;
   heroFallbackImage: string | null;
   imageAttribution: string;
 }

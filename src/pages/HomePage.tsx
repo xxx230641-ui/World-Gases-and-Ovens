@@ -105,7 +105,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 2. DISCOVER OUR COLLECTIONS — ALL 8 ORIGINAL CATEGORIES */}
+      {/* 2. DISCOVER OUR COLLECTIONS — ALL 9 CATEGORIES */}
       <section id="collections-section" className="relative overflow-hidden bg-[#F7F5F0] py-20 sm:py-28">
         <SectionBackground variant="collections-tessellation" interactive />
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-8">
@@ -121,7 +121,7 @@ export function HomePage() {
             </p>
           </div>
 
-          <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {CATEGORIES.map((category, idx) => {
               const count = PRODUCTS.filter((p) => p.categoryId === category.id).length;
               return (
@@ -143,7 +143,7 @@ export function HomePage() {
                             src={category.heroImage}
                             alt={lang === 'ar' ? category.nameAr : category.nameEn}
                             decoding="async"
-                            className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                            className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 ${category.heroImagePositionClass ?? 'object-center'}`}
                           />
                           <div className="absolute inset-0 bg-gradient-to-t from-[#111111] via-[#111111]/30 to-transparent" />
                         </>

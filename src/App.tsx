@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import {
   BrowserRouter,
   Navigate,
@@ -13,32 +13,13 @@ import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 import { HomePage } from './pages/HomePage';
-
-const CategoryPage = lazy(() =>
-  import('./pages/CategoryPage').then((m) => ({ default: m.CategoryPage }))
-);
-const ProductsPage = lazy(() =>
-  import('./pages/ProductsPage').then((m) => ({ default: m.ProductsPage }))
-);
-const ProductDetailPage = lazy(() =>
-  import('./pages/ProductDetailPage').then((m) => ({ default: m.ProductDetailPage }))
-);
-const AboutPage = lazy(() =>
-  import('./pages/AboutPage').then((m) => ({ default: m.AboutPage }))
-);
-const BrandsPage = lazy(() =>
-  import('./pages/BrandsPage').then((m) => ({ default: m.BrandsPage }))
-);
-const ContactPage = lazy(() =>
-  import('./pages/ContactPage').then((m) => ({ default: m.ContactPage }))
-);
-const NotFoundPage = lazy(() =>
-  import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage }))
-);
-
-function RouteFallback() {
-  return <div className="min-h-[70vh] bg-[#F7F5F0]" aria-hidden="true" />;
-}
+import { CategoryPage } from './pages/CategoryPage';
+import { ProductsPage } from './pages/ProductsPage';
+import { ProductDetailPage } from './pages/ProductDetailPage';
+import { AboutPage } from './pages/AboutPage';
+import { BrandsPage } from './pages/BrandsPage';
+import { ContactPage } from './pages/ContactPage';
+import { NotFoundPage } from './pages/NotFoundPage';
 
 const SCROLL_STORAGE_KEY = 'wg_scroll_positions_v1';
 const memoryScrollMap = new Map<string, number>();
@@ -70,9 +51,11 @@ function flushScrollMap() {
 function ScrollManager() {
   const { key, pathname, hash } = useLocation();
   const navigationType = useNavigationType();
-  const activeKeyRef = useRef(key || 'default');
+  const storageKey = `${key || 'default'}::${pathname}`;
+  const activeKeyRef = useRef(storageKey);
   const prevPathnameRef = useRef(pathname);
   const restoringRef = useRef(false);
+  const isFirstMountRef = useRef(true);
 
   useEffect(() => {
     if (typeof window !== 'undefined' && 'scrollRestoration' in window.history) {
@@ -82,7 +65,7 @@ function ScrollManager() {
 
   useEffect(() => {
     hydrateScrollMap();
-    activeKeyRef.current = key || 'default';
+    activeKeyRef.current = storageKey;
 
     const onScroll = () => {
       if (restoringRef.current) return;
@@ -96,15 +79,24 @@ function ScrollManager() {
       window.removeEventListener('pagehide', flushScrollMap);
       flushScrollMap();
     };
-  }, [key]);
+  }, [storageKey]);
 
   useEffect(() => {
     hydrateScrollMap();
     const pathnameChanged = prevPathnameRef.current !== pathname;
     prevPathnameRef.current = pathname;
 
-    if (navigationType === 'POP') {
-      const savedY = memoryScrollMap.get(key || 'default');
+    const isInitialMount = isFirstMountRef.current;
+    isFirstMountRef.current = false;
+
+    const navEntry =
+      typeof performance !== 'undefined'
+        ? (performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined)
+        : undefined;
+    const allowInitialPopRestore = !isInitialMount || navEntry?.type === 'back_forward';
+
+    if (navigationType === 'POP' && allowInitialPopRestore) {
+      const savedY = memoryScrollMap.get(storageKey);
       if (typeof savedY === 'number' && savedY > 0) {
         restoringRef.current = true;
         let attempts = 0;
@@ -140,6 +132,11 @@ function ScrollManager() {
       return;
     }
 
+    if (isInitialMount && !hash) {
+      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+      return;
+    }
+
     if (hash) {
       const target = document.getElementById(hash.slice(1));
       if (target) {
@@ -151,7 +148,7 @@ function ScrollManager() {
     if (pathnameChanged) {
       window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
     }
-  }, [key, pathname, hash, navigationType]);
+  }, [storageKey, pathname, hash, navigationType]);
 
   return null;
 }
@@ -162,38 +159,36 @@ function AppShell() {
       <ScrollManager />
       <Navbar />
       <main id="main-content" className="flex-1">
-        <Suspense fallback={<RouteFallback />}>
-          <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/ar" element={<HomePage />} />
-            <Route path="/en" element={<HomePage />} />
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/ar" element={<HomePage />} />
+          <Route path="/en" element={<HomePage />} />
 
-            <Route path="/ar/categories" element={<Navigate to="/ar/categories/ovens" replace />} />
-            <Route path="/en/categories" element={<Navigate to="/en/categories/ovens" replace />} />
-            <Route path="/ar/categories/:slug" element={<CategoryPage />} />
-            <Route path="/en/categories/:slug" element={<CategoryPage />} />
+          <Route path="/ar/categories" element={<Navigate to="/ar/categories/ovens" replace />} />
+          <Route path="/en/categories" element={<Navigate to="/en/categories/ovens" replace />} />
+          <Route path="/ar/categories/:slug" element={<CategoryPage />} />
+          <Route path="/en/categories/:slug" element={<CategoryPage />} />
 
-            <Route path="/ar/products" element={<ProductsPage />} />
-            <Route path="/en/products" element={<ProductsPage />} />
-            <Route path="/ar/products/:id" element={<ProductDetailPage />} />
-            <Route path="/en/products/:id" element={<ProductDetailPage />} />
+          <Route path="/ar/products" element={<ProductsPage />} />
+          <Route path="/en/products" element={<ProductsPage />} />
+          <Route path="/ar/products/:id" element={<ProductDetailPage />} />
+          <Route path="/en/products/:id" element={<ProductDetailPage />} />
 
-            <Route path="/ar/about" element={<AboutPage />} />
-            <Route path="/en/about" element={<AboutPage />} />
-            <Route path="/ar/brands" element={<BrandsPage />} />
-            <Route path="/en/brands" element={<BrandsPage />} />
-            <Route path="/ar/contact" element={<ContactPage />} />
-            <Route path="/en/contact" element={<ContactPage />} />
+          <Route path="/ar/about" element={<AboutPage />} />
+          <Route path="/en/about" element={<AboutPage />} />
+          <Route path="/ar/brands" element={<BrandsPage />} />
+          <Route path="/en/brands" element={<BrandsPage />} />
+          <Route path="/ar/contact" element={<ContactPage />} />
+          <Route path="/en/contact" element={<ContactPage />} />
 
-            {/* Clean redirects for unprefixed paths */}
-            <Route path="/products" element={<Navigate to="/ar/products" replace />} />
-            <Route path="/about" element={<Navigate to="/ar/about" replace />} />
-            <Route path="/brands" element={<Navigate to="/ar/brands" replace />} />
-            <Route path="/contact" element={<Navigate to="/ar/contact" replace />} />
+          {/* Clean redirects for unprefixed paths */}
+          <Route path="/products" element={<Navigate to="/ar/products" replace />} />
+          <Route path="/about" element={<Navigate to="/ar/about" replace />} />
+          <Route path="/brands" element={<Navigate to="/ar/brands" replace />} />
+          <Route path="/contact" element={<Navigate to="/ar/contact" replace />} />
 
-            <Route path="*" element={<NotFoundPage />} />
-          </Routes>
-        </Suspense>
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
       </main>
       <Footer />
       <FloatingWhatsApp />

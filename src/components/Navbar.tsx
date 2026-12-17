@@ -134,7 +134,7 @@ export function Navbar() {
           </div>
         </div>
 
-        {/* Desktop Mega Menu — All 8 Original Categories */}
+        {/* Desktop Mega Menu — All 9 Categories */}
         <AnimatePresence>
           {megaOpen && (
             <motion.div
@@ -144,7 +144,7 @@ export function Navbar() {
               transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
               className="hidden lg:block border-t border-white/10 bg-[#111111] text-[#F7F5F0] shadow-2xl"
             >
-              <div className="mx-auto grid max-w-7xl grid-cols-4 gap-4 px-8 py-7">
+              <div className="mx-auto grid max-w-7xl grid-cols-3 gap-3.5 px-8 py-6">
                 {CATEGORIES.map((cat) => {
                   const count = PRODUCTS.filter((p) => p.categoryId === cat.id).length;
                   return (

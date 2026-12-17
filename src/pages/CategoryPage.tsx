@@ -1,4 +1,4 @@
-import { useMemo, useRef } from 'react';
+import { useLayoutEffect, useMemo, useRef, type MouseEvent } from 'react';
 import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -39,6 +39,7 @@ export function CategoryPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const { lang, t, pathFor } = useLanguage();
   const catalogTopRef = useRef<HTMLDivElement>(null);
+  const pendingLoadMoreScrollYRef = useRef<number | null>(null);
 
   const validSlug = isCategorySlug(slug);
   const safeSlug = validSlug ? slug : 'ovens';
@@ -77,6 +78,17 @@ export function CategoryPage() {
     [pagination.totalPages, pagination.loadedUntilPage]
   );
 
+  useLayoutEffect(() => {
+    if (pendingLoadMoreScrollYRef.current === null) return;
+    const lockedY = pendingLoadMoreScrollYRef.current;
+    pendingLoadMoreScrollYRef.current = null;
+    window.scrollTo({ top: lockedY, behavior: 'instant' as ScrollBehavior });
+    const rafId = window.requestAnimationFrame(() => {
+      window.scrollTo({ top: lockedY, behavior: 'instant' as ScrollBehavior });
+    });
+    return () => window.cancelAnimationFrame(rafId);
+  }, [pagination.items.length, urlState.more]);
+
   if (!validSlug) {
     return <Navigate to={pathFor('categories/ovens')} replace />;
   }
@@ -108,6 +120,12 @@ export function CategoryPage() {
     }
   };
 
+  const handleLoadMore = (e: MouseEvent<HTMLButtonElement>) => {
+    e.currentTarget.blur();
+    pendingLoadMoreScrollYRef.current = window.scrollY;
+    updateUrlState({ more: urlState.more + 1 }, { replace: true });
+  };
+
   const resetAll = () => {
     setSearchParams({}, { replace: true });
   };
@@ -136,11 +154,11 @@ export function CategoryPage() {
         descriptionEn={category.descriptionEn}
       />
 
-      {/* Category Hero */}
-      <section className="relative min-h-[56vh] w-full overflow-hidden bg-[#111111] text-[#F7F5F0] flex items-end pt-24">
+      {/* Category Hero with Top Sub-Navigation Bar */}
+      <section className="relative min-h-[54vh] w-full overflow-hidden bg-[#111111] text-[#F7F5F0] flex flex-col justify-between pt-16 sm:pt-18">
         <motion.div
           key={category.id}
-          initial={{ scale: 1.05, opacity: 0.85 }}
+          initial={{ scale: 1.04, opacity: 0.88 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
           className="absolute inset-0"
@@ -150,9 +168,9 @@ export function CategoryPage() {
               <img
                 src={category.heroImage}
                 alt={categoryName}
-                className="h-full w-full object-cover object-center"
+                className={`h-full w-full object-cover ${category.heroImagePositionClass ?? 'object-center'}`}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#111111] via-[#111111]/65 to-[#111111]/45" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#111111] via-[#111111]/72 to-[#111111]/55" />
             </>
           ) : (
             <CategoryVisualPlaceholder category={category} variant="hero" />
@@ -160,26 +178,32 @@ export function CategoryPage() {
         </motion.div>
         {category.heroImage && <SectionBackground variant="hero-filigree" interactive />}
 
-        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-8 pb-14 pt-12">
-          <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+        {/* Top Architectural Sub-Header: Refined Back Button + Breadcrumb */}
+        <div className="relative z-10 w-full border-b border-white/10 bg-[#111111]/70 backdrop-blur-md">
+          <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 sm:px-8 py-3">
             <button
               type="button"
               onClick={handleBack}
-              className="inline-flex items-center gap-2 border border-white/25 bg-[#111111]/60 backdrop-blur-sm px-3.5 py-2 text-xs font-medium text-[#F7F5F0] transition-colors hover:border-[#BFA882] hover:text-[#BFA882]"
+              className="group inline-flex items-center gap-2.5 border border-[#BFA882]/45 bg-[#181818]/90 ps-1.5 pe-4 py-1.5 text-xs font-semibold text-[#F7F5F0] transition-all duration-200 hover:border-[#BFA882] hover:bg-[#BFA882] hover:text-[#111111]"
             >
-              <BackIcon className="h-3.5 w-3.5" />
+              <span className="inline-flex h-6 w-6 items-center justify-center bg-[#BFA882]/15 text-[#BFA882] transition-colors group-hover:bg-[#111111]/15 group-hover:text-[#111111]">
+                <BackIcon className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-0.5 rtl:group-hover:translate-x-0.5" />
+              </span>
               <span>{t.catalog.back}</span>
             </button>
 
-            <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-[#A8A9AD]">
-              <Link to={pathFor('')} className="hover:text-[#F7F5F0]">
+            <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-[#C8C3BA]">
+              <Link to={pathFor('')} className="hover:text-[#F7F5F0] transition-colors">
                 {t.nav.home}
               </Link>
               <span aria-hidden="true">/</span>
-              <span className="text-[#BFA882]">{categoryName}</span>
+              <span className="text-[#BFA882] font-medium">{categoryName}</span>
             </nav>
           </div>
+        </div>
 
+        {/* Hero Title & Summary */}
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-8 pb-12 pt-16 sm:pb-14 sm:pt-20">
           <p className="text-xs font-semibold tracking-wider text-[#BFA882] tabular-nums">
             {category.code} · {lang === 'ar' ? category.taglineAr : category.taglineEn}{' '}
             {categoryProducts.length > 0
@@ -213,7 +237,7 @@ export function CategoryPage() {
       </section>
 
       {/* Category Products OR Professional Placeholder */}
-      <section className="relative overflow-hidden bg-[#F7F5F0] py-14 sm:py-20">
+      <section className="relative overflow-hidden bg-[#F7F5F0] py-14 sm:py-20 [overflow-anchor:none]">
         <SectionBackground variant="catalog-blueprint" />
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-8">
           {categoryProducts.length === 0 ? (
@@ -249,7 +273,11 @@ export function CategoryPage() {
             </div>
           ) : (
             <>
-              <div ref={catalogTopRef} id="category-catalog-start" className="scroll-mt-24 bg-white border border-[#E6E2DA] p-4 sm:p-6">
+              <div
+                ref={catalogTopRef}
+                id="category-catalog-start"
+                className="scroll-mt-24 bg-white border border-[#E6E2DA] p-4 sm:p-6"
+              >
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-12 items-center">
                   <div className="md:col-span-5 relative">
                     <label htmlFor="cat-search" className="sr-only">
@@ -374,14 +402,14 @@ export function CategoryPage() {
                 </div>
               ) : (
                 <>
-                  <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                  <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 [overflow-anchor:none]">
                     {pagination.items.map((product, index) => (
                       <ProductCard key={product.id} product={product} index={index} />
                     ))}
                   </div>
 
                   {(pagination.totalPages > 1 || pagination.hasMore) && (
-                    <div className="mt-12 border border-[#E6E2DA] bg-white px-3.5 py-5 sm:px-8 sm:py-6">
+                    <div className="mt-12 border border-[#E6E2DA] bg-white px-3.5 py-5 sm:px-8 sm:py-6 [overflow-anchor:none]">
                       <div className="flex flex-col items-center gap-6">
                         {/* Range status & Load More CTA */}
                         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 w-full">
@@ -408,9 +436,7 @@ export function CategoryPage() {
                           {pagination.hasMore && (
                             <button
                               type="button"
-                              onClick={() =>
-                                updateUrlState({ more: urlState.more + 1 }, { replace: true })
-                              }
+                              onClick={handleLoadMore}
                               className="inline-flex items-center justify-center gap-2 bg-[#141414] px-6 py-3 text-xs font-semibold text-[#F7F5F0] transition-colors hover:bg-[#8C734B] w-full sm:w-auto"
                             >
                               <Plus className="h-3.5 w-3.5" />
@@ -513,12 +539,12 @@ export function CategoryPage() {
             </>
           )}
 
-          {/* Other Collections — All Remaining Verified Categories */}
+          {/* Other Collections — All 8 Remaining Categories */}
           <div className="mt-20 border-t border-[#E6E2DA] pt-14">
             <h2 className="font-display text-2xl font-semibold text-[#141414]">
               {t.catalog.otherCategories}
             </h2>
-            <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {otherCategories.map((other) => {
                 const count = PRODUCTS.filter((p) => p.categoryId === other.id).length;
                 return (
@@ -527,13 +553,13 @@ export function CategoryPage() {
                     to={pathFor(`categories/${other.slug}`)}
                     className="group flex items-stretch border border-[#E6E2DA] bg-white overflow-hidden hover:border-[#141414] transition-colors"
                   >
-                    <div className="w-28 sm:w-32 bg-[#141414] shrink-0 overflow-hidden">
+                    <div className="w-24 sm:w-28 bg-[#141414] shrink-0 overflow-hidden">
                       {other.heroImage ? (
                         <img
                           src={other.heroImage}
                           alt={lang === 'ar' ? other.nameAr : other.nameEn}
                           loading="lazy"
-                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                          className={`h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 ${other.heroImagePositionClass ?? 'object-center'}`}
                         />
                       ) : (
                         <CategoryVisualPlaceholder category={other} variant="card" />
