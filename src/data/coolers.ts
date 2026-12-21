@@ -1,0 +1,108 @@
+import type { Product } from '../types/catalog';
+
+export const COOLERS_PRODUCTS: Product[] = [
+  {
+    id: 'cl-01',
+    slug: 'cl-01',
+    categoryId: 'coolers',
+    nameAr: 'كولر بلت ان ووتر بلس أسود (شاشة رقمية)',
+    nameEn: 'Waterplus Built-in Water Cooler Black (Digital Display)',
+    brand: 'WATERPLUS',
+    model: 'CL-01',
+    image: '/assets/aistudio/01_Waterplus_Cooler_275JD_4154ad9c.jpg',
+    priceJod: 275,
+    isFeatured: true,
+    isSpecialOffer: false,
+    sizeAr: 'بلت إن',
+    sizeEn: 'Built-in',
+    descriptionAr:
+      'كولر مياه بلت ان من علامة Waterplus بواجهة زجاجية سوداء أنيقة وشاشة رقمية علوية تعرض درجة الحرارة مع أيقونات تحكم مضيئة وتجويف أمامي مدمج لتعبئة الأكواب والزجاجات.',
+    descriptionEn:
+      'Waterplus built-in water cooler with a sleek black glass front, upper digital temperature display with illuminated control icons, and a recessed front alcove.',
+    specs: [
+      { labelAr: 'العلامة التجارية', labelEn: 'Brand', valueAr: 'WATERPLUS', valueEn: 'WATERPLUS' },
+      { labelAr: 'نوع التركيب', labelEn: 'Installation', valueAr: 'بلت إن (مدمج)', valueEn: 'Built-in' },
+      { labelAr: 'اللون', labelEn: 'Finish', valueAr: 'أسود زجاجي', valueEn: 'Black Glass' },
+      { labelAr: 'التحكم', labelEn: 'Controls', valueAr: 'شاشة رقمية + أيقونات تحكم مضيئة', valueEn: 'Digital Display · Illuminated Icons' },
+    ],
+  },
+  {
+    id: 'cl-02',
+    slug: 'cl-02',
+    categoryId: 'coolers',
+    nameAr: 'كولر بلت ان ووتر بلس أسود (موزع مزدوج)',
+    nameEn: 'Waterplus Built-in Water Cooler Black (Dual Dispenser)',
+    brand: 'WATERPLUS',
+    model: 'CL-02',
+    image: '/assets/aistudio/02_Waterplus_Cooler_199JD_5669e29e.jpg',
+    priceJod: 199,
+    isFeatured: false,
+    isSpecialOffer: false,
+    sizeAr: 'بلت إن',
+    sizeEn: 'Built-in',
+    descriptionAr:
+      'كولر مياه بلت ان من علامة Waterplus بواجهة زجاجية سوداء، مزود بصنبورين مزدوجين وشاشة رقمية علوية لعرض درجة الحرارة.',
+    descriptionEn:
+      'Waterplus built-in water cooler in black glass featuring dual water dispensers and an upper digital temperature display.',
+    specs: [
+      { labelAr: 'العلامة التجارية', labelEn: 'Brand', valueAr: 'WATERPLUS', valueEn: 'WATERPLUS' },
+      { labelAr: 'نوع التركيب', labelEn: 'Installation', valueAr: 'بلت إن (مدمج)', valueEn: 'Built-in' },
+      { labelAr: 'اللون', labelEn: 'Finish', valueAr: 'أسود زجاجي', valueEn: 'Black Glass' },
+      { labelAr: 'المخارج', labelEn: 'Dispensers', valueAr: 'موزع مزدوج (صنبوران)', valueEn: 'Dual Dispensers' },
+      { labelAr: 'التحكم', labelEn: 'Controls', valueAr: 'شاشة رقمية لدرجة الحرارة', valueEn: 'Digital Temperature Display' },
+    ],
+  },
+  {
+    id: 'cl-03',
+    slug: 'cl-03',
+    categoryId: 'coolers',
+    nameAr: 'كولر بلت ان مايلر إيطالي أسود',
+    nameEn: 'MAIELER Built-in Water Cooler Black (Made in Italy)',
+    brand: 'MAIELER',
+    model: 'CL-03',
+    originAr: 'صنع في إيطاليا',
+    originEn: 'Made in Italy',
+    image: '/assets/aistudio/03_Maieler_Cooler_275JD_3734662c.jpg',
+    priceJod: 275,
+    isFeatured: true,
+    isSpecialOffer: false,
+    sizeAr: 'بلت إن',
+    sizeEn: 'Built-in',
+    descriptionAr:
+      'كولر مياه بلت ان من علامة MAIELER صنع في إيطاليا، بواجهة زجاجية سوداء فاخرة مع شاشة رقمية وأزرار أيقونات علوية للتحكم المريح.',
+    descriptionEn:
+      'Italian-made MAIELER built-in water cooler featuring a black glass facade, digital display, and upper icon control keys.',
+    specs: [
+      { labelAr: 'العلامة التجارية', labelEn: 'Brand', valueAr: 'MAIELER', valueEn: 'MAIELER' },
+      { labelAr: 'نوع التركيب', labelEn: 'Installation', valueAr: 'بلت إن (مدمج)', valueEn: 'Built-in' },
+      { labelAr: 'بلد المنشأ', labelEn: 'Origin', valueAr: 'صنع في إيطاليا', valueEn: 'Made in Italy' },
+      { labelAr: 'اللون', labelEn: 'Finish', valueAr: 'أسود زجاجي', valueEn: 'Black Glass' },
+      { labelAr: 'التحكم', labelEn: 'Controls', valueAr: 'شاشة رقمية + أزرار أيقونات', valueEn: 'Digital Display · Icon Controls' },
+    ],
+  },
+  {
+    id: 'cl-04',
+    slug: 'cl-04',
+    categoryId: 'coolers',
+    nameAr: 'كولر بلت ان يو إس فلترز أسود',
+    nameEn: 'USFilters Built-in Water Cooler Black',
+    brand: 'USFILTERS',
+    model: 'CL-04',
+    image: '/assets/aistudio/04_USFilters_Cooler_225JD_d5dcc009.jpg',
+    priceJod: 225,
+    isFeatured: false,
+    isSpecialOffer: false,
+    sizeAr: 'بلت إن',
+    sizeEn: 'Built-in',
+    descriptionAr:
+      'كولر مياه بلت ان من علامة USFilters (أنظمة تنقية فائقة Ultrafiltration Systems)، بواجهة زجاجية سوداء مع إطار معدني رفيع وأزرار تحكم باللمس.',
+    descriptionEn:
+      'USFilters (Ultrafiltration Systems) built-in water cooler with a black glass front, slim metallic bezel, and touch control icons.',
+    specs: [
+      { labelAr: 'العلامة التجارية', labelEn: 'Brand', valueAr: 'USFILTERS', valueEn: 'USFILTERS' },
+      { labelAr: 'نوع التركيب', labelEn: 'Installation', valueAr: 'بلت إن (مدمج)', valueEn: 'Built-in' },
+      { labelAr: 'اللون', labelEn: 'Finish', valueAr: 'أسود زجاجي بإطار معدني', valueEn: 'Black Glass · Metallic Trim' },
+      { labelAr: 'التحكم', labelEn: 'Controls', valueAr: 'أزرار تحكم باللمس', valueEn: 'Touch Controls' },
+    ],
+  },
+];

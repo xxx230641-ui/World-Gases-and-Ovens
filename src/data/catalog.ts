@@ -1,10 +1,14 @@
 import type { Product } from '../types/catalog';
 import { OVENS_PRODUCTS } from './ovens';
 import { COOKTOPS_PRODUCTS } from './cooktops';
+import { HOODS_PRODUCTS } from './hoods';
+import { COOLERS_PRODUCTS } from './coolers';
 
 export const PRODUCTS: Product[] = [
   ...OVENS_PRODUCTS,
   ...COOKTOPS_PRODUCTS,
+  ...HOODS_PRODUCTS,
+  ...COOLERS_PRODUCTS,
   {
     "id": "mw-01",
     "slug": "mw-01",

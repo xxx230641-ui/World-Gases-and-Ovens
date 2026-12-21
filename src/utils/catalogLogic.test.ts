@@ -252,9 +252,11 @@ test('cooktops catalog contains exactly the 70 new verified built-in cooktop pro
     false
   );
 
-  assert.equal(PRODUCTS.length, 155);
+  assert.equal(PRODUCTS.length, 194);
   assert.equal(PRODUCTS.filter((p) => p.categoryId === 'ovens').length, 47);
+  assert.equal(PRODUCTS.filter((p) => p.categoryId === 'hoods').length, 35);
   assert.equal(PRODUCTS.filter((p) => p.categoryId === 'microwaves').length, 27);
+  assert.equal(PRODUCTS.filter((p) => p.categoryId === 'coolers').length, 4);
   assert.equal(PRODUCTS.filter((p) => p.categoryId === 'dryers').length, 11);
 
   const ceramicAtec = cooktops.find((p) => p.id === 'ct-05');
@@ -420,6 +422,65 @@ test('dryers category contains all 11 verified dryers and all 9 category showcas
     assert.equal(CATEGORIES.find((c) => c.id === slug)?.heroImage, heroPath);
   }
 });
+
+test('hoods catalog contains all 35 verified hoods and coolers catalog contains all 4 verified built-in coolers', () => {
+  const hoods = PRODUCTS.filter((p) => p.categoryId === 'hoods');
+  assert.equal(hoods.length, 35);
+  assert.ok(hoods.every((p) => /^hd-\d{2}$/.test(p.id)));
+  assert.ok(hoods.every((p) => p.image.startsWith('/assets/aistudio/') && p.image.endsWith('.jpg')));
+  assert.equal(new Set(hoods.map((p) => p.id)).size, 35);
+  assert.equal(new Set(hoods.map((p) => p.image)).size, 35);
+
+  const blumaticIsland = hoods.find((p) => p.id === 'hd-01');
+  assert.ok(blumaticIsland);
+  assert.equal(blumaticIsland.brand, 'BLUMATIC');
+  assert.equal(blumaticIsland.priceJod, 350);
+  assert.equal(blumaticIsland.originEn, undefined);
+
+  const silverlineCurved = hoods.find((p) => p.id === 'hd-23');
+  assert.ok(silverlineCurved);
+  assert.equal(silverlineCurved.brand, 'SILVERLINE');
+  assert.equal(silverlineCurved.priceJod, 65);
+  assert.equal(silverlineCurved.specs.some((s) => s.labelEn === 'Suction Power'), false);
+
+  const fafBuiltIn = hoods.find((p) => p.id === 'hd-28');
+  assert.ok(fafBuiltIn);
+  assert.equal(fafBuiltIn.brand, 'FAF');
+  assert.equal(fafBuiltIn.priceJod, 90);
+  assert.equal(fafBuiltIn.originEn, 'Made in Italy');
+
+  const maielerBuiltIn = hoods.find((p) => p.id === 'hd-34');
+  assert.ok(maielerBuiltIn);
+  assert.equal(maielerBuiltIn.brand, 'MAIELER');
+  assert.equal(maielerBuiltIn.priceJod, 155);
+  assert.equal(maielerBuiltIn.originEn, 'Made in Italy');
+
+  const milano = hoods.find((p) => p.id === 'hd-27');
+  assert.ok(milano);
+  assert.equal(milano.brand, 'MILANO');
+  assert.equal(milano.priceJod, 125);
+
+  const hoodsPaged = paginateProducts(hoods, 1, 0);
+  assert.equal(hoodsPaged.totalPages, 3);
+  assert.equal(hoodsPaged.items.length, 12);
+
+  const coolers = PRODUCTS.filter((p) => p.categoryId === 'coolers');
+  assert.equal(coolers.length, 4);
+  assert.ok(coolers.every((p) => /^cl-\d{2}$/.test(p.id)));
+  assert.ok(coolers.every((p) => p.image.startsWith('/assets/aistudio/') && p.image.endsWith('.jpg')));
+  assert.deepEqual(
+    coolers.map((c) => [c.brand, c.priceJod]),
+    [
+      ['WATERPLUS', 275],
+      ['WATERPLUS', 199],
+      ['MAIELER', 275],
+      ['USFILTERS', 225],
+    ]
+  );
+  assert.equal(coolers.find((c) => c.id === 'cl-03')?.originEn, 'Made in Italy');
+  assert.equal(coolers.find((c) => c.id === 'cl-01')?.originEn, undefined);
+});
+
 
 
 
