@@ -6,7 +6,7 @@ export function ShowroomPlaceholder() {
   const { lang, t } = useLanguage();
 
   return (
-    <div className="relative flex min-h-[340px] sm:min-h-[420px] flex-col justify-between overflow-hidden border border-[#2E2D2A] bg-[#161616] p-7 sm:p-10 text-[#F7F5F0]">
+    <div className="relative flex min-h-[340px] sm:min-h-[420px] flex-col justify-between overflow-hidden rounded-xl border border-[#2E2D2A] bg-[#161616] p-7 sm:p-10 text-[#F7F5F0]">
       <svg
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 h-full w-full"
@@ -47,7 +47,7 @@ export function ShowroomPlaceholder() {
           href={BUSINESS.googleMapsUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 border border-[#BFA882]/50 bg-[#111111]/60 px-4 py-2 text-xs font-medium text-[#BFA882] transition-colors hover:bg-[#BFA882] hover:text-[#111111]"
+          className="inline-flex items-center gap-2 rounded-lg border border-[#BFA882]/50 bg-[#111111]/60 px-4 py-2 text-xs font-medium text-[#BFA882] transition-colors hover:bg-[#BFA882] hover:text-[#111111]"
         >
           <MapPin className="h-3.5 w-3.5" />
           <span>{t.showroom.visitCta}</span>

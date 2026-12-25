@@ -42,7 +42,7 @@ export function BrandsPage() {
                 <Link
                   key={brand.id}
                   to={pathFor(`products?brand=${encodeURIComponent(brand.id)}`)}
-                  className="group flex flex-col justify-between bg-white border border-[#E6E2DA] p-7 transition-colors hover:border-[#141414]"
+                  className="group flex flex-col justify-between bg-white border border-[#E6E2DA] rounded-xl p-7 transition-colors hover:border-[#141414]"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-4 border-b border-[#F0ECE4] pb-5">

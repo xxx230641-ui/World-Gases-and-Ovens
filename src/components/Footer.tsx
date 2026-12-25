@@ -34,7 +34,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={t.contact.whatsappBtn}
-                className="inline-flex h-10 w-10 items-center justify-center border border-white/15 bg-[#181818] text-[#E6E2DA] hover:border-[#BFA882] hover:text-[#BFA882] transition-colors"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/15 bg-[#181818] text-[#E6E2DA] hover:border-[#BFA882] hover:text-[#BFA882] transition-colors"
               >
                 <WhatsAppIcon className="h-4 w-4" />
               </a>
@@ -43,14 +43,14 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Facebook · @kitchensjo"
-                className="inline-flex h-10 w-10 items-center justify-center border border-white/15 bg-[#181818] text-[#E6E2DA] hover:border-[#BFA882] hover:text-[#BFA882] transition-colors"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/15 bg-[#181818] text-[#E6E2DA] hover:border-[#BFA882] hover:text-[#BFA882] transition-colors"
               >
                 <FacebookIcon className="h-4 w-4" />
               </a>
               <span
                 title={t.contact.instagramPending}
                 aria-label={t.contact.instagramPending}
-                className="inline-flex h-10 items-center gap-2 border border-white/10 bg-[#161616] px-3 text-[11px] text-[#A8A9AD]"
+                className="inline-flex h-10 items-center gap-2 rounded-lg border border-white/10 bg-[#161616] px-3 text-[11px] text-[#A8A9AD]"
               >
                 <InstagramIcon className="h-4 w-4 shrink-0" />
                 <span>{lang === 'ar' ? 'قريباً' : 'Soon'}</span>

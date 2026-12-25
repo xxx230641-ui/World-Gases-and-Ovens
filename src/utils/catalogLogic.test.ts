@@ -5,6 +5,7 @@ import {
   buildCategoryWhatsAppUrl,
   buildWhatsAppUrl,
   CATEGORY_PAGE_SIZE,
+  computeProgressivePageState,
   filterProducts,
   formatPrice,
   getPaginationTokens,
@@ -479,6 +480,16 @@ test('hoods catalog contains all 35 verified hoods and coolers catalog contains 
   );
   assert.equal(coolers.find((c) => c.id === 'cl-03')?.originEn, 'Made in Italy');
   assert.equal(coolers.find((c) => c.id === 'cl-01')?.originEn, undefined);
+});
+
+test('computeProgressivePageState appends pages forward, clamps bounds, and resets on backward jump', () => {
+  assert.deepEqual(computeProgressivePageState(1, 2, 6), { page: 1, more: 1 });
+  assert.deepEqual(computeProgressivePageState(1, 3, 6), { page: 1, more: 2 });
+  assert.deepEqual(computeProgressivePageState(2, 4, 6), { page: 2, more: 2 });
+  assert.deepEqual(computeProgressivePageState(1, 1, 6), { page: 1, more: 0 });
+  assert.deepEqual(computeProgressivePageState(1, 99, 6), { page: 1, more: 5 });
+  assert.deepEqual(computeProgressivePageState(3, 1, 6), { page: 1, more: 0 });
+  assert.deepEqual(computeProgressivePageState(4, 2, 6), { page: 2, more: 0 });
 });
 
 

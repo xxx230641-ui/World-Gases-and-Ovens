@@ -109,7 +109,7 @@ export function Navbar() {
               type="button"
               onClick={() => setSearchOpen(true)}
               aria-label={t.nav.search}
-              className="inline-flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center border border-white/20 text-[#F7F5F0] hover:border-[#BFA882] hover:text-[#BFA882] transition-colors shrink-0"
+              className="inline-flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-lg border border-white/20 text-[#F7F5F0] hover:border-[#BFA882] hover:text-[#BFA882] transition-colors shrink-0"
             >
               <Search className="h-4 w-4" />
             </button>
@@ -117,7 +117,7 @@ export function Navbar() {
             <button
               type="button"
               onClick={toggleLanguage}
-              className="inline-flex h-9 sm:h-10 items-center justify-center border border-white/20 px-2.5 sm:px-4 text-xs font-semibold tracking-wide text-[#F7F5F0] hover:border-[#BFA882] hover:bg-[#BFA882] hover:text-[#111111] transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex h-9 sm:h-10 items-center justify-center rounded-lg border border-white/20 px-2.5 sm:px-4 text-xs font-semibold tracking-wide text-[#F7F5F0] hover:border-[#BFA882] hover:bg-[#BFA882] hover:text-[#111111] transition-colors whitespace-nowrap shrink-0"
             >
               {t.nav.switchLang}
             </button>
@@ -127,7 +127,7 @@ export function Navbar() {
               onClick={() => setMobileOpen((v) => !v)}
               aria-label={mobileOpen ? t.nav.menuClose : t.nav.menuOpen}
               aria-expanded={mobileOpen}
-              className="inline-flex lg:hidden h-9 w-9 items-center justify-center border border-white/20 text-[#F7F5F0] shrink-0"
+              className="inline-flex lg:hidden h-9 w-9 items-center justify-center rounded-lg border border-white/20 text-[#F7F5F0] shrink-0"
             >
               {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -152,9 +152,9 @@ export function Navbar() {
                       key={cat.id}
                       to={pathFor(`categories/${cat.slug}`)}
                       onClick={() => setMegaOpen(false)}
-                      className="group flex gap-3.5 border border-white/10 bg-[#181818] p-3.5 transition-colors hover:border-[#BFA882]"
+                      className="group flex gap-3.5 rounded-xl border border-white/10 bg-[#181818] p-3.5 transition-colors hover:border-[#BFA882]"
                     >
-                      <div className="h-18 w-20 overflow-hidden bg-[#121212] shrink-0 flex items-center justify-center border border-white/5">
+                      <div className="h-18 w-20 overflow-hidden rounded-lg bg-[#121212] shrink-0 flex items-center justify-center border border-white/5">
                         {cat.heroImage ? (
                           <img
                             src={cat.heroImage}

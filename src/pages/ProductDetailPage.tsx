@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, Maximize2, Phone, X } from 'lucide-react';
+import { Maximize2, Phone, X } from 'lucide-react';
 import { PRODUCTS } from '../data/catalog';
 import { CATEGORY_MAP } from '../data/categories';
 import { getBrandLogo } from '../data/brands';
@@ -11,6 +11,7 @@ import { ProductCard } from '../components/ProductCard';
 import { SectionBackground } from '../components/SectionBackground';
 import { PageHead } from '../components/PageHead';
 import { WhatsAppIcon } from '../components/SocialIcons';
+import { BackButton } from '../components/BackButton';
 
 export function ProductDetailPage() {
   const { id } = useParams<{ id: string }>();
@@ -20,7 +21,6 @@ export function ProductDetailPage() {
   const [zoomOpen, setZoomOpen] = useState(false);
 
   const product = PRODUCTS.find((p) => p.id === id || p.slug === id);
-  const BackIcon = lang === 'ar' ? ArrowRight : ArrowLeft;
   const backFromState = (location.state as { from?: string } | null)?.from;
 
   if (!product) {
@@ -32,7 +32,7 @@ export function ProductDetailPage() {
         <p className="mt-3 text-sm text-[#6B6760]">{t.catalog.noResultsBody}</p>
         <Link
           to={pathFor('products')}
-          className="mt-8 inline-flex items-center gap-2 bg-[#141414] px-6 py-3 text-sm font-semibold text-[#F7F5F0]"
+          className="mt-8 inline-flex items-center gap-2 rounded-lg bg-[#141414] px-6 py-3 text-sm font-semibold text-[#F7F5F0] transition-colors hover:bg-[#8C734B]"
         >
           <span>{t.selectedProducts.viewAll}</span>
         </Link>
@@ -77,17 +77,12 @@ export function ProductDetailPage() {
         <SectionBackground variant="catalog-blueprint" />
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-8">
           {/* Unified Architectural Top Bar: Elevated Back Button + Breadcrumbs */}
-          <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border border-[#E6E2DA] bg-white px-4 py-3">
-            <button
-              type="button"
+          <div className="mb-8 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#E6E2DA] bg-white px-4 py-3">
+            <BackButton
+              variant="light"
               onClick={handleBack}
-              className="group inline-flex items-center gap-2.5 bg-[#141414] ps-1.5 pe-4 py-1.5 text-xs font-semibold text-[#F7F5F0] transition-colors duration-200 hover:bg-[#8C734B]"
-            >
-              <span className="inline-flex h-6 w-6 items-center justify-center bg-white/15 text-[#BFA882] transition-colors group-hover:bg-[#141414]/20 group-hover:text-white">
-                <BackIcon className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-0.5 rtl:group-hover:translate-x-0.5" />
-              </span>
-              <span>{hasHistory ? t.catalog.backToResults : t.catalog.back}</span>
-            </button>
+              ariaLabel={hasHistory ? t.catalog.backToResults : t.catalog.back}
+            />
 
             <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs text-[#6B6760]">
               <Link to={pathFor('')} className="hover:text-[#141414] transition-colors">
@@ -105,8 +100,8 @@ export function ProductDetailPage() {
           {/* Contiguous Product Showcase + Inquiry Module */}
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 items-start">
             {/* Sticky Gallery Left */}
-            <div className="lg:col-span-6 lg:sticky lg:top-24 bg-white border border-[#E6E2DA] p-6 sm:p-10">
-              <div className="relative aspect-square w-full overflow-hidden bg-white">
+            <div className="lg:col-span-6 lg:sticky lg:top-24 rounded-xl bg-white border border-[#E6E2DA] p-6 sm:p-10">
+              <div className="relative aspect-square w-full overflow-hidden rounded-lg bg-white">
                 <img
                   src={product.image}
                   alt={name}
@@ -116,7 +111,7 @@ export function ProductDetailPage() {
                   type="button"
                   onClick={() => setZoomOpen(true)}
                   aria-label={lang === 'ar' ? 'تكبير صورة المنتج' : 'Zoom product photograph'}
-                  className="absolute bottom-2 end-2 inline-flex h-10 w-10 items-center justify-center border border-[#E6E2DA] bg-white/95 text-[#141414] hover:border-[#141414] transition-colors"
+                  className="absolute bottom-2 end-2 inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#E6E2DA] bg-white/95 text-[#141414] hover:border-[#141414] transition-colors"
                 >
                   <Maximize2 className="h-4 w-4" />
                 </button>
@@ -124,13 +119,13 @@ export function ProductDetailPage() {
             </div>
 
             {/* Contiguous Details & Inquiry Module Right */}
-            <div className="lg:col-span-6 bg-white border border-[#E6E2DA] p-6 sm:p-10">
+            <div className="lg:col-span-6 rounded-xl bg-white border border-[#E6E2DA] p-6 sm:p-10">
               <div className="flex flex-wrap items-center gap-3 text-xs text-[#6B6760]">
                 {brandLogo ? (
                   <Link
                     to={pathFor(`products?brand=${encodeURIComponent(product.brand)}`)}
                     aria-label={product.brand}
-                    className="inline-flex items-center border border-[#E6E2DA] bg-white px-2.5 py-1.5 hover:border-[#141414] transition-colors"
+                    className="inline-flex items-center rounded-lg border border-[#E6E2DA] bg-white px-2.5 py-1.5 hover:border-[#141414] transition-colors"
                   >
                     <img
                       src={brandLogo}
@@ -176,7 +171,7 @@ export function ProductDetailPage() {
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex-1 inline-flex items-center justify-center gap-2.5 bg-[#141414] px-6 py-4 text-sm font-semibold text-[#F7F5F0] transition-colors hover:bg-[#8C734B]"
+                  className="flex-1 inline-flex items-center justify-center gap-2.5 rounded-lg bg-[#141414] px-6 py-4 text-sm font-semibold text-[#F7F5F0] transition-colors hover:bg-[#8C734B]"
                 >
                   <WhatsAppIcon className="h-4 w-4" />
                   <span>{t.catalog.inquireWhatsApp}</span>
@@ -184,7 +179,7 @@ export function ProductDetailPage() {
                 <a
                   href={BUSINESS.phonePrimaryHref}
                   dir="ltr"
-                  className="inline-flex items-center justify-center gap-2 border border-[#141414] px-6 py-4 text-sm font-semibold text-[#141414] tabular-nums transition-colors hover:bg-[#141414] hover:text-[#F7F5F0]"
+                  className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#141414] px-6 py-4 text-sm font-semibold text-[#141414] tabular-nums transition-colors hover:bg-[#141414] hover:text-[#F7F5F0]"
                 >
                   <Phone className="h-4 w-4" />
                   <span>{BUSINESS.phonePrimary}</span>
@@ -214,14 +209,11 @@ export function ProductDetailPage() {
               </div>
 
               <div className="mt-8">
-                <button
-                  type="button"
+                <BackButton
+                  variant="light"
                   onClick={handleBack}
-                  className="inline-flex items-center gap-2 border border-[#D4CEC3] bg-[#F7F5F0] px-4 py-2.5 text-xs font-semibold text-[#141414] transition-colors hover:border-[#141414] hover:bg-[#141414] hover:text-[#F7F5F0]"
-                >
-                  <BackIcon className="h-3.5 w-3.5" />
-                  <span>{hasHistory ? t.catalog.backToResults : t.catalog.backToCategory}</span>
-                </button>
+                  ariaLabel={hasHistory ? t.catalog.backToResults : t.catalog.backToCategory}
+                />
               </div>
             </div>
           </div>
@@ -254,14 +246,14 @@ export function ProductDetailPage() {
             type="button"
             onClick={() => setZoomOpen(false)}
             aria-label={t.nav.menuClose}
-            className="absolute top-6 end-6 inline-flex h-11 w-11 items-center justify-center bg-white/10 text-white hover:bg-white/20"
+            className="absolute top-6 end-6 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-white/10 text-white hover:bg-white/20 transition-colors"
           >
             <X className="h-5 w-5" />
           </button>
           <img
             src={product.image}
             alt={name}
-            className="max-h-[88vh] max-w-[92vw] object-contain bg-white p-2"
+            className="max-h-[88vh] max-w-[92vw] rounded-xl object-contain bg-white p-2"
             onClick={(e) => e.stopPropagation()}
           />
         </div>

@@ -36,7 +36,7 @@ export function ContactPage() {
         <SectionBackground variant="contact-contours" />
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-8 grid grid-cols-1 gap-10 lg:grid-cols-12">
           <div className="lg:col-span-6 space-y-5">
-            <div className="bg-white border border-[#E6E2DA] p-7">
+            <div className="bg-white border border-[#E6E2DA] rounded-xl p-7">
               <p className="text-xs font-semibold text-[#8C734B]">{t.contact.addressLabel}</p>
               <h2 className="mt-2 font-display text-xl font-semibold text-[#141414]">
                 {lang === 'ar' ? BUSINESS.addressAr : BUSINESS.addressEn}
@@ -53,7 +53,7 @@ export function ContactPage() {
               </a>
             </div>
 
-            <div className="bg-white border border-[#E6E2DA] p-7">
+            <div className="bg-white border border-[#E6E2DA] rounded-xl p-7">
               <p className="text-xs font-semibold text-[#8C734B]">
                 {t.contact.phonePrimaryLabel}
               </p>
@@ -83,7 +83,7 @@ export function ContactPage() {
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 bg-[#141414] px-6 py-3.5 text-sm font-semibold text-[#F7F5F0] transition-colors hover:bg-[#8C734B]"
+                  className="inline-flex items-center gap-2.5 rounded-lg bg-[#141414] px-6 py-3.5 text-sm font-semibold text-[#F7F5F0] transition-colors hover:bg-[#8C734B]"
                 >
                   <WhatsAppIcon className="h-4 w-4" />
                   <span>{t.contact.whatsappBtn}</span>
@@ -91,7 +91,7 @@ export function ContactPage() {
               </div>
             </div>
 
-            <div className="bg-white border border-[#E6E2DA] p-7">
+            <div className="bg-white border border-[#E6E2DA] rounded-xl p-7">
               <p className="text-xs font-semibold text-[#8C734B]">{t.contact.socialLabel}</p>
               <div className="mt-4 flex flex-col gap-3">
                 <a
@@ -100,7 +100,7 @@ export function ContactPage() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-3 text-base font-semibold text-[#141414] hover:text-[#8C734B]"
                 >
-                  <span className="inline-flex h-9 w-9 items-center justify-center border border-[#E6E2DA] text-[#141414]">
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#E6E2DA] text-[#141414]">
                     <FacebookIcon className="h-4 w-4" />
                   </span>
                   <span>facebook.com/kitchensjo</span>
@@ -108,7 +108,7 @@ export function ContactPage() {
                 </a>
 
                 <div className="inline-flex items-center gap-3 text-sm text-[#6B6760]">
-                  <span className="inline-flex h-9 w-9 items-center justify-center border border-[#E6E2DA] text-[#6B6760]">
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#E6E2DA] text-[#6B6760]">
                     <InstagramIcon className="h-4 w-4" />
                   </span>
                   <span>{t.contact.instagramPending}</span>
@@ -121,7 +121,7 @@ export function ContactPage() {
           </div>
 
           {/* Resilient Location Card (works with zero third-party script failures) */}
-          <div className="lg:col-span-6 bg-[#181818] text-[#F7F5F0] border border-[#2E2D2A] p-8 sm:p-10 flex flex-col justify-between min-h-[420px]">
+          <div className="lg:col-span-6 bg-[#181818] text-[#F7F5F0] border border-[#2E2D2A] rounded-xl p-8 sm:p-10 flex flex-col justify-between min-h-[420px]">
             <div>
               <p className="text-xs font-semibold tracking-wider text-[#BFA882]">
                 {lang === 'ar' ? 'خريطة المعرض · عمّان' : 'Showroom Location · Amman'}
@@ -147,7 +147,7 @@ export function ContactPage() {
               href={BUSINESS.googleMapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2.5 bg-[#F7F5F0] px-6 py-4 text-sm font-semibold text-[#111111] transition-colors hover:bg-[#BFA882]"
+              className="inline-flex items-center justify-center gap-2.5 rounded-lg bg-[#F7F5F0] px-6 py-4 text-sm font-semibold text-[#111111] transition-colors hover:bg-[#BFA882]"
             >
               <MapPin className="h-4 w-4" />
               <span>{t.contact.mapsBtn}</span>

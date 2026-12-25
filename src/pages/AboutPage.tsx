@@ -44,7 +44,7 @@ export function AboutPage() {
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-8 space-y-16">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 items-start">
             <div className="lg:col-span-5 space-y-6">
-              <div className="bg-white border border-[#E6E2DA] p-7">
+              <div className="bg-white border border-[#E6E2DA] rounded-xl p-7">
                 <img
                   src={BUSINESS.logos.text}
                   alt={lang === 'ar' ? BUSINESS.nameAr : BUSINESS.nameEn}
@@ -59,14 +59,14 @@ export function AboutPage() {
                 <ul className="mt-6 space-y-3 border-t border-[#F0ECE4] pt-6 text-sm text-[#141414]">
                   {t.showroom.highlights.map((item) => (
                     <li key={item} className="flex items-start gap-2.5">
-                      <span className="mt-2 h-1.5 w-1.5 bg-[#8C734B] shrink-0" />
+                      <span className="mt-2 h-1.5 w-1.5 rounded-full bg-[#8C734B] shrink-0" />
                       <span>{item}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <div className="bg-white border border-[#E6E2DA] p-7 space-y-4">
+              <div className="bg-white border border-[#E6E2DA] rounded-xl p-7 space-y-4">
                 <p className="text-xs font-semibold text-[#8C734B]">{t.contact.addressLabel}</p>
                 <p className="text-base font-semibold text-[#141414]">
                   {lang === 'ar' ? BUSINESS.addressAr : BUSINESS.addressEn}
@@ -76,7 +76,7 @@ export function AboutPage() {
                     href={BUSINESS.googleMapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 bg-[#141414] px-5 py-3 text-xs font-semibold text-[#F7F5F0] hover:bg-[#8C734B]"
+                    className="inline-flex items-center gap-2 rounded-lg bg-[#141414] px-5 py-3 text-xs font-semibold text-[#F7F5F0] transition-colors hover:bg-[#8C734B]"
                   >
                     <MapPin className="h-4 w-4" />
                     <span>{t.contact.mapsBtn}</span>
@@ -85,7 +85,7 @@ export function AboutPage() {
                     href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 border border-[#141414] px-5 py-3 text-xs font-semibold text-[#141414] hover:bg-[#141414] hover:text-[#F7F5F0]"
+                    className="inline-flex items-center gap-2 rounded-lg border border-[#141414] px-5 py-3 text-xs font-semibold text-[#141414] transition-colors hover:bg-[#141414] hover:text-[#F7F5F0]"
                   >
                     <WhatsAppIcon className="h-4 w-4" />
                     <span>{t.contact.whatsappBtn}</span>
@@ -111,7 +111,7 @@ export function AboutPage() {
                   <Link
                     key={cat.id}
                     to={pathFor(`categories/${cat.slug}`)}
-                    className="group flex flex-col justify-between bg-white border border-[#E6E2DA] p-6 hover:border-[#141414] transition-colors"
+                    className="group flex flex-col justify-between bg-white border border-[#E6E2DA] rounded-xl p-6 hover:border-[#141414] transition-colors"
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2 text-xs text-[#8C734B] tabular-nums">

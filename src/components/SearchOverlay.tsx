@@ -60,7 +60,7 @@ export function SearchOverlay({ open, onClose }: SearchOverlayProps) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-            className="mx-auto mt-14 max-w-4xl bg-[#F7F5F0] p-6 sm:p-8 shadow-2xl border border-[#E6E2DA]"
+            className="mx-auto mt-14 max-w-4xl rounded-2xl bg-[#F7F5F0] p-6 sm:p-8 shadow-2xl border border-[#E6E2DA]"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center gap-3 border-b border-[#141414]/20 pb-4">
@@ -81,7 +81,7 @@ export function SearchOverlay({ open, onClose }: SearchOverlayProps) {
                 type="button"
                 onClick={onClose}
                 aria-label={t.nav.menuClose}
-                className="inline-flex h-10 w-10 items-center justify-center text-[#141414] hover:bg-[#E6E2DA] transition-colors shrink-0"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-[#141414] hover:bg-[#E6E2DA] transition-colors shrink-0"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -94,7 +94,7 @@ export function SearchOverlay({ open, onClose }: SearchOverlayProps) {
                   key={cat.id}
                   to={pathFor(`categories/${cat.slug}`)}
                   onClick={onClose}
-                  className="border border-[#D4CEC3] bg-white px-3 py-1.5 text-xs font-medium text-[#141414] hover:border-[#141414] transition-colors"
+                  className="rounded-lg border border-[#D4CEC3] bg-white px-3 py-1.5 text-xs font-medium text-[#141414] hover:border-[#141414] transition-colors"
                 >
                   {lang === 'ar' ? cat.shortNameAr : cat.shortNameEn}
                 </Link>
@@ -133,12 +133,12 @@ export function SearchOverlay({ open, onClose }: SearchOverlayProps) {
                         key={item.id}
                         to={pathFor(`products/${item.id}`)}
                         onClick={onClose}
-                        className="flex items-center gap-4 bg-white p-3 border border-[#E6E2DA] hover:border-[#141414] transition-colors"
+                        className="flex items-center gap-4 rounded-xl bg-white p-3 border border-[#E6E2DA] hover:border-[#141414] transition-colors"
                       >
                         <img
                           src={item.image}
                           alt={lang === 'ar' ? item.nameAr : item.nameEn}
-                          className="h-16 w-16 object-contain bg-white shrink-0"
+                          className="h-16 w-16 rounded-lg object-contain bg-white shrink-0"
                         />
                         <div className="min-w-0 flex-1">
                           <p className="text-[11px] text-[#6B6760] truncate">

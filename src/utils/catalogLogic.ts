@@ -302,3 +302,24 @@ export function buildCategorySearchParams(state: CategoryQueryState): URLSearchP
   return next;
 }
 
+export function computeProgressivePageState(
+  currentPage: number,
+  targetPage: number,
+  totalPages: number
+): { page: number; more: number } {
+  const safeTotal = Math.max(1, Math.floor(Number.isFinite(totalPages) ? totalPages : 1));
+  const safeStart = Math.min(safeTotal, Math.max(1, Math.floor(Number.isFinite(currentPage) ? currentPage : 1)));
+  const safeTarget = Math.min(safeTotal, Math.max(1, Math.floor(Number.isFinite(targetPage) ? targetPage : 1)));
+
+  if (safeTarget >= safeStart) {
+    return {
+      page: safeStart,
+      more: safeTarget - safeStart,
+    };
+  }
+
+  return {
+    page: safeTarget,
+    more: 0,
+  };
+}

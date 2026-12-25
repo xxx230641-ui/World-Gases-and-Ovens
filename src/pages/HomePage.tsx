@@ -33,26 +33,32 @@ export function HomePage() {
       {/* 1. CINEMATIC HERO */}
       <section className="relative min-h-[100svh] w-full overflow-hidden bg-[#111111] text-[#F7F5F0] flex items-end">
         <motion.div
-          initial={{ scale: 1.07, opacity: 0.82 }}
+          initial={{ scale: 1.05, opacity: 0.85 }}
           animate={{ scale: 1, opacity: 1 }}
-          transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-          className="absolute inset-0"
+          transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
+          className="absolute inset-0 bg-[#0E0E0E]"
         >
-          <picture>
-            <source srcSet="/images/editorial/editorial-modern.webp" type="image/webp" />
+          <img
+            src="/assets/aistudio/260e74f22231cd8a5610425e15158216_35a12146.jpg"
+            alt=""
+            aria-hidden="true"
+            className="hidden lg:block absolute inset-0 h-full w-full object-cover object-center opacity-20 blur-2xl scale-110"
+          />
+          <div className="relative h-full w-full lg:ms-auto lg:w-[58%] xl:w-[54%]">
             <img
-              src="/images/editorial/editorial-modern.jpg"
+              src="/assets/aistudio/260e74f22231cd8a5610425e15158216_35a12146.jpg"
               alt={
                 lang === 'ar'
                   ? 'مطبخ معماري حديث بأجهزة مدمجة'
-                  : 'Contemporary architectural kitchen with built-in oven and cooktop'
+                  : 'Contemporary architectural kitchen with built-in hood and cooktop'
               }
               fetchPriority="high"
               className="h-full w-full object-cover object-center"
             />
-          </picture>
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0D0D0D]/95 via-[#0D0D0D]/65 to-[#0D0D0D]/45" />
-          <div className="absolute inset-0 rtl:bg-gradient-to-l ltr:bg-gradient-to-r from-[#0D0D0D]/75 via-[#0D0D0D]/30 to-transparent" />
+            <div className="hidden lg:block absolute inset-y-0 start-0 w-44 rtl:bg-gradient-to-l ltr:bg-gradient-to-r from-[#0E0E0E] via-[#0E0E0E]/70 to-transparent" />
+          </div>
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0D0D0D]/95 via-[#0D0D0D]/60 to-[#0D0D0D]/40" />
+          <div className="absolute inset-0 rtl:bg-gradient-to-l ltr:bg-gradient-to-r from-[#0D0D0D]/85 via-[#0D0D0D]/35 to-transparent" />
         </motion.div>
         <SectionBackground variant="hero-filigree" interactive />
 
@@ -81,14 +87,14 @@ export function HomePage() {
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <a
                 href="#collections-section"
-                className="inline-flex items-center gap-2.5 bg-[#F7F5F0] px-7 py-3.5 text-sm font-semibold text-[#111111] transition-colors hover:bg-[#BFA882] whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-2.5 rounded-lg bg-[#F7F5F0] px-7 py-3.5 text-sm font-semibold text-[#111111] transition-colors hover:bg-[#BFA882] whitespace-nowrap shrink-0"
               >
                 <span>{t.hero.ctaPrimary}</span>
                 <ArrowDir className="h-4 w-4" />
               </a>
               <a
                 href="#contact-section"
-                className="inline-flex items-center gap-2.5 border border-[#F7F5F0]/45 bg-[#111111]/40 px-7 py-3.5 text-sm font-medium text-[#F7F5F0] transition-colors hover:border-[#BFA882] hover:text-[#BFA882] whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-2.5 rounded-lg border border-[#F7F5F0]/45 bg-[#111111]/40 px-7 py-3.5 text-sm font-medium text-[#F7F5F0] transition-colors hover:border-[#BFA882] hover:text-[#BFA882] whitespace-nowrap shrink-0"
               >
                 <span>{t.hero.ctaSecondary}</span>
               </a>
@@ -134,7 +140,7 @@ export function HomePage() {
                 >
                   <Link
                     to={pathFor(`categories/${category.slug}`)}
-                    className="group flex h-full flex-col bg-[#111111] text-[#F7F5F0] overflow-hidden border border-[#E6E2DA] hover:border-[#BFA882] transition-colors"
+                    className="group flex h-full flex-col rounded-xl bg-[#111111] text-[#F7F5F0] overflow-hidden border border-[#E6E2DA] hover:border-[#BFA882] transition-colors"
                   >
                     <div className="relative aspect-[4/3] w-full overflow-hidden">
                       {category.heroImage ? (
@@ -213,7 +219,7 @@ export function HomePage() {
               <div className="mt-8">
                 <Link
                   to={pathFor('categories/ovens')}
-                  className="inline-flex items-center gap-2.5 bg-[#F7F5F0] px-6 py-3.5 text-sm font-semibold text-[#111111] transition-colors hover:bg-[#BFA882] whitespace-nowrap"
+                  className="inline-flex items-center gap-2.5 rounded-lg bg-[#F7F5F0] px-6 py-3.5 text-sm font-semibold text-[#111111] transition-colors hover:bg-[#BFA882] whitespace-nowrap"
                 >
                   <span>{t.artOfCooking.cta}</span>
                   <ArrowDir className="h-4 w-4" />
@@ -226,17 +232,14 @@ export function HomePage() {
               whileInView={{ scale: 1 }}
               viewport={{ once: true, amount: 'some' }}
               transition={{ duration: 0.6 }}
-              className="lg:col-span-7 overflow-hidden bg-[#181818] border border-white/10"
+              className="lg:col-span-7 overflow-hidden rounded-xl bg-[#181818] border border-white/10"
             >
-              <picture>
-                <source srcSet="/images/editorial/editorial-dark.webp" type="image/webp" />
-                <img
-                  src="/images/editorial/editorial-dark.jpg"
-                  alt={t.artOfCooking.title}
-                  decoding="async"
-                  className="h-full max-h-[560px] w-full object-cover"
-                />
-              </picture>
+              <img
+                src="/assets/aistudio/408734385f3428f023d6479e9007c13c_547dd5be.jpg"
+                alt={t.artOfCooking.title}
+                decoding="async"
+                className="h-full max-h-[540px] w-full object-cover object-[center_78%]"
+              />
             </motion.div>
           </div>
         </div>
@@ -248,27 +251,21 @@ export function HomePage() {
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-8">
           <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12">
             <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="overflow-hidden border border-[#D4CEC3] bg-[#141414]">
-                <picture>
-                  <source srcSet="/images/editorial/burner-macro.webp" type="image/webp" />
-                  <img
-                    src="/images/editorial/burner-macro.jpg"
-                    alt={lang === 'ar' ? 'شعلة غاز احترافية' : 'Precision gas burner macro'}
-                    decoding="async"
-                    className="h-full min-h-[280px] w-full object-cover"
-                  />
-                </picture>
+              <div className="overflow-hidden rounded-xl border border-[#D4CEC3] bg-[#141414]">
+                <img
+                  src="/assets/aistudio/1846d1819b2928762a4d311d4a601741_3280bdf6.jpg"
+                  alt={lang === 'ar' ? 'موقد طهي غاز زجاجي أسود بخمس شعلات' : 'Five-burner black glass built-in gas cooktop'}
+                  decoding="async"
+                  className="h-full min-h-[280px] max-h-[460px] w-full object-cover object-center"
+                />
               </div>
-              <div className="overflow-hidden border border-[#D4CEC3] bg-[#141414]">
-                <picture>
-                  <source srcSet="/images/editorial/editorial-island.webp" type="image/webp" />
-                  <img
-                    src="/images/editorial/editorial-island.jpg"
-                    alt={lang === 'ar' ? 'تصميم جزيرة مطبخ معماري' : 'Architectural kitchen island design'}
-                    decoding="async"
-                    className="h-full min-h-[280px] w-full object-cover"
-                  />
-                </picture>
+              <div className="overflow-hidden rounded-xl border border-[#D4CEC3] bg-[#141414]">
+                <img
+                  src="/assets/aistudio/1a5ca83fe7519ab2f5f7e818608e4308_3256f2cc.jpg"
+                  alt={lang === 'ar' ? 'ميكرويف ستانلس ستيل داخل مطبخ حديث' : 'Stainless steel microwave in a modern dark-cabinet kitchen'}
+                  decoding="async"
+                  className="h-full min-h-[280px] max-h-[460px] w-full object-cover object-center"
+                />
               </div>
             </div>
 
@@ -286,14 +283,14 @@ export function HomePage() {
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link
                   to={pathFor('categories/cooktops')}
-                  className="inline-flex items-center gap-2 bg-[#141414] px-6 py-3 text-sm font-semibold text-[#F7F5F0] transition-colors hover:bg-[#8C734B] whitespace-nowrap"
+                  className="inline-flex items-center gap-2 rounded-lg bg-[#141414] px-6 py-3 text-sm font-semibold text-[#F7F5F0] transition-colors hover:bg-[#8C734B] whitespace-nowrap"
                 >
                   <span>{t.modernKitchen.ctaCooktops}</span>
                   <ArrowDir className="h-4 w-4" />
                 </Link>
                 <Link
                   to={pathFor('categories/microwaves')}
-                  className="inline-flex items-center gap-2 border border-[#141414] px-6 py-3 text-sm font-semibold text-[#141414] transition-colors hover:bg-[#141414] hover:text-[#F7F5F0] whitespace-nowrap"
+                  className="inline-flex items-center gap-2 rounded-lg border border-[#141414] px-6 py-3 text-sm font-semibold text-[#141414] transition-colors hover:bg-[#141414] hover:text-[#F7F5F0] whitespace-nowrap"
                 >
                   <span>{t.modernKitchen.ctaMicrowaves}</span>
                   <ArrowDir className="h-4 w-4" />
@@ -322,7 +319,7 @@ export function HomePage() {
             </div>
             <Link
               to={pathFor('categories/ovens')}
-              className="inline-flex items-center gap-2 border border-[#141414] px-6 py-3 text-sm font-semibold text-[#141414] transition-colors hover:bg-[#141414] hover:text-[#F7F5F0] whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-2 rounded-lg border border-[#141414] px-6 py-3 text-sm font-semibold text-[#141414] transition-colors hover:bg-[#141414] hover:text-[#F7F5F0] whitespace-nowrap shrink-0"
             >
               <span>{t.artOfCooking.cta}</span>
               <ArrowDir className="h-4 w-4" />
@@ -356,7 +353,7 @@ export function HomePage() {
               <ul className="mt-6 space-y-3 border-t border-white/10 pt-6 text-sm text-[#E6E2DA]">
                 {t.showroom.highlights.map((item) => (
                   <li key={item} className="flex items-start gap-3">
-                    <span className="mt-1.5 h-1.5 w-1.5 bg-[#BFA882] shrink-0" aria-hidden="true" />
+                    <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#BFA882] shrink-0" aria-hidden="true" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -365,7 +362,7 @@ export function HomePage() {
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link
                   to={pathFor('about')}
-                  className="inline-flex items-center gap-2 bg-[#F7F5F0] px-6 py-3 text-sm font-semibold text-[#111111] transition-colors hover:bg-[#BFA882] whitespace-nowrap"
+                  className="inline-flex items-center gap-2 rounded-lg bg-[#F7F5F0] px-6 py-3 text-sm font-semibold text-[#111111] transition-colors hover:bg-[#BFA882] whitespace-nowrap"
                 >
                   <span>{t.showroom.aboutCta}</span>
                   <ArrowDir className="h-4 w-4" />
@@ -412,7 +409,7 @@ export function HomePage() {
                 <Link
                   key={brand.id}
                   to={pathFor(`products?brand=${encodeURIComponent(brand.id)}`)}
-                  className="group flex flex-col justify-between border border-[#E6E2DA] bg-white p-4 transition-colors hover:border-[#141414]"
+                  className="group flex flex-col justify-between rounded-xl border border-[#E6E2DA] bg-white p-4 transition-colors hover:border-[#141414]"
                 >
                   <div className="flex h-16 w-full items-center justify-center bg-white px-2">
                     <img
@@ -458,7 +455,7 @@ export function HomePage() {
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 bg-[#141414] px-6 py-3.5 text-sm font-semibold text-[#F7F5F0] transition-colors hover:bg-[#8C734B] whitespace-nowrap"
+                  className="inline-flex items-center gap-2 rounded-lg bg-[#141414] px-6 py-3.5 text-sm font-semibold text-[#F7F5F0] transition-colors hover:bg-[#8C734B] whitespace-nowrap"
                 >
                   <WhatsAppIcon className="h-4 w-4" />
                   <span>{t.contact.whatsappBtn}</span>
@@ -467,7 +464,7 @@ export function HomePage() {
                   href={BUSINESS.googleMapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 border border-[#141414] px-6 py-3.5 text-sm font-semibold text-[#141414] transition-colors hover:bg-[#141414] hover:text-[#F7F5F0] whitespace-nowrap"
+                  className="inline-flex items-center gap-2 rounded-lg border border-[#141414] px-6 py-3.5 text-sm font-semibold text-[#141414] transition-colors hover:bg-[#141414] hover:text-[#F7F5F0] whitespace-nowrap"
                 >
                   <MapPin className="h-4 w-4" />
                   <span>{t.contact.mapsBtn}</span>
@@ -476,7 +473,7 @@ export function HomePage() {
             </div>
 
             <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="bg-white border border-[#D4CEC3] p-6">
+              <div className="rounded-xl bg-white border border-[#D4CEC3] p-6">
                 <p className="text-xs text-[#6B6760]">{t.contact.addressLabel}</p>
                 <p className="mt-2 text-base font-semibold text-[#141414]">
                   {lang === 'ar' ? BUSINESS.addressAr : BUSINESS.addressEn}
@@ -492,7 +489,7 @@ export function HomePage() {
                 </a>
               </div>
 
-              <div className="bg-white border border-[#D4CEC3] p-6">
+              <div className="rounded-xl bg-white border border-[#D4CEC3] p-6">
                 <p className="text-xs text-[#6B6760]">{t.contact.phonePrimaryLabel}</p>
                 <a
                   href={BUSINESS.phonePrimaryHref}
@@ -511,7 +508,7 @@ export function HomePage() {
                 </a>
               </div>
 
-              <div className="bg-white border border-[#D4CEC3] p-6">
+              <div className="rounded-xl bg-white border border-[#D4CEC3] p-6">
                 <p className="text-xs text-[#6B6760]">{t.contact.socialLabel}</p>
                 <div className="mt-3 space-y-2.5">
                   <a
@@ -531,7 +528,7 @@ export function HomePage() {
                 </div>
               </div>
 
-              <div className="bg-white border border-[#D4CEC3] p-6">
+              <div className="rounded-xl bg-white border border-[#D4CEC3] p-6">
                 <p className="text-xs text-[#6B6760]">{t.contact.hoursLabel}</p>
                 <p className="mt-2 text-sm leading-relaxed text-[#45413C]">
                   {t.contact.hoursValue}

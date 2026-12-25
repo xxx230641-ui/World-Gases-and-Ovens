@@ -1,10 +1,10 @@
 @import "tailwindcss";
 
 @theme {
-  --font-arabic-display: "Alexandria", "IBM Plex Sans Arabic", sans-serif;
-  --font-arabic-body: "IBM Plex Sans Arabic", "Alexandria", sans-serif;
-  --font-latin-display: "Plus Jakarta Sans", "Manrope", sans-serif;
-  --font-latin-body: "Manrope", "Plus Jakarta Sans", sans-serif;
+  --font-arabic-display: "Alexandria", "Manrope", "IBM Plex Sans Arabic", sans-serif;
+  --font-arabic-body: "IBM Plex Sans Arabic", "Manrope", "Alexandria", sans-serif;
+  --font-latin-display: "Manrope", sans-serif;
+  --font-latin-body: "Manrope", sans-serif;
 
   --color-obsidian: #111111;
   --color-charcoal: #181818;
@@ -22,17 +22,26 @@
     color: #141414;
   }
 
-  html[lang="ar"] body {
+  html[lang="ar"] body,
+  html[lang="ar"] button,
+  html[lang="ar"] input,
+  html[lang="ar"] select,
+  html[lang="ar"] textarea {
     font-family: var(--font-arabic-body);
   }
 
-  html[lang="en"] body {
+  html[lang="en"] body,
+  html[lang="en"] button,
+  html[lang="en"] input,
+  html[lang="en"] select,
+  html[lang="en"] textarea {
     font-family: var(--font-latin-body);
   }
 
   html[lang="ar"] h1,
   html[lang="ar"] h2,
   html[lang="ar"] h3,
+  html[lang="ar"] h4,
   html[lang="ar"] .font-display {
     font-family: var(--font-arabic-display);
   }
@@ -40,6 +49,7 @@
   html[lang="en"] h1,
   html[lang="en"] h2,
   html[lang="en"] h3,
+  html[lang="en"] h4,
   html[lang="en"] .font-display {
     font-family: var(--font-latin-display);
   }

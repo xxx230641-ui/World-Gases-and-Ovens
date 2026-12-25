@@ -23,7 +23,7 @@ export const CATEGORIES: CategoryMeta[] = [
       'Integrated seamlessly within bespoke cabinetry, our built-in ovens pair dark tempered securit glass and brushed stainless steel with multi-fan heat distribution and intuitive digital controls.',
     heroImage: '/assets/aistudio/408734385f3428f023d6479e9007c13c_547dd5be.jpg',
     heroImagePositionClass: 'object-[center_78%]',
-    heroFallbackImage: '/images/editorial/editorial-dark.jpg',
+    heroFallbackImage: null,
     imageAttribution: 'Showroom Built-in Oven Kitchen Showcase',
   },
   {
@@ -47,7 +47,7 @@ export const CATEGORIES: CategoryMeta[] = [
     editorialBodyEn:
       'From high-output turbo gas burners to flush black glass and vitroceramic zones, each cooktop balances responsive thermal power with clean architectural integration.',
     heroImage: '/assets/aistudio/1846d1819b2928762a4d311d4a601741_3280bdf6.jpg',
-    heroFallbackImage: '/images/editorial/burner-macro.jpg',
+    heroFallbackImage: null,
     imageAttribution: 'Showroom Built-in Cooktop Kitchen Showcase',
   },
   {
@@ -95,7 +95,7 @@ export const CATEGORIES: CategoryMeta[] = [
     editorialBodyEn:
       'Designed to align cleanly beside or above your built-in oven in black, stainless steel, or white, keeping countertops unobstructed while expanding culinary versatility.',
     heroImage: '/assets/aistudio/1a5ca83fe7519ab2f5f7e818608e4308_3256f2cc.jpg',
-    heroFallbackImage: '/images/editorial/hero-quartz.jpg',
+    heroFallbackImage: null,
     imageAttribution: 'Showroom Microwave Kitchen Showcase',
   },
   {

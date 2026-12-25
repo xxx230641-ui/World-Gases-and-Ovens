@@ -15,13 +15,13 @@ import { ProductCard } from '../components/ProductCard';
 import { CategoryVisualPlaceholder } from '../components/CategoryVisualPlaceholder';
 import { SectionBackground } from '../components/SectionBackground';
 import { PageHead } from '../components/PageHead';
+import { BackButton } from '../components/BackButton';
 
 export function ProductsPage() {
   const { lang, t, pathFor } = useLanguage();
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const ArrowDir = lang === 'ar' ? ArrowLeft : ArrowRight;
-  const BackIcon = lang === 'ar' ? ArrowRight : ArrowLeft;
 
   const query = searchParams.get('q') || '';
   const brand = searchParams.get('brand') || 'all';
@@ -73,11 +73,11 @@ export function ProductsPage() {
     if (nextBrand && nextBrand !== 'all') next.set('brand', nextBrand);
     if (nextSort !== 'featured') next.set('sort', nextSort);
     if (nextMore > 0) next.set('more', String(nextMore));
-    setSearchParams(next, { replace: true });
+    setSearchParams(next, { replace: true, preventScrollReset: true });
   };
 
   const resetAll = () => {
-    setSearchParams({}, { replace: true });
+    setSearchParams({}, { replace: true, preventScrollReset: true });
   };
 
   const handleBack = () => {
@@ -109,16 +109,7 @@ export function ProductsPage() {
         <SectionBackground variant="header-mesh" interactive />
         <div className="relative z-10 w-full border-b border-white/10 bg-[#111111]/70 backdrop-blur-md mb-10">
           <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 sm:px-8 py-3">
-            <button
-              type="button"
-              onClick={handleBack}
-              className="group inline-flex items-center gap-2.5 border border-[#BFA882]/45 bg-[#181818]/90 ps-1.5 pe-4 py-1.5 text-xs font-semibold text-[#F7F5F0] transition-all duration-200 hover:border-[#BFA882] hover:bg-[#BFA882] hover:text-[#111111]"
-            >
-              <span className="inline-flex h-6 w-6 items-center justify-center bg-[#BFA882]/15 text-[#BFA882] transition-colors group-hover:bg-[#111111]/15 group-hover:text-[#111111]">
-                <BackIcon className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-0.5 rtl:group-hover:translate-x-0.5" />
-              </span>
-              <span>{t.catalog.back}</span>
-            </button>
+            <BackButton variant="dark" onClick={handleBack} />
           </div>
         </div>
 
@@ -141,7 +132,7 @@ export function ProductsPage() {
               </p>
             </div>
             {brandLogo && (
-              <div className="bg-white border border-white/20 p-4 h-20 w-44 flex items-center justify-center shrink-0">
+              <div className="rounded-xl bg-white border border-white/20 p-4 h-20 w-44 flex items-center justify-center shrink-0">
                 <img src={brandLogo} alt={`${brand} logo`} className="max-h-14 w-auto object-contain" />
               </div>
             )}
@@ -153,7 +144,7 @@ export function ProductsPage() {
         <SectionBackground variant="catalog-blueprint" />
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-8">
           {/* Search Bar */}
-          <div className="bg-white border border-[#E6E2DA] p-4 sm:p-6">
+          <div className="rounded-xl bg-white border border-[#E6E2DA] p-4 sm:p-6">
             <div className="grid grid-cols-1 gap-4 md:grid-cols-12 items-center">
               <div className="md:col-span-7 relative">
                 <label htmlFor="directory-search" className="sr-only">
@@ -166,7 +157,7 @@ export function ProductsPage() {
                   value={query}
                   onChange={(e) => updateParams({ q: e.target.value, more: 0 })}
                   placeholder={t.catalog.searchPlaceholder}
-                  className="w-full border border-[#D4CEC3] bg-[#F7F5F0] py-2.5 ps-10 pe-3 text-sm text-[#141414] placeholder:text-[#7D786F] focus:border-[#141414] focus:outline-none"
+                  className="w-full rounded-lg border border-[#D4CEC3] bg-[#F7F5F0] py-2.5 ps-10 pe-3 text-sm text-[#141414] placeholder:text-[#7D786F] focus:border-[#141414] focus:outline-none"
                 />
               </div>
 
@@ -178,7 +169,7 @@ export function ProductsPage() {
                   id="directory-sort"
                   value={sortBy}
                   onChange={(e) => updateParams({ sort: e.target.value as SortOrder, more: 0 })}
-                  className="flex-1 min-w-[160px] border border-[#D4CEC3] bg-[#F7F5F0] px-3 py-2.5 text-sm text-[#141414] focus:border-[#141414] focus:outline-none"
+                  className="flex-1 min-w-[160px] rounded-lg border border-[#D4CEC3] bg-[#F7F5F0] px-3 py-2.5 text-sm text-[#141414] focus:border-[#141414] focus:outline-none"
                 >
                   <option value="featured">{t.catalog.sortFeatured}</option>
                   <option value="price-asc">{t.catalog.sortPriceAsc}</option>
@@ -189,7 +180,7 @@ export function ProductsPage() {
                   <button
                     type="button"
                     onClick={resetAll}
-                    className="inline-flex items-center gap-1.5 border border-[#D4CEC3] bg-[#F7F5F0] px-4 py-2.5 text-xs font-medium text-[#141414] hover:border-[#141414]"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#D4CEC3] bg-[#F7F5F0] px-4 py-2.5 text-xs font-medium text-[#141414] hover:border-[#141414]"
                   >
                     <RotateCcw className="h-3.5 w-3.5" />
                     <span>{t.catalog.resetFilters}</span>
@@ -208,7 +199,7 @@ export function ProductsPage() {
                   <Link
                     key={category.id}
                     to={pathFor(`categories/${category.slug}`)}
-                    className="group flex flex-col bg-white border border-[#E6E2DA] overflow-hidden hover:border-[#141414] transition-colors"
+                    className="group flex flex-col rounded-xl bg-white border border-[#E6E2DA] overflow-hidden hover:border-[#141414] transition-colors"
                   >
                     <div className="aspect-[4/3] w-full overflow-hidden bg-[#141414]">
                       {category.heroImage ? (
@@ -244,13 +235,13 @@ export function ProductsPage() {
               })}
             </div>
           ) : totalMatches === 0 ? (
-            <div className="mt-12 border border-[#E6E2DA] bg-white p-12 text-center">
+            <div className="mt-12 rounded-xl border border-[#E6E2DA] bg-white p-12 text-center">
               <h2 className="text-lg font-semibold text-[#141414]">{t.catalog.noResultsTitle}</h2>
               <p className="mt-2 text-sm text-[#6B6760]">{t.catalog.noResultsBody}</p>
               <button
                 type="button"
                 onClick={resetAll}
-                className="mt-6 inline-flex items-center gap-2 bg-[#141414] px-6 py-3 text-xs font-semibold text-[#F7F5F0] hover:bg-[#8C734B]"
+                className="mt-6 inline-flex items-center gap-2 rounded-lg bg-[#141414] px-6 py-3 text-xs font-semibold text-[#F7F5F0] hover:bg-[#8C734B] transition-colors"
               >
                 <span>{t.catalog.resetFilters}</span>
               </button>
@@ -295,7 +286,7 @@ export function ProductsPage() {
                             pendingLoadMoreScrollYRef.current = window.scrollY;
                             updateParams({ more: more + 1 });
                           }}
-                          className="inline-flex items-center gap-2 border border-[#141414] bg-white px-6 py-2.5 text-xs font-semibold text-[#141414] transition-colors hover:bg-[#141414] hover:text-[#F7F5F0]"
+                          className="inline-flex items-center gap-2 rounded-lg border border-[#141414] bg-white px-6 py-2.5 text-xs font-semibold text-[#141414] transition-colors hover:bg-[#141414] hover:text-[#F7F5F0]"
                         >
                           <Plus className="h-3.5 w-3.5" />
                           <span>{t.catalog.loadMore}</span>

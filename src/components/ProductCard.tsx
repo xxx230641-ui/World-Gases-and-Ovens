@@ -30,7 +30,7 @@ export function ProductCard({ product, index = 0 }: ProductCardProps) {
       whileInView={{ y: 0 }}
       viewport={{ once: true, amount: 'some' }}
       transition={{ duration: 0.3, delay: Math.min((index % 12) * 0.02, 0.12), ease: [0.16, 1, 0.3, 1] }}
-      className="group flex flex-col bg-white border border-[#E6E2DA] transition-transform duration-300 hover:-translate-y-0.5 hover:border-[#BFA882]"
+      className="group flex flex-col rounded-xl overflow-hidden bg-white border border-[#E6E2DA] transition-transform duration-300 hover:-translate-y-0.5 hover:border-[#BFA882]"
     >
       <Link
         to={detailUrl}
@@ -103,14 +103,14 @@ export function ProductCard({ product, index = 0 }: ProductCardProps) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`${t.catalog.inquireWhatsApp}: ${name}`}
-              className="inline-flex h-9 w-9 items-center justify-center border border-[#E6E2DA] text-[#141414] transition-colors hover:border-[#141414] hover:bg-[#141414] hover:text-[#F7F5F0]"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#E6E2DA] text-[#141414] transition-colors hover:border-[#141414] hover:bg-[#141414] hover:text-[#F7F5F0]"
             >
               <WhatsAppIcon className="h-4 w-4" />
             </a>
             <Link
               to={detailUrl}
               state={linkState}
-              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-[#141414] border border-[#141414] transition-colors hover:bg-[#141414] hover:text-[#F7F5F0] whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-medium text-[#141414] border border-[#141414] transition-colors hover:bg-[#141414] hover:text-[#F7F5F0] whitespace-nowrap shrink-0"
             >
               <span>{t.catalog.viewDetails}</span>
               <ArrowIcon className="h-3.5 w-3.5" />

@@ -18,13 +18,13 @@ export function NotFoundPage() {
       <div className="mt-8 flex flex-wrap gap-3">
         <Link
           to={pathFor('')}
-          className="bg-[#141414] px-6 py-3 text-sm font-semibold text-[#F7F5F0] hover:bg-[#8C734B]"
+          className="rounded-lg bg-[#141414] px-6 py-3 text-sm font-semibold text-[#F7F5F0] transition-colors hover:bg-[#8C734B]"
         >
           {t.nav.home}
         </Link>
         <Link
           to={pathFor('products')}
-          className="border border-[#141414] px-6 py-3 text-sm font-semibold text-[#141414] hover:bg-[#141414] hover:text-[#F7F5F0]"
+          className="rounded-lg border border-[#141414] px-6 py-3 text-sm font-semibold text-[#141414] transition-colors hover:bg-[#141414] hover:text-[#F7F5F0]"
         >
           {t.nav.products}
         </Link>
