@@ -253,12 +253,13 @@ test('cooktops catalog contains exactly the 70 new verified built-in cooktop pro
     false
   );
 
-  assert.equal(PRODUCTS.length, 194);
+  assert.equal(PRODUCTS.length, 266);
   assert.equal(PRODUCTS.filter((p) => p.categoryId === 'ovens').length, 47);
   assert.equal(PRODUCTS.filter((p) => p.categoryId === 'hoods').length, 35);
   assert.equal(PRODUCTS.filter((p) => p.categoryId === 'microwaves').length, 27);
   assert.equal(PRODUCTS.filter((p) => p.categoryId === 'coolers').length, 4);
   assert.equal(PRODUCTS.filter((p) => p.categoryId === 'dryers').length, 11);
+  assert.equal(PRODUCTS.filter((p) => p.categoryId === 'refrigerators').length, 72);
 
   const ceramicAtec = cooktops.find((p) => p.id === 'ct-05');
   assert.ok(ceramicAtec);
@@ -491,6 +492,54 @@ test('computeProgressivePageState appends pages forward, clamps bounds, and rese
   assert.deepEqual(computeProgressivePageState(3, 1, 6), { page: 1, more: 0 });
   assert.deepEqual(computeProgressivePageState(4, 2, 6), { page: 2, more: 0 });
 });
+
+test('refrigerators catalog contains all 72 verified refrigerator products with unique ids and images', () => {
+  const fridges = PRODUCTS.filter((p) => p.categoryId === 'refrigerators');
+  assert.equal(fridges.length, 72);
+  assert.ok(fridges.every((p) => /^rf-\d{2}$/.test(p.id)));
+  assert.ok(fridges.every((p) => p.image.startsWith('/assets/aistudio/') && p.image.endsWith('.jpg')));
+  assert.equal(new Set(fridges.map((p) => p.id)).size, 72);
+  assert.equal(new Set(fridges.map((p) => p.image)).size, 72);
+
+  const lgSpecial = fridges.find((p) => p.id === 'rf-01');
+  assert.ok(lgSpecial);
+  assert.equal(lgSpecial.brand, 'LG');
+  assert.equal(lgSpecial.priceJod, null);
+  assert.equal(lgSpecial.isSpecialOffer, true);
+
+  const whirlpoolTwin = fridges.find((p) => p.id === 'rf-03');
+  assert.ok(whirlpoolTwin);
+  assert.equal(whirlpoolTwin.brand, 'WHIRLPOOL');
+  assert.equal(whirlpoolTwin.priceJod, null);
+  assert.equal(whirlpoolTwin.isSpecialOffer, true);
+
+  const samsungSpecial = fridges.find((p) => p.id === 'rf-30');
+  assert.ok(samsungSpecial);
+  assert.equal(samsungSpecial.brand, 'SAMSUNG');
+  assert.equal(samsungSpecial.priceJod, null);
+  assert.equal(samsungSpecial.isSpecialOffer, true);
+
+  const sharpFlagship = fridges.find((p) => p.id === 'rf-50');
+  assert.ok(sharpFlagship);
+  assert.equal(sharpFlagship.brand, 'SHARP');
+  assert.equal(sharpFlagship.priceJod, 1699);
+
+  const conti413 = fridges.find((p) => p.id === 'rf-68');
+  assert.ok(conti413);
+  assert.equal(conti413.brand, 'CONTI');
+  assert.equal(conti413.priceJod, 329);
+
+  const superChefTwin = fridges.find((p) => p.id === 'rf-72');
+  assert.ok(superChefTwin);
+  assert.equal(superChefTwin.brand, 'SUPERCHEF');
+  assert.equal(superChefTwin.priceJod, null);
+  assert.equal(superChefTwin.isSpecialOffer, true);
+
+  const paged = paginateProducts(fridges, 1, 0);
+  assert.equal(paged.totalPages, 6);
+  assert.equal(paged.items.length, 12);
+});
+
 
 
 

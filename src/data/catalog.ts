@@ -3,12 +3,14 @@ import { OVENS_PRODUCTS } from './ovens';
 import { COOKTOPS_PRODUCTS } from './cooktops';
 import { HOODS_PRODUCTS } from './hoods';
 import { COOLERS_PRODUCTS } from './coolers';
+import { REFRIGERATORS_PRODUCTS } from './refrigerators';
 
 export const PRODUCTS: Product[] = [
   ...OVENS_PRODUCTS,
   ...COOKTOPS_PRODUCTS,
   ...HOODS_PRODUCTS,
   ...COOLERS_PRODUCTS,
+  ...REFRIGERATORS_PRODUCTS,
   {
     "id": "mw-01",
     "slug": "mw-01",
